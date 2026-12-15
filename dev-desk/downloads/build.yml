@@ -1,0 +1,75 @@
+# MedIT 개발 창구 · 자동 빌드 (학생 저장소용)
+# 넣는 곳: 내 저장소의 .github/workflows/build.yml
+# 하는 일: 코드가 올라오거나(push) 수정 제안(PR)이 오면 자동으로 빌드·테스트하고,
+#          결과(초록 체크/빨간 X)를 Actions 탭과 PR 화면에 보여 줘요.
+# 이 파일은 비밀값(Secrets)을 쓰지 않아요. API 키는 여기에 넣지 마세요.
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:   # Actions 탭에서 "Run workflow"로 직접 돌릴 수 있어요
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # ── 웹 앱 (package.json이 있을 때: React, Vite, Next 등) ──
+      - name: Node 준비
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 웹 앱 설치·빌드·테스트
+        if: hashFiles('package.json') != ''
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm run build --if-present
+          npm test --if-present
+
+      # ── 안드로이드 앱 (gradlew가 있을 때) ──
+      - name: Java 준비
+        if: hashFiles('gradlew') != ''
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: 안드로이드 디버그 APK 빌드
+        if: hashFiles('gradlew') != ''
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: APK 내려받기 파일로 저장
+        if: hashFiles('gradlew') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk
+          path: "**/build/outputs/apk/debug/*.apk"
+          if-no-files-found: warn
+
+      # ── 파이썬 (requirements.txt가 있을 때) ──
+      - name: Python 준비
+        if: hashFiles('requirements.txt') != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 파이썬 설치·문법 확인·테스트
+        if: hashFiles('requirements.txt') != ''
+        run: |
+          pip install -r requirements.txt
+          python -m compileall -q .
+          if ls tests test_*.py */test_*.py >/dev/null 2>&1; then pip install pytest && pytest -q; fi
+
+      # ── HTML만 있는 사이트 ──
+      - name: HTML 파일 확인
+        if: hashFiles('package.json') == '' && hashFiles('gradlew') == '' && hashFiles('requirements.txt') == ''
+        run: |
+          n=$(find . -name '*.html' -not -path './.git/*' | wc -l)
+          echo "HTML 파일 $n개"
+          test "$n" -gt 0
