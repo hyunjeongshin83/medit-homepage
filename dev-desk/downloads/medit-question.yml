@@ -1,0 +1,30 @@
+name: MedIT에 질문하기
+description: 개발하다 막힌 곳을 MedIT 개발 창구에 물어봐요. 30분 안팎으로 자동 답이 달려요.
+title: "[MedIT 질문] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        환자정보·개인정보·비밀번호·API 키는 절대 적지 마세요.
+        제목의 [MedIT 질문]은 지우지 마세요. 이 글자가 있어야 답이 달려요.
+  - type: textarea
+    id: question
+    attributes:
+      label: 무엇이 안 되나요?
+      description: 하려던 것, 실제로 일어난 일, 에러 메시지를 그대로 붙여 넣어요.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: 어느 파일·화면인가요?
+      placeholder: "예: index.html 복약 시간표 화면"
+  - type: dropdown
+    id: help
+    attributes:
+      label: 원하는 도움
+      options:
+        - 답만
+        - 수정안(PR)까지
+    validations:
+      required: true
