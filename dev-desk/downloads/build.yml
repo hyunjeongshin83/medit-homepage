@@ -3,6 +3,7 @@
 # 하는 일: 코드가 올라오거나(push) 수정 제안(PR)이 오면 자동으로 빌드·테스트하고,
 #          결과(초록 체크/빨간 X)를 Actions 탭과 PR 화면에 보여 줘요.
 # 이 파일은 비밀값(Secrets)을 쓰지 않아요. API 키는 여기에 넣지 마세요.
+# package.json·gradlew 등이 하위 폴더에 있으면 그 폴더를 저장소 맨 위로 옮기거나 AI에게 이 파일을 맞게 고쳐 달라고 하세요.
 name: build
 
 on:
@@ -31,7 +32,8 @@ jobs:
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
           npm run build --if-present
-          npm test --if-present
+          # npm init -y 기본 테스트("no test specified")는 건너뛰어요
+          if node -e "const t=(require('./package.json').scripts||{}).test||'';process.exit(!t||t.includes('no test specified')?1:0)"; then npm test; else echo "테스트 스크립트 없음, 건너뜀"; fi
 
       # ── 안드로이드 앱 (gradlew가 있을 때) ──
       - name: Java 준비
@@ -40,35 +42,36 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: 안드로이드 디버그 APK 빌드
+      - name: 안드로이드 디버그 APK 빌드·단위 테스트
         if: hashFiles('gradlew') != ''
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug testDebugUnitTest
+        # 오래된 Gradle이 Java 17에서 안 돌면 위 java-version을 11로 바꿔요
       - name: APK 내려받기 파일로 저장
         if: hashFiles('gradlew') != ''
         uses: actions/upload-artifact@v4
         with:
           name: debug-apk
-          path: "**/build/outputs/apk/debug/*.apk"
+          path: "**/build/outputs/apk/**/*.apk"
           if-no-files-found: warn
 
-      # ── 파이썬 (requirements.txt가 있을 때) ──
+      # ── 파이썬 (requirements.txt 또는 pyproject.toml이 있을 때) ──
       - name: Python 준비
-        if: hashFiles('requirements.txt') != ''
+        if: hashFiles('requirements.txt') != '' || hashFiles('pyproject.toml') != ''
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: 파이썬 설치·문법 확인·테스트
-        if: hashFiles('requirements.txt') != ''
+        if: hashFiles('requirements.txt') != '' || hashFiles('pyproject.toml') != ''
         run: |
-          pip install -r requirements.txt
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; else pip install .; fi
           python -m compileall -q .
-          if ls tests test_*.py */test_*.py >/dev/null 2>&1; then pip install pytest && pytest -q; fi
+          if find . -path ./.git -prune -o \( -name 'test_*.py' -o -name '*_test.py' \) -print | grep -q .; then pip install pytest && pytest -q; else echo "테스트 파일 없음, 건너뜀"; fi
 
       # ── HTML만 있는 사이트 ──
       - name: HTML 파일 확인
-        if: hashFiles('package.json') == '' && hashFiles('gradlew') == '' && hashFiles('requirements.txt') == ''
+        if: hashFiles('package.json') == '' && hashFiles('gradlew') == '' && hashFiles('requirements.txt') == '' && hashFiles('pyproject.toml') == ''
         run: |
           n=$(find . -name '*.html' -not -path './.git/*' | wc -l)
           echo "HTML 파일 $n개"
