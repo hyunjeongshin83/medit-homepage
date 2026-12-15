@@ -1,0 +1,39 @@
+name: MedIT에 결과 검토 신청
+description: 내 사이트·앱 결과 화면과 코드를 MedIT 개발 창구가 검토해요. 원하면 요청대로 고친 수정안(PR)도 받아요.
+title: "[MedIT 검토] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        환자정보·개인정보·비밀번호·API 키는 절대 적지 마세요.
+        제목의 [MedIT 검토]는 지우지 마세요. 이 글자가 있어야 검토가 시작돼요.
+  - type: input
+    id: url
+    attributes:
+      label: 결과 화면 주소
+      description: 내 사이트 주소(https://로 시작). 비우면 저장소의 GitHub Pages 주소를 찾아봐요.
+      placeholder: "https://my-github-id.github.io/viberx-t3-med-timer/"
+  - type: checkboxes
+    id: focus
+    attributes:
+      label: 특히 봐 주길 원하는 것
+      options:
+        - label: 오류 (안 눌리는 버튼, 깨진 화면, 콘솔 오류)
+        - label: 보안 (키·비밀번호·개인정보 노출)
+        - label: 화면·디자인 (휴대폰 화면 포함)
+        - label: 코드 구조·정리
+  - type: textarea
+    id: requests
+    attributes:
+      label: 요청사항
+      description: 무엇을 어떻게 바꾸고 싶은지 적어요. 수정안(PR)을 고르면 이 요청대로 고쳐요.
+      placeholder: "예: 복약 시간표 표를 휴대폰에서도 한눈에 보이게 해 주세요. 저장 버튼 색을 눈에 띄게 바꿔 주세요."
+  - type: dropdown
+    id: help
+    attributes:
+      label: 원하는 도움
+      options:
+        - 검토만
+        - 검토 후 수정안(PR)까지
+    validations:
+      required: true
