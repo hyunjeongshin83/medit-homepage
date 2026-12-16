@@ -1,0 +1,23 @@
+name: 앱 만들기 챗봇 자동 점검
+on:
+  push:
+    branches: [main]
+    paths: ['dev-desk/builder.html', 'dev-desk/tests/**', '.github/workflows/builder-qa.yml']
+  pull_request:
+    paths: ['dev-desk/builder.html', 'dev-desk/tests/**', '.github/workflows/builder-qa.yml']
+  schedule:
+    - cron: '0 22 * * *'   # 매일 오전 7시(한국 시간)
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save jsdom@24.1.3
+      - run: node dev-desk/tests/builder.test.js dev-desk/builder.html
