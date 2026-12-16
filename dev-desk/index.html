@@ -103,9 +103,9 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <header class="band hero" id="top"><div class="wrap">
 <div>
 <h1>개발하다 막히면, MedIT 개발 창구에 물어보세요</h1>
-<p class="lead">숙명여대 약학대학 바이브코딩 동아리 학생을 위한 개발 지원이에요. 질문을 올리면 Claude가 몇 분 안에 먼저 답하고, 필요하면 MedIT가 이어서 도와요.</p>
+<p class="lead">숙명여대 약학대학 바이브코딩 동아리 학생을 위한 개발 지원이에요. 내 저장소에 질문을 올리면 Claude가 하루 5번(10·13·16·19·22시) 먼저 답하고, 필요하면 MedIT가 이어서 도와요.</p>
 <div class="cta"><a class="btn ask" href="#how">질문 올리러 가기</a><a class="btn ghost" href="#tools">도구 세팅부터 보기</a></div>
-<p class="note" id="repoNote">창구 저장소 주소는 동아리 첫 미팅에서 알려 드려요.</p>
+<p class="note" id="repoNote">질문은 내 저장소 Issues에서 올려요. 먼저 GitHub 세팅 카드로 저장소를 등록해 주세요.</p>
 <p class="note"><a href="survey.html"><b>동아리 개발 목적과 첫 모임 설문 →</b></a></p><p class="note"><a href="setup.html"><b>개발 시작 전 GitHub 세팅 카드 7장 →</b></a></p><p class="note"><a href="issues.html"><b>질문·검토 이슈 등록 매뉴얼 →</b></a></p><p class="note"><a href="c04-lecture.html"><b>C04 바이브코딩 기초: 클릭 강의 →</b></a></p><p class="note"><a href="c04.html"><b>C04 바이브코딩 기초: 실습 키트 →</b></a></p>
 </div>
 <div class="mock" aria-label="창구에 올라온 질문과 Claude 답변 예시">
@@ -232,7 +232,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <ul>
 <li>환자 정보, 실명·연락처·학번 같은 개인정보는 올리지 않아요.</li>
 <li>비밀번호, API 키, <code>.env</code> 파일은 올리지 않아요. 실수로 올렸다면 바로 지우고 담당자에게 알려 주세요.</li>
-<li>창구 멤버는 서로의 질문을 볼 수 있어요. 비슷한 질문이 있는지 먼저 찾아보세요.</li>
+<li>공개 저장소의 이슈는 누구나 볼 수 있어요. 화면 캡처에도 개인정보·키가 보이지 않게 가려 주세요.</li>
 <li>Claude의 답은 1차 답변이에요. 약 복용량·상호작용 같은 약학 내용은 교수님이나 약사 선생님 확인이 필요해요.</li>
 </ul>
 </div></section>
@@ -247,17 +247,17 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 // 창구 저장소 주소가 정해지면 여기에 넣어요. 비어 있으면 '이용 방법'으로 안내해요.
 const REPO_URL = "";
 const feats = [
- ["Claude 1차 답변","질문을 올리면 몇 분 안에 원인과 해 볼 일을 단계별로 답해요."],
- ["코드 검토 체크리스트","공개 GitHub 저장소 주소를 적으면 코드를 읽고 고칠 점을 정리해요."],
+ ["Claude 1차 답변","하루 5번(10·13·16·19·22시) 원인과 해 볼 일을 단계별로 답해요."],
+ ["결과 검토","결과 검토 신청에 사이트 주소를 적으면 PC·휴대폰 화면과 코드를 함께 보고 고칠 점을 정리해요."],
  ["담당자 연결","계정·데이터·연구 관련처럼 사람이 봐야 하는 질문은 MedIT가 이어서 답해요."],
- ["코드 수정 요청","API 키가 없어 고치기 어려우면 MedIT가 수정 제안(PR)으로 도와요."],
+ ["코드 수정 요청","원하면 요청대로 고친 수정안(PR)을 내 저장소에 올려 드려요. 확인하고 Merge하면 돼요."],
  ["도구 세팅·자동화 안내","무료 도구 설치부터 업무 자동화 예시까지 따라 할 수 있어요."]
 ];
 const steps = [
  ["GitHub 가입","이메일만 있으면 무료예요. 아이디를 동아리 담당자에게 알려 주세요."],
- ["초대 수락","메일로 온 창구 초대에서 Join을 눌러요."],
- ["질문 올리기","Issues → New issue → 개발 질문 양식. 에러 메시지는 글자로 복사해 붙여요."],
- ["답변 받기","Claude 답변이 댓글로 달리고 알림 메일도 와요."],
+ ["저장소 등록","GitHub 세팅 카드대로 내 저장소를 만들고 hyunjeongshin83을 협업자로 초대해요."],
+ ["질문 올리기","내 저장소 Issues → New issue → MedIT에 질문하기(또는 결과 검토 신청). 에러 메시지는 글자로 복사해 붙여요."],
+ ["답변 받기","하루 5번 Claude 답변이 이슈 댓글로 달리고 알림 메일도 와요."],
  ["직접 고치고 닫기","체크리스트를 내 AI 도구로 고쳐 보고, 해결되면 Close issue를 눌러요."]
 ];
 const basics = [
