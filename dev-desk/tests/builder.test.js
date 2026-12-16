@@ -62,6 +62,41 @@ function sse(chunks){ const enc = new TextEncoder(); let i = 0; return {ok: true
     assert.ok(d.querySelector('iframe') && d.querySelector('iframe').srcdoc.includes('<p>A</p>'), '앱이 미리보기에 안 뜸');
     assert.deepStrictEqual(errors, []);
   });
+  for (const prov of ['claude', 'gemini', 'openai']) await check('참조 링크: ' + prov, async () => {
+    const posts = [];
+    const {w, d, errors} = make(async (url, opt = {}) => {
+      if (!opt.method) return {ok: true, status: 200, json: async () => prov === 'gemini' ? {models: [{name: 'models/gemini-pro-latest', supportedGenerationMethods: ['generateContent']}]} : {data: [{id: prov === 'claude' ? 'claude-opus-5-5' : 'gpt-x', created: 1}]}};
+      const body = JSON.parse(opt.body); posts.push(body);
+      if (posts.length === 1 && prov === 'claude') return {ok: false, status: 400, json: async () => ({error: {message: 'web fetch off'}}), text: async () => '{"error":{"message":"web fetch off"}}'};
+      if (prov === 'claude') return sse(['data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"됐어요\\n```html\\n<p>A</p>\\n```"}}\n\n']);
+      if (prov === 'gemini') return sse(['data: {"candidates":[{"content":{"parts":[{"text":"됐어요\\n```html\\n<p>A</p>\\n```"}]},"finishReason":"STOP"}]}\n\n']);
+      return sse(['data: {"choices":[{"delta":{"content":"됐어요\\n```html\\n<p>A</p>\\n```"},"finish_reason":"stop"}]}\n\n', 'data: [DONE]\n\n']);
+    });
+    d.getElementById('provIn').value = prov; d.getElementById('provIn').dispatchEvent(new w.Event('change'));
+    d.getElementById('keyIn').value = 'k'; B(d, '키 저장').click(); await sleep(50);
+    const li = d.getElementById('linkIn'); li.value = 'https://www.mfds.go.kr/a 식약처 안내\nhttps://x.test/p?token=abc 비밀\n그냥 글자'; li.dispatchEvent(new w.Event('change'));
+    const stl = JSON.parse(w.localStorage.getItem('medit-builder-v1')).links;
+    assert.strictEqual(stl.length, 1, '링크 거르기 실패');
+    B(d, '예시로 채우기').click(); B(d, '이 기획서로 만들기').click(); await sleep(150);
+    const user = JSON.stringify(posts[posts.length - 1]);
+    assert.ok(user.includes('www.mfds.go.kr/a') && user.includes('참고 자료'), '링크가 요청에 없음');
+    if (prov === 'claude') { assert.ok(posts[0].tools && posts[0].tools[0].type === 'web_fetch_20260318', 'web_fetch 없음'); assert.ok(!posts[1].tools, '400 뒤 다시 보내기 없음'); }
+    if (prov === 'gemini') assert.ok(posts[0].tools && posts[0].tools[0].url_context, 'url_context 없음');
+    if (prov !== 'gemini') assert.ok([...d.querySelectorAll('.msg.bot')].some(m => m.textContent.includes('주소와 설명만')), '링크 못 읽음 안내 없음');
+    assert.ok(d.querySelector('iframe').srcdoc.includes('<p>A</p>'), '앱 없음');
+    assert.deepStrictEqual(errors, []);
+  });
+  await check('기획서 파일로 7칸 채우기(체험)', async () => {
+    const {w, d, errors} = make(async () => { throw new Error('x'); });
+    d.getElementById('keyIn').value = 'demo'; B(d, '키 저장').click(); await sleep(30);
+    B(d, '올린 기획서로 7칸 채우기').click(); await sleep(20);
+    assert.ok([...d.querySelectorAll('.msg.bot')].pop().textContent.includes('자료 올리기'), '파일 없을 때 안내 없음');
+    const up = d.getElementById('upIn'); const f = new w.File(['누구: 대학생\n문제: 약을 잊음'], 'plan.md', {type: 'text/markdown'}); if (!f.text) f.text = async () => '누구: 대학생\n문제: 약을 잊음';
+    Object.defineProperty(up, 'files', {value: [f]}); up.dispatchEvent(new w.Event('change')); await sleep(100);
+    B(d, '올린 기획서로 7칸 채우기').click(); await sleep(100);
+    assert.ok(d.getElementById('f_who').value.length > 0, '7칸이 안 채워짐');
+    assert.deepStrictEqual(errors, []);
+  });
   let fail = 0; for (const [s, n] of results) { console.log(s, n); if (s !== 'ok') fail++; }
   process.exit(fail ? 1 : 0);
 })();
