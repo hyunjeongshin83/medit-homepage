@@ -202,7 +202,9 @@ function mdInto(n, text){
       if (/^\|[\s:|-]+\|$/.test(t)) return;
       if (!tbl) { flush(); tbl = el('table', 'mdt'); n.appendChild(tbl); tbl._h = true; }
       const tr = el('tr'); t.slice(1, -1).split('|').forEach(c => { const td = el(tbl._h ? 'th' : 'td'); bold(td, c.trim()); tr.appendChild(td); }); tbl.appendChild(tr); tbl._h = false;
-    } else { tbl = null; buf.push(l); }
+    } else if (/^#{1,4}\s+/.test(t)) {
+      tbl = null; flush(); const h = el('div', null); h.style.cssText = 'font-weight:700;color:#fff;margin:8px 0 2px;font-size:' + (/^#\s/.test(t) ? '16px' : '15px'); bold(h, t.replace(/^#{1,4}\s+/, '')); n.appendChild(h);
+    } else { tbl = null; buf.push(l.replace(/^(\s*)- /, '$1• ')); }
   });
   flush(); return n;
 }
