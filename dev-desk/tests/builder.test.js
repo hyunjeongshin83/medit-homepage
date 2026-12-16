@@ -161,6 +161,11 @@ function sse(chunks){ const enc = new TextEncoder(); let i = 0; return {ok: true
     assert.strictEqual((await run([{do: 'click', sel: '#없음'}])).ok, false, '없는 버튼을 통과로 봄');
     assert.strictEqual((await run([{do: 'expect', text: '없는 글'}])).ok, false, '없는 글을 통과로 봄');
     assert.strictEqual((await run([{do: 'reload'}])).ok, null, '새로고침을 직접 확인으로 안 봄');
+    const app2 = '<!DOCTYPE html><html><body><p id="m" hidden>저장 완료</p><button id="s">저장</button><script>var msg="저장 완료";<\/script>' + H + '</body></html>';
+    const dom2 = new JSDOM(app2, {runScripts: 'dangerously'}); const r2 = new Promise(ok => dom2.window.addEventListener('message', e => { if (e.data && e.data.medit === 'testResult') ok(e.data); })); await sleep(20);
+    dom2.window.postMessage({medit: 'test', id: 'y', steps: [{do: 'expect', text: '저장 완료'}]}, '*');
+    assert.strictEqual((await r2).ok, false, '스크립트·숨은 글을 보인 글로 봄');
+    const bh = html.match(/const NOSEND = ('[\s\S]*?<\\\/script>');/); assert.ok(bh && eval(bh[1]).includes("connect-src 'none'"), '테스트 중 서버 저장 막기 없음');
   });
   await check('키 눈 단추·아이콘·색', async () => {
     const {w, d, errors} = make(async () => { throw new Error('x'); });
