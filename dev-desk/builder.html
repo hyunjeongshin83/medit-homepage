@@ -9,6 +9,7 @@
 <style>
 :root{--navy:#0a2540;--ink:#0f2236;--sub:#52637a;--line:#dbe4ee;--sky:#8fd3ff;--sky2:#eaf6ff;--accent:#1f6feb;--note:#f1f5fb;--mint2:#e7f7f2}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%}
 body{font:16px/1.55 "Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--navy);background-image:radial-gradient(circle at 1px 1px,rgba(143,211,255,.14) 1px,transparent 0);background-size:22px 22px}
 header{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#fff;flex-wrap:wrap}
@@ -33,7 +34,8 @@ button.b{font:inherit;font-size:14px;border-radius:999px;padding:9px 14px;min-he
 button.b.p{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
 button.b:disabled{opacity:.45;cursor:default}
 button.b:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
-#box{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#box{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);align-items:stretch}
+#box .b{white-space:nowrap;flex-shrink:0}
 #box textarea{min-height:44px;max-height:140px;resize:none}
 .pv{display:flex;flex-direction:column;height:100%}
 .pvbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -67,7 +69,7 @@ input[type=file]{font-size:14px;width:100%}
 pre.code{background:var(--navy);color:#dbeafe;border-radius:10px;padding:10px;max-height:240px;overflow:auto;font-size:12px;white-space:pre-wrap}
 .dots::after{content:"…";animation:d 1s steps(3) infinite}
 @keyframes d{0%{content:"."}50%{content:".."}100%{content:"..."}}
-@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);height:auto}.panel{min-height:70vh}}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);height:auto}.panel{height:82vh}}
 @media (prefers-reduced-motion:reduce){.dots::after{animation:none}}
 </style>
 </head>
@@ -98,6 +100,7 @@ pre.code{background:var(--navy);color:#dbeafe;border-radius:10px;padding:10px;ma
       <span class="seg" role="group" aria-label="보기 방식"><button type="button" id="vPhone" aria-pressed="true">휴대폰</button><button type="button" id="vTablet" aria-pressed="false">태블릿</button><button type="button" id="vWide" aria-pressed="false">넓게</button><button type="button" id="vCode" aria-pressed="false">코드</button></span>
       <button class="b" type="button" id="dlBtn" disabled>HTML 내려받기</button>
     </div>
+    <p class="tok" style="padding-top:8px;margin:0">미리보기에서는 저장한 기록이 새로고침하면 사라져요. 실제 저장은 내려받거나 게시한 뒤에 확인해 주세요.</p>
     <div class="pvbar" id="noteBar" hidden><span id="curScr" style="margin-right:auto;font-size:14px;color:var(--sub)">지금 화면: -</span><button class="b" type="button" id="noteBtn">이 화면 수정 메모</button></div>
     <div class="stage phone" id="stage"><p class="empty" id="empty">기획서를 넣고 만들기를 누르면 여기에 앱이 떠요.</p></div>
     <div class="tok" id="tok"></div>
@@ -185,7 +188,7 @@ function keyCard(){
     try { sessionStorage.setItem(keyName(st.provider), v); if (cb.checked) localStorage.setItem(keyName(st.provider), v); else localStorage.removeItem(keyName(st.provider)); } catch(e) {}
     save();
     const P = PROVIDERS[st.provider];
-    const done = msg => { c.replaceChildren(el('h3', null, '1. ' + P.name + ' 준비 완료'), el('p', null, msg)); const r = el('div', 'row'); r.appendChild(btn('AI·키 바꾸기', () => { c.remove(); keyCard(); })); c.appendChild(r); };
+    const done = msg => { c.replaceChildren(el('h3', null, '1. ' + (key === 'demo' ? '체험 모드' : P.name) + ' 준비 완료'), el('p', null, msg)); const r = el('div', 'row'); r.appendChild(btn('AI·키 바꾸기', () => { c.remove(); keyCard(); })); c.appendChild(r); };
     if (key === 'demo') { done('체험 모드예요. AI를 부르지 않고 예시 앱을 보여 줘요.'); }
     else {
       done('모델을 확인하는 중…');
@@ -556,6 +559,7 @@ function evalCard(){
 }
 
 const PHOTO = {
+  commons: {name: 'Wikimedia Commons (키 없이, 자유 라이선스)', key: false},
   openverse: {name: 'Openverse (키 없이, CC 라이선스)', key: false},
   unsplash: {name: 'Unsplash (내 키)', key: true, keyUrl: 'https://unsplash.com/oauth/applications', steps: ['Unsplash에 가입하고 로그인해요.', '키 발급 화면에서 New Application을 누르고 약관에 직접 동의해요.', '앱 이름(예: 내 약 앱)을 적고 만들어요.', 'Keys 칸의 Access Key를 복사해요. Secret Key는 쓰지 않아요.', '아래 사진 API 키 칸에 붙여 넣어요.']},
   pexels: {name: 'Pexels (내 키)', key: true, keyUrl: 'https://www.pexels.com/api/', steps: ['Pexels에 가입하고 로그인해요.', '키 발급 화면에서 Your API Key를 눌러요.', '쓰는 목적(학교 실습 앱)을 적고 약관에 직접 동의해요.', '나온 키를 복사해요.', '아래 사진 API 키 칸에 붙여 넣어요.']},
@@ -565,6 +569,13 @@ let picked = [];
 const UTM = '?utm_source=medit_app_builder&utm_medium=referral';
 async function photoSearch(prov, q, k){
   const e = encodeURIComponent(q); let res, j;
+  if (prov === 'commons') {
+    res = await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640&gsrsearch=' + e + '%20filetype:bitmap');
+    if (!res.ok) throw new Error(httpHint(res.status)); j = await res.json();
+    const strip = h => String(h || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    return Object.values((j.query && j.query.pages) || {}).filter(pg => pg.imageinfo && pg.imageinfo[0]).map(pg => { const ii = pg.imageinfo[0], m = ii.extmetadata || {}; const lic = strip(m.LicenseShortName && m.LicenseShortName.value) || '라이선스 확인 필요'; const who = strip(m.Artist && m.Artist.value).slice(0, 60) || '작가 미상';
+      return {id: 'wc-' + pg.pageid, thumb: ii.thumburl || ii.url, url: ii.thumburl || ii.url, page: ii.descriptionurl, who, whoUrl: ii.descriptionurl, lic, licUrl: (m.LicenseUrl && m.LicenseUrl.value) || ii.descriptionurl, nc: /nc/i.test(lic), nd: /nd/i.test(lic), credit: `"${strip(pg.title).replace(/^File:/, '')}" by ${who}, ${lic}, via Wikimedia Commons`}; });
+  }
   if (prov === 'openverse') { res = await fetch('https://api.openverse.org/v1/images/?page_size=12&q=' + e); if (!res.ok) throw new Error(httpHint(res.status)); j = await res.json();
     return (j.results || []).map(r => { const lic = String(r.license || '').toLowerCase(); return {id: 'ov-' + r.id, thumb: r.thumbnail || r.url, url: r.url, page: r.foreign_landing_url, who: r.creator || '작가 미상', whoUrl: r.creator_url || r.foreign_landing_url, lic: lic === 'cc0' || lic === 'pdm' ? lic.toUpperCase() : 'CC ' + lic.toUpperCase() + ' ' + (r.license_version || ''), licUrl: r.license_url, nc: /nc/.test(lic), nd: /nd/.test(lic), credit: r.attribution || `"${r.title || '사진'}" by ${r.creator || '작가 미상'}, ${lic.toUpperCase()} ${r.license_version || ''}`}; }); }
   if (prov === 'unsplash') { res = await fetch('https://api.unsplash.com/search/photos?per_page=12&query=' + e, {headers: {'Authorization': 'Client-ID ' + k, 'Accept-Version': 'v1'}}); if (!res.ok) throw new Error(httpHint(res.status)); j = await res.json();
@@ -584,7 +595,7 @@ function photoCard(){
   c.appendChild(el('p', null, '공개 사진을 찾아 앱에 넣어요. 사진마다 작가와 라이선스 표기가 앱 아래 "사진 출처"에 자동으로 들어가요. 사람 얼굴이 크게 나온 사진은 피하고, 상업 이용 불가 표시가 있는 사진은 팔거나 광고하는 앱에 쓰지 마세요.'));
   const pl = el('label', null, '사진 찾을 곳'); pl.htmlFor = 'photoProv'; c.appendChild(pl);
   const sel = el('select'); sel.id = 'photoProv'; sel.style.cssText = 'width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff';
-  Object.keys(PHOTO).forEach(k => { const o = el('option', null, PHOTO[k].name); o.value = k; sel.appendChild(o); }); sel.value = st.photoProv || 'openverse'; c.appendChild(sel);
+  Object.keys(PHOTO).forEach(k => { const o = el('option', null, PHOTO[k].name); o.value = k; sel.appendChild(o); }); sel.value = st.photoProv || 'commons'; c.appendChild(sel);
   const kw = el('div'); c.appendChild(kw);
   const kl = el('label', null, '사진 API 키'); kl.htmlFor = 'photoKey'; kw.appendChild(kl);
   const ki = el('input'); ki.id = 'photoKey'; ki.type = 'password'; ki.autocomplete = 'off'; kw.appendChild(ki);
@@ -599,7 +610,7 @@ function photoCard(){
     guide.hidden = !!ki.value;
     guide.appendChild(el('b', null, '키가 없다면 이렇게 만들어요'));
     P.steps.forEach((t, i) => guide.appendChild(el('p', null, (i + 1) + '. ' + t)));
-    guide.appendChild(el('p', null, '키 없이 쓰고 싶으면 위에서 Openverse를 고르세요. 사진 검색 커넥터 역할을 키 없이 해 줘요.'));
+    guide.appendChild(el('p', null, '키 없이 쓰고 싶으면 위에서 Wikimedia Commons나 Openverse를 고르세요. 사진 검색 커넥터 역할을 키 없이 해 줘요.'));
   };
   ki.addEventListener('input', () => guide.hidden = !!ki.value.trim());
   sel.addEventListener('change', sync); sync();
@@ -609,7 +620,7 @@ function photoCard(){
   const r1 = el('div', 'row');
   const go = async () => {
     const prov = sel.value, q = qi.value.trim(); if (!q) { qi.focus(); return; }
-    const k = ki.value.trim(); if (PHOTO[prov].key && !k) { ki.focus(); msg.textContent = '이 곳은 내 키가 필요해요. 키 없이 쓰려면 Openverse를 고르세요.'; return; }
+    const k = ki.value.trim(); if (PHOTO[prov].key && !k) { ki.focus(); msg.textContent = '이 곳은 내 키가 필요해요. 키 없이 쓰려면 Wikimedia Commons나 Openverse를 고르세요.'; return; }
     if (PHOTO[prov].key) { try { sessionStorage.setItem('medit-builder-photo-' + prov, k); } catch (e) {} }
     st.photoProv = prov; save(); msg.textContent = '찾는 중…'; grid.replaceChildren();
     try {
@@ -675,7 +686,7 @@ function iconCard(){
   c.appendChild(el('p', null, '무엇을 나타낼지 적고 색을 고르면 AI가 아이콘을 그려요. 직접 그리거나 그림을 올려 바탕으로 쓸 수 있고, 그린 그림을 그대로 앱 배경이나 삽화로 입힐 수도 있어요.'));
   const dl = el('label', null, '무엇을 나타내는 아이콘인가요'); dl.htmlFor = 'iconDesc'; c.appendChild(dl);
   const desc = el('textarea'); desc.id = 'iconDesc'; desc.placeholder = '예: 자기 전 약 체크, 달과 알약, 둥근 모양';
-  if (st.spec && st.spec.problem) desc.value = (st.spec.features || '').slice(0, 60); c.appendChild(desc);
+  c.appendChild(desc);
   // colors
   c.appendChild(el('label', null, '색 고르기 (주색 · 보조색)'));
   const sw = el('div', 'sw'); const ci = [0, 1].map(k => { const x = el('input'); x.type = 'color'; x.value = icon.colors[k]; x.setAttribute('aria-label', k ? '보조색' : '주색'); x.addEventListener('input', () => icon.colors[k] = x.value); return x; });
@@ -703,7 +714,7 @@ function iconCard(){
     const w2 = el('div'); w2.appendChild(el('div', null, icon.sketch ? '보정 후' : '결과')); const big = el('img'); big.src = iconUrl(); big.alt = '만든 아이콘'; w2.appendChild(big); res.appendChild(w2);
     const w3 = el('div'); w3.appendChild(el('div', null, '작게')); const sm = el('img', 's'); sm.src = iconUrl(); sm.alt = '만든 아이콘 작게'; w3.appendChild(sm); res.appendChild(w3);
   };
-  c.appendChild(el('label', null, '보정 방법'));
+  const hl = el('label', null, '보정 방법'); hl.htmlFor = 'fixHow'; c.appendChild(hl);
   const how = el('select'); how.id = 'fixHow'; how.style.cssText = 'width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff';
   [['svg', '깔끔한 도형 아이콘으로 다시 그리기 (지금 고른 AI, SVG)'], ['openai', '이미지 모델로 보정 (OpenAI 키)'], ['gemini', '이미지 모델로 보정 (Gemini 키)']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; how.appendChild(o); });
   c.appendChild(how);
@@ -821,7 +832,11 @@ async function addCaps(files){
 
 const PROBE_ = 0;
 const PROBE = '<script>(function(){function r(){try{var c=[].slice.call(document.querySelectorAll("[data-screen],h1,h2,h3"));var h=c.find(function(e){var b=e.getBoundingClientRect();return b.width&&b.height&&b.bottom>0&&b.top<innerHeight});parent.postMessage({medit:"screen",title:String((h&&(h.getAttribute("data-screen")||h.textContent))||document.title||"").trim().slice(0,60)},"*")}catch(e){}}var t;function s(){clearTimeout(t);t=setTimeout(r,120)}addEventListener("load",s);addEventListener("click",s,true);addEventListener("hashchange",s);addEventListener("scroll",s,true);s()})()<\/script>';
-function withProbe(html){ return /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, PROBE + '</body>') : html + PROBE; }
+const SHIM = '<script>(function(){function M(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){try{window[n].getItem("x")}catch(e){try{Object.defineProperty(window,n,{value:M(),configurable:true})}catch(e2){}}})})()<\/script>';
+function withProbe(html){
+  let h = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + SHIM) : SHIM + html;
+  return /<\/body>/i.test(h) ? h.replace(/<\/body>(?![\s\S]*<\/body>)/i, PROBE + '</body>') : h + PROBE;
+}
 window.addEventListener('message', e => {
   if (!frame || e.source !== frame.contentWindow || !e.data || e.data.medit !== 'screen') return;
   curScreen = String(e.data.title || '').slice(0, 60); $('curScr').textContent = '지금 화면: ' + (curScreen || '이름 없는 화면');
@@ -898,8 +913,10 @@ function cost(){
   $('tok').textContent = `지금까지 토큰: 입력 ${t.in.toLocaleString()} · 출력 ${t.out.toLocaleString()}` + (claude ? ` (약 $${(t.in / 1e6 * 4 + t.out / 1e6 * 20).toFixed(2)}, Opus 5.5 기준 추정)` : ' (요금은 쓰는 회사 화면에서 확인하세요)');
 }
 
+let lastNext = null;
 function nextCard(){
-  const c = card('다음에 할 일을 하나 고르세요', 'ok');
+  if (lastNext && lastNext.isConnected) lastNext.remove();
+  const c = card('다음에 할 일을 하나 고르세요', 'ok'); lastNext = c;
   c.appendChild(el('p', null, '먼저 미리보기에서 완료 기준 3개를 직접 눌러 보세요. 그다음 한 가지만 고르면 돼요. 게시 전에는 "화면 넘기며 메모하기"로 화면마다 AI 검토를 받고, 마지막에 "게시 전 평가"를 해요.'));
   const row = el('div', 'row');
   const pre = text => () => { const a = $('ask'); a.value = text; a.focus(); };
