@@ -1,5 +1,5 @@
 name: MedIT에 질문하기
-description: 개발하다 막힌 곳을 MedIT 개발 창구에 물어봐요. 30분 안팎으로 자동 답이 달려요.
+description: 개발하다 막힌 곳을 MedIT 개발 창구에 물어봐요. 하루 5번(10·13·16·19·22시) 자동 답이 달려요.
 title: "[MedIT 질문] "
 body:
   - type: markdown
