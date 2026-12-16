@@ -497,6 +497,77 @@ firebase deploy         # 주소가 출력됨</pre>
   <p class="cap">앱 등록은 "이 웹 앱이 내 Firebase 프로젝트를 써도 된다"고 이름을 올리는 일입니다. 등록하면 설정값을 주는데, 이것을 AI에게 주고 "이 설정으로 Firestore에 저장해 줘"라고 시키면 됩니다.</p>
 </section>
 
+<section class="slide" data-t="Netlify·내 서버에 게시">
+  <div class="part">7부 · 앱 게시</div>
+  <h2>Netlify에 끌어다 놓아 게시하기</h2>
+  <svg viewBox="0 0 900 150" role="img" aria-label="Netlify Drop 게시 순서">
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="10" y="35" width="200" height="70" rx="12"/><text x="110" y="66" text-anchor="middle" font-size="16">① 앱 폴더 준비</text><text x="110" y="88" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">index.html이 들어 있게</text>
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="240" y="35" width="200" height="70" rx="12"/><text x="340" y="66" text-anchor="middle" font-size="16">② 끌어다 놓기</text><text x="340" y="88" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">app.netlify.com/drop</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="470" y="35" width="200" height="70" rx="12"/><text x="570" y="66" text-anchor="middle" font-size="16">③ 미리보기 주소</text><text x="570" y="88" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">…netlify.app 으로 끝남</text>
+    <rect class="y" fill="#fff7e6" stroke="#b45309" stroke-width="1.5" x="700" y="35" width="190" height="70" rx="12"/><text x="795" y="66" text-anchor="middle" font-size="16">④ 내 계정으로 가져오기</text><text x="795" y="88" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">로그인 전엔 임시 잠금</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M210 70 H238"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M440 70 H468"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M670 70 H698"/>
+    <text x="450" y="135" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">로그인 없이도 올라가지만, 내 계정으로 가져와야 계속 고치고 관리할 수 있어요</text>
+  </svg>
+  <table>
+    <tr><th>다른 게시 방법</th><th>어떻게</th><th>주의</th></tr>
+    <tr><td>Netlify + 깃허브 연결</td><td>저장소를 연결하면 고칠 때마다 자동 게시</td><td>요금제에 따라 기본 비공개일 수 있음</td></tr>
+    <tr><td>내 서버·웹호스팅 (카페24 등)</td><td>FTP 프로그램으로 HTML 파일 올리기</td><td>호스팅 요금, 접속 비밀번호는 나만</td></tr>
+    <tr><td>내 DB와 함께 게시 (Firebase·Supabase)</td><td>화면은 Hosting, 데이터는 내 DB 프로젝트</td><td>보안 규칙(RLS·Rules)을 켜고 게시</td></tr>
+  </table>
+  <p style="font-size:14px;color:#4a5568">출처: Netlify Drop 안내 문서(2026-12-16 확인).</p>
+  <p class="cap">가장 쉬운 게시는 폴더를 끌어다 놓는 방법입니다. 바로 주소가 나오지만, 로그인하지 않으면 임시 비밀번호로 잠겨 있어 내 계정으로 가져와야 합니다. 데이터를 저장하는 앱이면 화면과 DB를 따로 생각합니다.</p>
+</section>
+
+<section class="slide" data-t="게시 후 결과 화면">
+  <div class="part">7부 · 앱 게시</div>
+  <h2>게시가 끝나면: 결과 화면과 확인 링크</h2>
+  <div class="two">
+    <svg viewBox="0 0 440 300" role="img" aria-label="게시된 앱이 브라우저에 열린 화면">
+      <rect class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" x="5" y="5" width="430" height="290" rx="12"/>
+      <rect x="5" y="5" width="430" height="40" rx="12" fill="#eef2f7"/>
+      <circle cx="25" cy="25" r="5" fill="#f87171"/><circle cx="42" cy="25" r="5" fill="#fbbf24"/><circle cx="59" cy="25" r="5" fill="#34d399"/>
+      <rect x="75" y="13" width="345" height="24" rx="12" fill="#fff" stroke="#cbd5e1"/>
+      <text x="90" y="30" font-size="13">https://내아이디.github.io/med-check/</text>
+      <text x="25" y="80" font-size="18" font-weight="700">자기 전 약 체크</text>
+      <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="25" y="95" width="160" height="40" rx="8"/><text x="105" y="121" text-anchor="middle" font-size="15">오늘 먹음 ✓</text>
+      <text x="25" y="165" class="sm" font-size="13" fill="#4a5568">최근 7일</text>
+      <rect x="25" y="175" width="45" height="34" rx="6" fill="#e9f5f3"/><rect x="75" y="175" width="45" height="34" rx="6" fill="#e9f5f3"/><rect x="125" y="175" width="45" height="34" rx="6" fill="#fde2e2"/><rect x="175" y="175" width="45" height="34" rx="6" fill="#e9f5f3"/><rect x="225" y="175" width="45" height="34" rx="6" fill="#e9f5f3"/><rect x="275" y="175" width="45" height="34" rx="6" fill="#e9f5f3"/><rect x="325" y="175" width="45" height="34" rx="6" fill="#e9f5f3"/>
+      <text x="147" y="197" text-anchor="middle" font-size="12" fill="#b91c1c">안 먹음</text>
+      <text x="25" y="250" class="sm" font-size="13" fill="#4a5568">이 주소를 수정 기록과 제출물에 붙여 넣어요</text>
+    </svg>
+    <table>
+      <tr><th>게시한 곳</th><th>주소가 보이는 곳</th><th>주소 모양</th></tr>
+      <tr><td>GitHub Pages</td><td>저장소 설정 → Pages</td><td><code>아이디.github.io/저장소/</code></td></tr>
+      <tr><td>Netlify</td><td>올린 직후 화면</td><td><code>…netlify.app</code></td></tr>
+      <tr><td>Firebase</td><td>deploy 끝난 터미널</td><td><code>프로젝트ID.web.app</code></td></tr>
+      <tr><td>Claude·Gemini</td><td>공유 버튼 → 링크 복사</td><td>서비스 공유 링크</td></tr>
+    </table>
+  </div>
+  <div class="box ok"><b>확인 4가지:</b> 휴대폰으로 열기 · 로그인 안 한 창(시크릿 창)으로 열기 · 완료 기준 3개 직접 누르기 · 주소를 수정 기록에 적기</div>
+  <p class="cap">게시가 끝나면 주소 하나가 결과물입니다. 그 주소를 휴대폰과 시크릿 창에서 열어 보고, 다른 사람에게도 똑같이 보이는지 확인합니다. 확인한 주소는 제출물에 넣습니다.</p>
+</section>
+
+<section class="slide" data-t="내 도메인 쓰기">
+  <div class="part">7부 · 앱 게시</div>
+  <h2>github.io 말고 내 주소(도메인) 쓰기</h2>
+  <svg viewBox="0 0 900 160" role="img" aria-label="내 도메인 연결 순서">
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="5" y="35" width="165" height="74" rx="12"/><text x="87" y="66" text-anchor="middle" font-size="15">① 도메인 사기</text><text x="87" y="88" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">가비아 등 · 해마다 요금</text>
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="185" y="35" width="175" height="74" rx="12"/><text x="272" y="66" text-anchor="middle" font-size="15">② DNS에 CNAME</text><text x="272" y="88" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">www → 아이디.github.io</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="375" y="35" width="175" height="74" rx="12"/><text x="462" y="66" text-anchor="middle" font-size="15">③ Pages에 입력</text><text x="462" y="88" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">사용자 지정 도메인 → 저장</text>
+    <rect class="y" fill="#fff7e6" stroke="#b45309" stroke-width="1.5" x="565" y="35" width="160" height="74" rx="12"/><text x="645" y="66" text-anchor="middle" font-size="15">④ HTTPS 적용</text><text x="645" y="88" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">최대 24시간</text>
+    <rect class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" x="740" y="35" width="155" height="74" rx="12"/><text x="817" y="66" text-anchor="middle" font-size="15">⑤ 확인</text><text x="817" y="88" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">www.내도메인.kr</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M170 72 H183"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M360 72 H373"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M550 72 H563"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M725 72 H738"/>
+    <text x="450" y="140" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">CNAME에는 저장소 이름을 넣지 않아요 · DNS 반영도 최대 24시간</text>
+  </svg>
+  <ul>
+    <li><b>Netlify·Firebase:</b> 각 콘솔의 도메인 메뉴에 내 도메인을 넣으면, DNS에 넣을 값을 알려 줍니다.</li>
+    <li><b>도메인은 돈이 드는 일:</b> 동아리 공용 도메인은 지도교수님과 정한 뒤 삽니다. 수업 중에는 사지 않습니다.</li>
+    <li><b>주의:</b> 도메인 회사 계정 비밀번호와 DNS 설정 권한은 책임자 한 명이 관리합니다.</li>
+  </ul>
+  <p style="font-size:14px;color:#4a5568">출처: GitHub Docs "GitHub Pages 사이트의 사용자 지정 도메인 관리"(2026-12-16 확인).</p>
+  <p class="cap">도메인은 주소의 이름표입니다. 이름표를 산 다음, DNS라는 주소록에 "이 이름은 저 서버로 가라"고 한 줄 적고, 게시한 곳에도 그 이름을 알려 주면 연결됩니다.</p>
+</section>
+
 <section class="slide" data-t="서비스 기업 총정리">
   <div class="part">7부 · 앱 게시</div>
   <h2>서비스 제공 기업 총정리</h2>
@@ -544,7 +615,7 @@ firebase deploy         # 주소가 출력됨</pre>
       <b>꼭 낼 것</b>
       <ul>
         <li>☐ 1쪽 기획서 (7칸)</li>
-        <li>☐ 미니앱 HTML 파일 또는 공유 링크</li>
+        <li>☐ 미니앱 HTML 파일, 또는 결과를 확인할 수 있는 링크(게시 주소·공유 링크)</li>
         <li>☐ 수정 기록 3번 이상</li>
         <li>☐ 루브릭 자가 점수 + 남은 문제 1줄</li>
       </ul>
