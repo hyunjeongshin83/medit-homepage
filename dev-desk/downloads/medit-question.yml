@@ -7,6 +7,7 @@ body:
       value: |
         환자정보·개인정보·비밀번호·API 키는 절대 적지 마세요.
         제목의 [MedIT 질문]은 지우지 마세요. 이 글자가 있어야 답이 달려요.
+        GitHub 저장소와 관계없는 문의(행사·자료·진로 등)는 hyunjeong.shin@sookmyung.ac.kr 로 메일 주세요.
   - type: textarea
     id: question
     attributes:
@@ -19,6 +20,17 @@ body:
     attributes:
       label: 어느 파일·화면인가요?
       placeholder: "예: index.html 복약 시간표 화면"
+  - type: input
+    id: url
+    attributes:
+      label: 결과 화면 주소
+      description: 게시한 사이트 주소가 있으면 적어요 (GitHub Pages·Netlify·내 도메인 모두 돼요). 적으면 화면도 함께 봐요.
+      placeholder: "https://my-github-id.github.io/viberx-t3-med-timer/"
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: 결과 화면 캡처 (선택)
+      description: 화면 캡처를 이 칸에 끌어다 놓거나 붙여 넣어요. 개인정보가 보이면 가려 주세요.
   - type: dropdown
     id: help
     attributes:

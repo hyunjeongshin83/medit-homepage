@@ -7,12 +7,18 @@ body:
       value: |
         환자정보·개인정보·비밀번호·API 키는 절대 적지 마세요.
         제목의 [MedIT 검토]는 지우지 마세요. 이 글자가 있어야 검토가 시작돼요.
+        GitHub 저장소와 관계없는 문의(행사·자료·진로 등)는 hyunjeong.shin@sookmyung.ac.kr 로 메일 주세요.
   - type: input
     id: url
     attributes:
       label: 결과 화면 주소
-      description: 내 사이트 주소(https://로 시작). 비우면 저장소의 GitHub Pages 주소를 찾아봐요.
+      description: 게시한 사이트 주소(https://로 시작). GitHub Pages·Netlify·내 도메인 모두 돼요. 비우면 저장소의 GitHub Pages 주소를 찾아봐요.
       placeholder: "https://my-github-id.github.io/viberx-t3-med-timer/"
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: 결과 화면 캡처 (선택)
+      description: 로그인해야 보이는 화면처럼 주소만으로 볼 수 없는 화면은 캡처를 끌어다 놓아요. 개인정보가 보이면 가려 주세요.
   - type: checkboxes
     id: focus
     attributes:
