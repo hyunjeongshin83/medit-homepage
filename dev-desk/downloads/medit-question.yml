@@ -31,6 +31,16 @@ body:
     attributes:
       label: 결과 화면 캡처 (선택)
       description: 화면 캡처를 이 칸에 끌어다 놓거나 붙여 넣어요. 개인정보가 보이면 가려 주세요.
+  - type: textarea
+    id: files
+    attributes:
+      label: 고칠 파일 첨부 (선택)
+      description: 고칠 파일이나 사진을 이 칸에 끌어다 놓고, 무엇을 어떻게 바꿀지는 위 질문 칸에 적어요. GitHub가 .html·.js·.py 파일을 받지 않으면 이름 끝에 .txt를 붙이거나(예 index.html.txt) zip으로 묶어 올려요. "수정안(PR)까지"를 고르면 고친 파일을 PR로 보내 드려요.
+  - type: textarea
+    id: tried
+    attributes:
+      label: 내 키로 먼저 고쳐 본 결과 (선택)
+      description: 질문 챗봇이나 내 AI 도구(내 API 키)로 먼저 고쳐 봤다면, 무엇을 바꿨고 무엇이 아직 부족한지 적어요. 고친 파일도 위 칸에 올려 주면 MedIT가 이어서 보완해요.
   - type: dropdown
     id: help
     attributes:
