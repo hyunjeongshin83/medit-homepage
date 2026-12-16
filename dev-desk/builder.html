@@ -107,7 +107,7 @@ header #jump{display:none;background:var(--sky);color:var(--navy);border-color:v
       <span class="seg" role="group" aria-label="보기 방식"><button type="button" id="vPhone" aria-pressed="true">휴대폰</button><button type="button" id="vTablet" aria-pressed="false">태블릿</button><button type="button" id="vWide" aria-pressed="false">넓게</button><button type="button" id="vCode" aria-pressed="false">코드</button></span>
       <button class="b" type="button" id="dlBtn" disabled>HTML 내려받기</button>
     </div>
-    <p class="tok" style="padding-top:8px;margin:0">미리보기에서는 저장한 기록이 새로고침하면 사라져요. 실제 저장은 내려받거나 게시한 뒤에 확인해 주세요.</p>
+    <p class="tok" style="padding-top:8px;margin:0">미리보기에서는 저장한 기록이 새로고침하면 사라지고, 새 창으로 여는 링크(참고 자료 등)는 막혀요. 내려받거나 게시한 뒤에 확인해 주세요.</p>
     <div class="pvbar" id="noteBar" hidden><span id="curScr" style="margin-right:auto;font-size:14px;color:var(--sub)">지금 화면: -</span><button class="b" type="button" id="noteBtn">이 화면 수정 메모</button></div>
     <div class="stage phone" id="stage"><p class="empty" id="empty">기획서를 넣고 만들기를 누르면 여기에 앱이 떠요.</p></div>
     <div class="tok" id="tok"></div>
@@ -237,7 +237,7 @@ function specCard(){
   const ins = {};
   FIELDS.forEach(([k, label, ph]) => {
     const l = el('label', null, label); l.htmlFor = 'f_' + k; c.appendChild(l);
-    const t = el('textarea'); t.id = 'f_' + k; t.placeholder = ph; t.value = (st.spec && st.spec[k]) || ''; ins[k] = t; c.appendChild(t);
+    const t = el('textarea'); t.id = 'f_' + k; t.placeholder = ph; t.value = (st.spec && st.spec[k]) || (st.draft && st.draft[k]) || ''; ins[k] = t; c.appendChild(t);
   });
   uploadBox(c);
   const row = el('div', 'row');
@@ -289,6 +289,7 @@ function uploadBox(c){
         if (f.type.startsWith('image/')) { if (media.length >= MEDIA_MAX) { notes.push(f.name + ': 화면은 ' + MEDIA_MAX + '장까지예요'); continue; } media.push(await imageToJpeg(f, f.name)); }
         else if (f.type.startsWith('video/')) { const fr = await videoFrames(f, Math.max(0, Math.min(6, MEDIA_MAX - media.length))); media.push(...fr); notes.push(f.name + ': 장면 ' + fr.length + '장을 뽑았어요'); }
         else {
+          if (/\.(pdf|docx)$/i.test(f.name) && f.size > 20 * 1024 * 1024) { notes.push(f.name + ': 20MB보다 커서 못 읽어요. 필요한 쪽만 PDF로 따로 저장해 올려 주세요'); continue; }
           if (/\.(hwp|hwpx|doc)$/i.test(f.name)) { notes.push(f.name + ': 한글·옛 워드 파일은 PDF로 저장해서 올려 주세요'); continue; }
           let text = /\.pdf$/i.test(f.name) || f.type === 'application/pdf' ? await pdfText(f) : /\.docx$/i.test(f.name) ? await docxText(f) : await f.text();
           if (!text.trim()) { notes.push(f.name + ': 글자를 읽지 못했어요 (그림으로만 된 PDF면 화면 캡처로 올려 주세요)'); continue; }
@@ -349,23 +350,30 @@ async function pdfText(f){
   const doc = await lib.getDocument({data: new Uint8Array(await f.arrayBuffer()), cMapUrl: vurl(VENDOR_PDF + 'cmaps/'), cMapPacked: true, isEvalSupported: false}).promise;
   const n = Math.min(doc.numPages, 40), out = [];
   for (let i = 1; i <= n; i++) { const tc = await (await doc.getPage(i)).getTextContent(); out.push(tc.items.map(it => (it.str || '') + (it.hasEOL ? '\n' : '')).join('')); }
-  return out.join('\n\n') + (doc.numPages > n ? '\n(40쪽 뒤는 넣지 않았어요)' : '');
+  const total = doc.numPages; try { await doc.destroy(); } catch (e) {}
+  return out.join('\n\n') + (total > n ? '\n(40쪽 뒤는 넣지 않았어요)' : '');
 }
 function loadMammoth(){ return mammothP || (mammothP = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = vurl('vendor/mammoth-1.8.0/mammoth.browser.min.js'); sc.onload = () => ok(window.mammoth); sc.onerror = () => { mammothP = null; no(new Error('mammoth')); }; document.head.appendChild(sc); })); }
 async function docxText(f){ const m = await loadMammoth(); const r = await m.extractRawText({arrayBuffer: await f.arrayBuffer()}); return (r && r.value) || ''; }
 function parseLinks(raw){
   const links = [], bad = [];
   String(raw).split('\n').map(x => x.trim()).filter(Boolean).forEach(line => {
-    const m = line.match(/^(https?:\/\/[^\s]+)\s*(.*)$/i);
+    const m = line.match(/^(https:\/\/[^\s]+)\s*(.*)$/i);
     if (!m) { bad.push(line.slice(0, 30) + ' (주소가 https://로 시작해야 해요)'); return; }
     let u; try { u = new URL(m[1]); } catch (e) { bad.push(line.slice(0, 30) + ' (주소가 맞지 않아요)'); return; }
-    if (/(^|[?&])(token|key|sig|signature|code|session|auth)[^=]*=/i.test(u.search)) { bad.push(u.hostname + ' (로그인·열쇠 값이 든 주소는 넣지 않아요)'); return; }
+    if (u.username || u.password || /(token|key|sig|signature|code|session|auth|secret|password)[^=]*=/i.test(u.search + u.hash) || /[?&#=][A-Za-z0-9_\-]{32,}/.test(u.search + u.hash)) { bad.push(u.hostname + ' (로그인·열쇠 값이 든 주소는 넣지 않아요)'); return; }
     const note = m[2].slice(0, 80); const hit = PII.find(([re]) => re.test(note));
     if (hit) { bad.push(u.hostname + ' (설명에 ' + hit[1] + ')'); return; }
     if (links.length >= 5) { bad.push(u.hostname + ' (링크는 5개까지)'); return; }
     links.push({url: u.href, note});
   });
   return {links, msg: (links.length ? '참조 링크 ' + links.length + '개를 넣었어요.' : '참조 링크가 비어 있어요.') + (bad.length ? ' 빠진 것: ' + bad.join(', ') : '')};
+}
+function ensureRefs(h){
+  const L = st.links || []; if (!L.length || L.every(l => h.includes(l.url) || h.includes(l.url.replace(/\/$/, '')))) return h;
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const sec = '<section data-medit="refs" style="margin:24px 16px;font-size:14px"><h2 style="font-size:16px">참고 자료</h2><ul>' + L.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.note || l.url)}</a></li>`).join('') + '</ul></section>';
+  return /<\/body>/i.test(h) ? h.replace(/<\/body>(?![\s\S]*<\/body>)/i, sec + '</body>') : h + sec;
 }
 function linksText(){
   const L = st.links || []; if (!L.length) return '';
@@ -488,7 +496,7 @@ async function callAI(user, onText, imgs, sys, opts){
     const send = w => fetch('https://api.anthropic.com/v1/messages', {method: 'POST', headers: Object.assign({'content-type': 'application/json', 'anthropic-beta': 'server-side-fallback-2026-07-01'}, authHeaders(p)),
       body: JSON.stringify(Object.assign({model, max_tokens: 64000, stream: true, system: [{type: 'text', text: SYS, cache_control: {type: 'ephemeral'}}], thinking: {type: 'adaptive'}, output_config: {effort: 'medium'}, fallbacks: 'default', messages: [{role: 'user', content: imgs.length ? imgs.map(m => ({type: 'image', source: {type: 'base64', media_type: m.mime, data: m.data}})).concat([{type: 'text', text: user}]) : user}]}, w ? {tools: [{type: 'web_fetch_20260318', name: 'web_fetch', max_uses: Math.min(5, (st.links || []).length || 1)}]} : {}))});
     res = await send(web);
-    if (!res.ok && web && res.status === 400) { web = false; webSkipped = true; res = await send(false); }
+    if (!res.ok && web && res.status !== 401 && res.status !== 403) { web = false; webSkipped = true; res = await send(false); }
     if (!res.ok) throw await errOf(res);
     await readSSE(res, ev => {
       if (ev.type === 'message_start' && ev.message && ev.message.usage) usage.input_tokens = ev.message.usage.input_tokens || 0;
@@ -500,7 +508,7 @@ async function callAI(user, onText, imgs, sys, opts){
     const send = w => fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':streamGenerateContent?alt=sse', {method: 'POST', headers: Object.assign({'content-type': 'application/json'}, authHeaders(p)),
       body: JSON.stringify(Object.assign({systemInstruction: {parts: [{text: SYS}]}, contents: [{role: 'user', parts: imgs.map(m => ({inlineData: {mimeType: m.mime, data: m.data}})).concat([{text: user}])}]}, w ? {tools: [{url_context: {}}]} : {}))});
     res = await send(web);
-    if (!res.ok && web && res.status === 400) { web = false; webSkipped = true; res = await send(false); }
+    if (!res.ok && web && res.status !== 401 && res.status !== 403) { web = false; webSkipped = true; res = await send(false); }
     if (!res.ok) throw await errOf(res);
     await readSSE(res, ev => {
       if (ev.error) throw new Error(ev.error.message || '스트림 오류');
@@ -605,7 +613,7 @@ function evalCard(){
   if (!key) { say('먼저 API 키를 넣어 주세요.'); keyCard(); return; }
   const c = card('게시 전 평가');
   c.appendChild(el('p', null, 'AI가 법령·정책 점검표, 사회적 쓸모, 경제성을 점수와 근거로 정리해요. 법률 판단이 아니라 점검표예요. 보고서를 붙여 교수님 평가를 받아요.'));
-  const out = el('div', 'report'); out.textContent = st.evalReport || ''; out.hidden = !st.evalReport; c.appendChild(out);
+  const out = el('div', 'report'); mdInto(out, st.evalReport || ''); out.hidden = !st.evalReport; c.appendChild(out);
   const msg = el('p'); c.appendChild(msg);
   const row = el('div', 'row');
   row.appendChild(btn(st.evalReport ? '다시 평가하기' : 'AI 사전 점검 받기', async e => {
@@ -1317,7 +1325,7 @@ async function run(mode, ask, ins){
       } else if (html) { st.spec = {}; FIELDS.forEach(([k]) => st.spec[k] = (st.draft && st.draft[k]) || '(자동 작성 실패, 직접 채우기)'); say('기획서는 자동으로 못 채웠어요. 앱은 만들었으니 기획서 칸을 직접 채워 주세요.'); }
     }
     if (html && st.pendingImgs) { let h = html; for (const k in st.pendingImgs) h = h.split(k).join(st.pendingImgs[k]); st.html = h; delete st.pendingImgs; showPreview(); }
-    else if (html) { st.html = html; showPreview(); }
+    else if (html) { st.html = (st.links || []).length && (mode === 'auto' || mode === 'new' || mode === 'links') ? ensureRefs(html) : html; showPreview(); }
     if (mode === 'notes' && html) { notes = []; if (noteCard) noteCard.remove(); noteCard = null; }
     st.log.push({at: new Date().toLocaleString('ko-KR'), ai: key === 'demo' ? '체험 모드' : PROVIDERS[st.provider].name + ' · ' + modelOf(), ask: mode === 'capture' ? '캡처로 고치기: ' + (ask || '표시한 곳') : mode === 'place' ? '자동 배치: ' + ask.split('\n')[0].slice(0, 60) : mode === 'new' ? '기획서로 새로 만들기' : mode === 'auto' ? '올린 자료로 자동 만들기' + (st.data.length ? ' (자료 ' + st.data.length + '개' : ' (') + (media.length ? ', 화면 ' + media.length + '장)' : ')') : mode === 'notes' ? '화면별 수정 메모 반영' : mode === 'db' ? 'DB(Firestore) 붙이기' : mode === 'links' ? '참조 링크 반영' : ask, result: html ? first : '코드 없음(질문)', check: after.slice(0, 600)});
     save(); cost();
