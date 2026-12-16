@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C04 바이브코딩 기초 · 클릭 강의</title>
+<meta name="claude:search" content="바이브코딩 기초 강의를 클릭하거나 화살표 키로 한 장씩 넘겨 보는 슬라이드 강의예요. 기획서, 데이터베이스, API, 함수 호출, 커넥터, 서버, 앱 게시를 그림과 자막으로 설명해요. 자막은 켜고 끌 수 있어요.">
+<style>
+:root{--ink:#14213d;--sub:#4a5568;--line:#d7dde8;--bg:#f4f6fa;--card:#fff;--ac:#0f766e;--ac2:#e9f5f3;--warn:#b45309;--warn2:#fff7e6;--blue:#1d4ed8;--blue2:#eaf0ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+header.top{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--ink);color:#fff;font-size:14px;flex-wrap:wrap}
+header.top b{margin-right:auto}
+header.top button,header.top select{font:inherit;font-size:13px;border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:6px;padding:4px 8px;cursor:pointer}
+header.top select option{color:#000}
+#bar{height:4px;background:#ffffff22}#bar i{display:block;height:100%;width:0;background:#5eead4;transition:width .2s}
+main{max-width:1060px;margin:0 auto;padding:14px}
+.deck{position:relative}
+section.slide{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px 18px;min-height:560px;box-shadow:0 2px 10px #0000000d;cursor:pointer}
+section.slide.on{display:block}
+.part{font-size:13px;color:var(--ac);font-weight:700;letter-spacing:.02em;margin-bottom:4px}
+h1{font-size:30px;margin:0 0 6px}h2{font-size:25px;margin:0 0 14px}
+p,li{font-size:17px;line-height:1.6}
+ul{padding-left:22px;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfcfe}
+.ok{background:var(--ac2);border-color:#99d5cc}.no{background:var(--warn2);border-color:#f3c98b}.bl{background:var(--blue2);border-color:#b9c9f5}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+code,pre{font-family:ui-monospace,Consolas,"D2Coding",monospace;font-size:14px}
+pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:10px 12px;overflow:auto;white-space:pre-wrap;margin:8px 0}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;background:#eef2f7;margin-right:4px}
+.cap{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px;color:var(--sub);font-size:15px;line-height:1.6}
+.cap::before{content:"자막  ";font-weight:700;color:var(--ac)}
+body.nocap .cap{display:none}
+svg{width:100%;height:auto;display:block;margin:6px 0}
+svg text{font-family:inherit;fill:#14213d}
+svg .b{fill:#fff;stroke:#94a3b8;stroke-width:1.5}
+svg .g{fill:#e9f5f3;stroke:#0f766e;stroke-width:1.5}
+svg .y{fill:#fff7e6;stroke:#b45309;stroke-width:1.5}
+svg .u{fill:#eaf0ff;stroke:#1d4ed8;stroke-width:1.5}
+svg .ln{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah)}
+svg .sm{font-size:13px;fill:#4a5568}
+.img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+nav.ctl{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+nav.ctl button{font:inherit;font-size:15px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+nav.ctl button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+#num{font-size:14px;color:var(--sub)}
+.hint{font-size:13px;color:var(--sub);text-align:center;margin-top:6px}
+@media (max-width:760px){.two{grid-template-columns:1fr}section.slide{padding:18px 16px;min-height:0}h1{font-size:24px}h2{font-size:21px}p,li{font-size:16px}}
+@media print{header.top,nav.ctl,.hint{display:none}section.slide{display:block;page-break-after:always;box-shadow:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs></svg>
+<header class="top">
+  <b>C04 바이브코딩 기초 · 클릭 강의</b>
+  <select id="jump" aria-label="슬라이드로 이동"></select>
+  <button id="capBtn" type="button">자막 끄기</button>
+  <a href="c04.html" style="color:#fff;font-size:13px">실습 키트 열기</a>
+</header>
+<div id="bar"><i></i></div>
+<main>
+<div class="deck" id="deck">
+
+<!-- 0 시작 -->
+<section class="slide" data-t="표지">
+  <div class="part">C04 · 온라인 4시간</div>
+  <h1>바이브코딩 기초</h1>
+  <p style="font-size:20px">말로 기획하고, AI가 만들고, 내가 검수하고, 하나씩 고친다.</p>
+  <svg viewBox="0 0 900 150" role="img" aria-label="기획 명세 제작 검수 수정 순서">
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="10" y="40" width="150" height="70" rx="12"/><text x="85" y="82" text-anchor="middle" font-size="20" font-weight="700">기획</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="190" y="40" width="150" height="70" rx="12"/><text x="265" y="82" text-anchor="middle" font-size="20">명세</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="370" y="40" width="150" height="70" rx="12"/><text x="445" y="82" text-anchor="middle" font-size="20">제작</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="550" y="40" width="150" height="70" rx="12"/><text x="625" y="82" text-anchor="middle" font-size="20">검수</text>
+    <rect class="y" fill="#fff7e6" stroke="#b45309" stroke-width="1.5" x="730" y="40" width="150" height="70" rx="12"/><text x="805" y="82" text-anchor="middle" font-size="20">수정</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M160 75 H186"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M340 75 H366"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M520 75 H546"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M700 75 H726"/>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M805 112 V138 H445 V114"/><text x="625" y="133" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">완료 기준을 채울 때까지 반복</text>
+  </svg>
+  <p>넘기는 법: 화면 오른쪽 클릭 또는 → 키는 다음, 왼쪽 클릭 또는 ← 키는 이전.</p>
+  <p class="cap">오늘 4시간 동안 각자 미니앱 하나를 끝까지 만듭니다. 코드를 외우는 수업이 아니라, AI에게 정확히 시키고 결과를 검수하는 방법을 익히는 수업입니다.</p>
+</section>
+
+<section class="slide" data-t="오늘의 결과물">
+  <div class="part">시작</div>
+  <h2>오늘 끝나면 이 4가지를 냅니다</h2>
+  <table>
+    <tr><th>결과물</th><th>모양</th><th>확인 방법</th></tr>
+    <tr><td><b>1. 1쪽 기획서</b></td><td>누구·문제·기능 3개·데이터 칸·완료 기준 3개</td><td>양식 칸이 다 찼는가</td></tr>
+    <tr><td><b>2. 동작하는 미니앱</b></td><td>HTML 파일 1개 또는 공유 링크</td><td>완료 기준 3개를 직접 눌러 확인</td></tr>
+    <tr><td><b>3. 수정 기록</b></td><td>요청 → 결과 → 다음 요청, 3번 이상</td><td>실습 키트의 루프 기록 칸</td></tr>
+    <tr><td><b>4. 점검표</b></td><td>루브릭 자가 점수 + 남은 문제 1줄</td><td>실습 키트의 루브릭 칸</td></tr>
+  </table>
+  <div class="box ok"><b>선택(가산점):</b> 데이터 저장 붙이기, 공개 API 1개 부르기, 인터넷 주소로 게시하기.</div>
+  <p class="cap">결과물은 앱 하나가 아니라 네 가지입니다. 특히 기획서와 수정 기록이 중요합니다. 앱이 조금 부족해도 기획서와 기록이 좋으면, 다음 수업에서 바로 이어서 고칠 수 있습니다.</p>
+</section>
+
+<!-- 1 기획 -->
+<section class="slide" data-t="기획이 먼저">
+  <div class="part">1부 · 기획이 먼저</div>
+  <h2>기획서가 모든 단계의 기준입니다</h2>
+  <svg viewBox="0 0 900 230" role="img" aria-label="기획서를 가운데 두고 모든 단계가 기획서를 확인하는 그림">
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="340" y="80" width="220" height="70" rx="14"/><text x="450" y="112" text-anchor="middle" font-size="21" font-weight="700">1쪽 기획서</text><text x="450" y="136" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">AI 프로젝트에 올려 둠</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="20" y="10" width="170" height="50" rx="10"/><text x="105" y="41" text-anchor="middle" font-size="17">데이터 칸 정하기</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="20" y="170" width="170" height="50" rx="10"/><text x="105" y="201" text-anchor="middle" font-size="17">화면 만들기</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="365" y="10" width="170" height="50" rx="10"/><text x="450" y="41" text-anchor="middle" font-size="17">기능 붙이기</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="365" y="170" width="170" height="50" rx="10"/><text x="450" y="201" text-anchor="middle" font-size="17">연결(API·커넥터)</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="710" y="10" width="170" height="50" rx="10"/><text x="795" y="41" text-anchor="middle" font-size="17">게시</text>
+    <rect class="y" fill="#fff7e6" stroke="#b45309" stroke-width="1.5" x="710" y="170" width="170" height="50" rx="10"/><text x="795" y="201" text-anchor="middle" font-size="17">검수(완료 기준)</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M190 40 L338 100"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M190 195 L338 135"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M450 60 V78"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M450 170 V152"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M710 40 L562 100"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M710 195 L562 135"/>
+  </svg>
+  <ul>
+    <li>만들기 전에 기획서부터 씁니다. 기획서 없이 시키면 AI가 빈칸을 마음대로 채웁니다.</li>
+    <li>모든 요청은 "기획서 기준으로"로 시작합니다. 결과도 기획서의 완료 기준으로 검수합니다.</li>
+  </ul>
+  <p class="cap">기획서는 지도입니다. 데이터를 정할 때도, 기능을 붙일 때도, 게시할 때도 기획서를 다시 봅니다. 기획서에 없는 기능은 오늘 만들지 않습니다.</p>
+</section>
+
+<section class="slide" data-t="1쪽 기획서 양식">
+  <div class="part">1부 · 기획이 먼저</div>
+  <h2>1쪽 기획서 양식 (7칸)</h2>
+  <div class="two">
+    <table>
+      <tr><th>칸</th><th>쓰는 법</th></tr>
+      <tr><td>누구를 위해</td><td>한 사람으로 좁히기</td></tr>
+      <tr><td>어떤 문제</td><td>한 문장</td></tr>
+      <tr><td>핵심 기능 3개</td><td>동사로: 기록한다, 보여준다, 알린다</td></tr>
+      <tr><td>데이터 칸</td><td>입력받는 항목 이름</td></tr>
+      <tr><td>화면</td><td>몇 개, 무엇이 보이는지</td></tr>
+      <tr><td>완료 기준 3개</td><td>눌러서 확인되는 문장</td></tr>
+      <tr><td>안 할 것</td><td>오늘 만들지 않을 기능</td></tr>
+    </table>
+    <div class="box bl">
+      <b>기획서는 올려 둔 채로 작업합니다</b>
+      <ul>
+        <li>Claude 프로젝트, ChatGPT GPT, Gemini Gem의 지식 파일에 기획서를 올립니다.</li>
+        <li>무료 요금제라 지식 파일이 없으면, 새 대화 첫 메시지에 기획서를 붙여 넣습니다.</li>
+        <li>기획서를 고치면 올려 둔 파일도 바꿉니다. AI는 올라가 있는 판을 기준으로 만듭니다.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="cap">질문이 많았던 부분입니다. 네, 기획서는 올려 둔 채로 작업합니다. 대화가 길어지면 AI가 앞 내용을 잊기 때문에, 기획서를 지식 파일로 고정해 두면 매번 같은 기준으로 만듭니다.</p>
+</section>
+
+<section class="slide" data-t="기획서 예시">
+  <div class="part">1부 · 기획이 먼저</div>
+  <h2>예시: 자기 전 약 체크 앱</h2>
+  <div class="two">
+    <div class="box">
+      <p><b>누구:</b> 자기 전 약을 자주 잊는 대학생 1명<br>
+      <b>문제:</b> 먹었는지 기억이 안 나서 두 번 먹을까 걱정된다<br>
+      <b>기능:</b> ① 오늘 먹었는지 체크한다 ② 7일 기록을 보여준다 ③ 안 먹은 날을 표시한다<br>
+      <b>데이터 칸:</b> 날짜, 약 이름, 먹음 여부, 메모<br>
+      <b>화면:</b> 1개 (체크 버튼 + 7일 표)</p>
+    </div>
+    <div class="box ok">
+      <p><b>완료 기준</b></p>
+      <ul>
+        <li>체크 버튼을 누르면 오늘 칸이 "먹음"으로 바뀐다</li>
+        <li>새로고침해도 체크가 남아 있다</li>
+        <li>7일 중 안 먹은 날이 빨간색이다</li>
+      </ul>
+      <p><b>안 할 것:</b> 로그인, 알림 푸시, 다른 사람과 공유</p>
+    </div>
+  </div>
+  <p class="cap">완료 기준의 두 번째 줄, "새로고침해도 남아 있다"가 저장이 필요하다는 뜻입니다. 이 앱은 나 혼자 내 휴대폰에서만 쓰니 브라우저 저장으로 충분합니다. 이 판단은 3부에서 다시 봅니다.</p>
+</section>
+
+<!-- 2 원리 -->
+<section class="slide" data-t="명령 → LLM → 코드">
+  <div class="part">2부 · 원리</div>
+  <h2>명령 → LLM → 코드: 말이 코드로 바뀌는 길</h2>
+  <img class="img" src="img/c04-match.png" alt="명령이 LLM을 거쳐 코드로 바뀌는 그림">
+  <p class="cap">AI는 우리 문장에서 뜻을 찾아, 그 뜻과 가장 잘 맞는 코드 조각을 골라 이어 붙입니다. 그래서 문장이 정확할수록 맞는 코드가 나옵니다. 모호한 말에는 AI가 그럴듯한 추측으로 답합니다.</p>
+</section>
+
+<section class="slide" data-t="자연어 매칭">
+  <div class="part">2부 · 원리</div>
+  <h2>모든 기능은 결국 "말 ↔ 코드" 매칭입니다</h2>
+  <table>
+    <tr><th>내가 하는 말</th><th>AI가 맞추는 것</th><th>코드에서 생기는 것</th></tr>
+    <tr><td>"체크하면 <b>저장</b>해 줘"</td><td>어디에 저장? → 저장소</td><td><code>localStorage.setItem(...)</code> 또는 DB 쓰기</td></tr>
+    <tr><td>"오늘 먹은 약 <b>보여</b> 줘"</td><td>어떤 칸을 고를까? → 컬럼</td><td><code>rows.filter(r =&gt; r.날짜 === 오늘)</code></td></tr>
+    <tr><td>"약 정보를 <b>불러와</b> 줘"</td><td>어느 사이트에서? → API</td><td><code>fetch("https://…")</code></td></tr>
+    <tr><td>"버튼 누르면 <b>계산</b>해 줘"</td><td>어떤 동작? → 함수</td><td><code>function 계산하기() {…}</code></td></tr>
+    <tr><td>"구글 시트에 <b>기록</b>해 줘"</td><td>어떤 연결? → 커넥터·에이전트</td><td>도구 호출 <code>append_values(...)</code></td></tr>
+  </table>
+  <div class="box ok">그래서 요청문에는 <b>무엇을(데이터 칸)</b>, <b>어디서(저장소·사이트)</b>, <b>언제(버튼·시간)</b>를 꼭 넣습니다.</div>
+  <p class="cap">이 표 하나가 오늘 수업의 뼈대입니다. 저장, 조회, API, 함수, 커넥터는 이름은 다르지만, 모두 우리 말을 AI가 알맞은 코드나 도구에 맞추는 일입니다.</p>
+</section>
+
+<!-- 3 데이터 -->
+<section class="slide" data-t="DB가 꼭 필요할까">
+  <div class="part">3부 · 데이터</div>
+  <h2>모든 앱에 DB가 필요하지는 않습니다</h2>
+  <svg viewBox="0 0 900 260" role="img" aria-label="DB가 필요한지 고르는 갈림길">
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="320" y="8" width="260" height="56" rx="12"/><text x="450" y="34" text-anchor="middle" font-size="17" font-weight="700">입력한 것을 나중에</text><text x="450" y="54" text-anchor="middle" font-size="17" font-weight="700">다시 봐야 하나요?</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="20" y="120" width="250" height="110" rx="12"/><text x="145" y="150" text-anchor="middle" font-size="17" font-weight="700">아니요 → 저장 없음</text><text x="145" y="176" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">계산기, 용량 환산, 퀴즈,</text><text x="145" y="196" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">정보 보여주기 화면</text>
+    <rect class="y" fill="#fff7e6" stroke="#b45309" stroke-width="1.5" x="325" y="120" width="250" height="110" rx="12"/><text x="450" y="150" text-anchor="middle" font-size="17" font-weight="700">나 혼자 · 기기 1대</text><text x="450" y="176" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">→ 브라우저 저장(localStorage)</text><text x="450" y="196" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">개인 기록, 체크리스트</text>
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="630" y="120" width="250" height="110" rx="12"/><text x="755" y="150" text-anchor="middle" font-size="17" font-weight="700">여러 명 · 여러 기기</text><text x="755" y="176" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">→ DB (시트·Firebase·</text><text x="755" y="196" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">Supabase·AWS)</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M380 64 L170 118"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M450 64 V118"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M520 64 L730 118"/>
+    <text x="450" y="252" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">수업 순서: 저장 없이 먼저 완성 → 완료 기준이 요구할 때 저장을 붙임</text>
+  </svg>
+  <p class="cap">입력이 있다고 꼭 DB가 필요한 것은 아닙니다. 새로고침 뒤에도 남아야 할 때만 저장이 필요하고, 나 혼자 쓰면 브라우저 저장으로 충분합니다. 친구와 같이 보거나 휴대폰과 노트북에서 같이 봐야 할 때 DB를 붙입니다.</p>
+</section>
+
+<section class="slide" data-t="표·컬럼·행">
+  <div class="part">3부 · 데이터</div>
+  <h2>DB는 표입니다: 테이블 · 컬럼 · 행</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th>id</th><th>날짜</th><th>약이름</th><th>먹음</th><th>메모</th></tr>
+        <tr><td>1</td><td>12-15</td><td>A정</td><td>예</td><td></td></tr>
+        <tr><td>2</td><td>12-16</td><td>A정</td><td>아니오</td><td>늦게 잠</td></tr>
+      </table>
+      <p style="font-size:15px">표 이름 = <b>테이블</b>(복약기록) · 세로 칸 = <b>컬럼</b> · 가로 한 줄 = <b>행(row)</b>, 기록 한 번</p>
+    </div>
+    <div class="box bl">
+      <b>컬럼을 정하는 규칙</b>
+      <ul>
+        <li>기획서의 "데이터 칸"이 곧 컬럼입니다.</li>
+        <li>한 칸에는 한 가지만 넣습니다.</li>
+        <li>행마다 겹치지 않는 번호(id)를 둡니다.</li>
+        <li>날짜는 2026-12-16처럼 같은 모양으로 씁니다.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="cap">데이터베이스는 엑셀 표와 같은 모양입니다. 기획서에 쓴 데이터 칸이 그대로 컬럼이 됩니다. 칸 이름을 미리 정해 두면 AI가 엉뚱한 이름을 만들지 않습니다.</p>
+</section>
+
+<section class="slide" data-t="컬럼 부르기">
+  <div class="part">3부 · 데이터</div>
+  <h2>컬럼을 부르는 법: 말 → 조회문</h2>
+  <div class="two">
+    <div class="box"><b>내가 하는 말</b><p>"12월 16일에 먹은 약 이름만 보여 줘"</p></div>
+    <div class="box ok"><b>AI가 만드는 조회</b>
+<pre>-- DB(SQL)일 때
+SELECT 약이름 FROM 복약기록
+WHERE 날짜 = '2026-12-16' AND 먹음 = '예';
+
+// 브라우저 저장일 때
+rows.filter(r =&gt; r.날짜 === "2026-12-16" &amp;&amp; r.먹음 === "예")
+    .map(r =&gt; r.약이름)</pre></div>
+  </div>
+  <ul>
+    <li><b>무엇을</b> = 고를 컬럼(약이름) · <b>어디서</b> = 테이블(복약기록) · <b>조건</b> = 날짜, 먹음</li>
+    <li>DB 종류가 달라도 "무엇을·어디서·조건"의 세 가지는 같습니다.</li>
+  </ul>
+  <p class="cap">조회는 세 조각입니다. 무엇을 보여 줄지, 어느 표에서 꺼낼지, 어떤 조건으로 고를지. 말로 이 세 가지를 다 말하면 AI가 정확한 조회문을 만듭니다.</p>
+</section>
+
+<section class="slide" data-t="저장소 고르기">
+  <div class="part">3부 · 데이터</div>
+  <h2>저장소 고르기</h2>
+  <table>
+    <tr><th>저장소</th><th>누가 보나</th><th>비용</th><th>수업에서</th></tr>
+    <tr><td>브라우저 저장 (localStorage)</td><td>그 브라우저의 나만</td><td>무료, 가입 없음</td><td>필수 실습</td></tr>
+    <tr><td>구글 시트 + Apps Script</td><td>시트 권한이 있는 사람</td><td>무료, 구글 계정</td><td>선택 실습</td></tr>
+    <tr><td>Firebase Firestore</td><td>로그인한 사용자(규칙으로 정함)</td><td>Spark 무료 요금제, 카드 불필요</td><td>시연</td></tr>
+    <tr><td>Supabase (Postgres)</td><td>규칙(RLS)으로 정함</td><td>무료 등급 있음</td><td>시연</td></tr>
+    <tr><td>AWS (RDS · DynamoDB)</td><td>서버를 거쳐 접속</td><td>신규 계정 크레딧 최대 $200</td><td>설명만</td></tr>
+  </table>
+  <p style="font-size:14px;color:#4a5568">요금 출처: Firebase 요금 페이지(2026-12-15 확인), AWS 무료 등급 안내(2025-07 공지). 수업 전에 다시 확인합니다.</p>
+  <p class="cap">오늘은 브라우저 저장만 직접 해 봅니다. 나머지는 여러 사람이 함께 쓰는 앱을 만들 때 고르는 선택지로 알아 두면 됩니다. 가입이나 카드 등록이 필요한 것은 수업 중에 하지 않습니다.</p>
+</section>
+
+<section class="slide" data-t="AWS DB 흐름">
+  <div class="part">3부 · 데이터</div>
+  <h2>AWS에서 DB를 꾸리는 흐름 (설명만)</h2>
+  <svg viewBox="0 0 900 170" role="img" aria-label="AWS DB 구성 순서">
+    <rect class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" x="5" y="30" width="135" height="70" rx="10"/><text x="72" y="60" text-anchor="middle" font-size="15">① 계정</text><text x="72" y="82" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">무료 플랜 선택</text>
+    <rect class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" x="155" y="30" width="135" height="70" rx="10"/><text x="222" y="60" text-anchor="middle" font-size="15">② 리전</text><text x="222" y="82" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">서울(ap-northeast-2)</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="305" y="30" width="135" height="70" rx="10"/><text x="372" y="60" text-anchor="middle" font-size="15">③ DB 만들기</text><text x="372" y="82" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">RDS 또는 DynamoDB</text>
+    <rect class="y" fill="#fff7e6" stroke="#b45309" stroke-width="1.5" x="455" y="30" width="135" height="70" rx="10"/><text x="522" y="60" text-anchor="middle" font-size="15">④ 보안 그룹</text><text x="522" y="82" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">누가 들어올지</text>
+    <rect class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" x="605" y="30" width="135" height="70" rx="10"/><text x="672" y="60" text-anchor="middle" font-size="15">⑤ 엔드포인트</text><text x="672" y="82" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">DB 접속 주소</text>
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="755" y="30" width="135" height="70" rx="10"/><text x="822" y="60" text-anchor="middle" font-size="15">⑥ 서버(API)</text><text x="822" y="82" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">앱은 여기로 요청</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M140 65 H153"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M290 65 H303"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M440 65 H453"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M590 65 H603"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M740 65 H753"/>
+    <text x="450" y="140" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">RDS = 표(SQL) 방식 · DynamoDB = 키-값 방식 · 앱이 DB에 바로 붙지 않고 서버를 거침</text>
+  </svg>
+  <div class="box no"><b>지킬 것:</b> DB 비밀번호와 접속 키는 앱 코드(HTML)에 넣지 않습니다. 서버의 환경변수에만 둡니다. 쓰지 않는 DB는 꺼서 요금이 나가지 않게 합니다.</div>
+  <p class="cap">AWS는 부품을 직접 조립하는 방식이라 4시간 수업에서는 흐름만 봅니다. 핵심은 하나입니다. 앱이 DB에 바로 붙지 않고, 중간의 서버가 비밀번호를 쥐고 대신 접속합니다.</p>
+</section>
+
+<!-- 4 API·함수 -->
+<section class="slide" data-t="API란">
+  <div class="part">4부 · API와 함수</div>
+  <h2>API: 다른 사이트의 데이터를 받아 오는 창구</h2>
+  <svg viewBox="0 0 900 200" role="img" aria-label="API 요청과 응답">
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="20" y="60" width="190" height="80" rx="12"/><text x="115" y="96" text-anchor="middle" font-size="18" font-weight="700">내 앱</text><text x="115" y="120" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">화면에 보여줌</text>
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="690" y="60" width="190" height="80" rx="12"/><text x="785" y="96" text-anchor="middle" font-size="18" font-weight="700">다른 사이트 서버</text><text x="785" y="120" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">예: 공공데이터 API</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M212 80 H686"/><text x="450" y="70" text-anchor="middle" font-size="15">요청: 주소(URL) + 질문(약이름=타이레놀) + 키</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M686 122 H212"/><text x="450" y="146" text-anchor="middle" font-size="15">응답: JSON {"이름":"…","효능":"…"}</text>
+    <text x="450" y="185" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">입력 없이 받아 와서 보여주기만 하면 DB가 없어도 됩니다</text>
+  </svg>
+  <ul>
+    <li>사이트마다 API 안내 문서가 있습니다: 주소, 넣을 값, 돌려주는 칸, 키 받는 법.</li>
+    <li>AI에게 시킬 때 <b>안내 문서 내용</b>을 같이 주면 정확한 코드가 나옵니다.</li>
+    <li>약학 예: 공공데이터포털의 의약품 정보 API는 무료지만 회원가입과 키 신청이 필요합니다.</li>
+  </ul>
+  <p class="cap">API는 식당 주문 창구와 같습니다. 정해진 양식으로 주문하면, 정해진 모양으로 음식이 나옵니다. 그 양식이 API 안내 문서이고, AI에게 문서를 보여 주면 양식에 맞게 주문하는 코드를 써 줍니다.</p>
+</section>
+
+<section class="slide" data-t="함수 호출">
+  <div class="part">4부 · API와 함수</div>
+  <h2>함수 호출: 기능은 이름 붙은 동작입니다</h2>
+  <svg viewBox="0 0 900 210" role="img" aria-label="말을 보고 AI가 함수를 골라 부르는 흐름">
+    <rect class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" x="10" y="70" width="190" height="70" rx="12"/><text x="105" y="100" text-anchor="middle" font-size="16">"타이레놀 정보</text><text x="105" y="122" text-anchor="middle" font-size="16">알려 줘"</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="240" y="70" width="170" height="70" rx="12"/><text x="325" y="100" text-anchor="middle" font-size="16" font-weight="700">AI가 고름</text><text x="325" y="122" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">어떤 함수? 어떤 값?</text>
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="450" y="70" width="210" height="70" rx="12"/><text x="555" y="100" text-anchor="middle" font-size="15">약정보찾기(</text><text x="555" y="122" text-anchor="middle" font-size="15">이름="타이레놀")</text>
+    <rect class="y" fill="#fff7e6" stroke="#b45309" stroke-width="1.5" x="700" y="70" width="190" height="70" rx="12"/><text x="795" y="100" text-anchor="middle" font-size="16">API → 결과</text><text x="795" y="122" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">화면·답변에 표시</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M200 105 H238"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M410 105 H448"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M660 105 H698"/>
+    <text x="555" y="40" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">함수 = 이름 + 넣는 값 + 돌려주는 값</text>
+    <text x="450" y="185" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">AI는 함수 설명문을 읽고, 말과 가장 맞는 함수를 고릅니다</text>
+  </svg>
+  <pre>// 함수 설명문 (AI가 읽는 부분)
+약정보찾기: 약 이름을 받아 효능과 주의사항을 돌려준다. 넣는 값: 이름(글자)</pre>
+  <p class="cap">버튼 하나, 기능 하나가 모두 함수입니다. AI 에이전트는 사용자의 말을 듣고, 함수 설명문을 보고, 어떤 함수에 어떤 값을 넣을지 고릅니다. 그래서 함수 이름과 설명을 알기 쉽게 쓰는 것이 중요합니다.</p>
+</section>
+
+<section class="slide" data-t="말이 기능이 되는 길">
+  <div class="part">4부 · API와 함수</div>
+  <h2>정리: 말 하나가 기능이 되기까지</h2>
+  <svg viewBox="0 0 900 190" role="img" aria-label="말에서 데이터 함수 API 커넥터로 매칭">
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="20" y="65" width="170" height="60" rx="12"/><text x="105" y="101" text-anchor="middle" font-size="17" font-weight="700">내 말(요청문)</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="290" y="10" width="200" height="44" rx="10"/><text x="390" y="38" text-anchor="middle" font-size="15">어떤 데이터 칸? → 컬럼</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="290" y="60" width="200" height="44" rx="10"/><text x="390" y="88" text-anchor="middle" font-size="15">어떤 동작? → 함수</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="290" y="110" width="200" height="44" rx="10"/><text x="390" y="138" text-anchor="middle" font-size="15">어디서 가져와? → API</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="290" y="160" width="200" height="28" rx="8"/><text x="390" y="179" text-anchor="middle" font-size="13">어느 앱과? → 커넥터</text>
+    <rect class="y" fill="#fff7e6" stroke="#b45309" stroke-width="1.5" x="640" y="65" width="230" height="60" rx="12"/><text x="755" y="101" text-anchor="middle" font-size="17" font-weight="700">코드 · 도구 호출</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M190 90 L288 32"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M190 95 L288 82"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M190 100 L288 132"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M190 105 L288 172"/>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M490 32 L638 85"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M490 82 L638 92"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M490 132 L638 100"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M490 174 L638 108"/>
+  </svg>
+  <div class="box ok"><b>좋은 요청문 예:</b> "기획서 기준으로, 체크 버튼을 누르면 <u>복약기록</u> 표에 <u>날짜·약이름·먹음</u> 칸으로 한 줄 저장하는 함수 <u>체크하기()</u>를 만들어 줘. 저장은 브라우저 저장으로."</div>
+  <p class="cap">요청문에 칸 이름, 함수 이름, 저장소를 직접 넣으면 AI가 추측할 일이 줄어듭니다. 이것이 오늘 배우는 명령형 프롬프트의 핵심입니다.</p>
+</section>
+
+<!-- 5 커넥터·에이전트 -->
+<section class="slide" data-t="커넥터">
+  <div class="part">5부 · 커넥터와 에이전트</div>
+  <h2>커넥터: AI가 내 앱을 쓰게 하는 연결</h2>
+  <svg viewBox="0 0 900 200" role="img" aria-label="AI와 서비스 사이의 커넥터">
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="30" y="65" width="180" height="70" rx="14"/><text x="120" y="106" text-anchor="middle" font-size="19" font-weight="700">AI (Claude 등)</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="330" y="65" width="200" height="70" rx="14"/><text x="430" y="97" text-anchor="middle" font-size="17" font-weight="700">커넥터 (MCP)</text><text x="430" y="119" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">표준 플러그</text>
+    <rect class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" x="660" y="10" width="210" height="42" rx="10"/><text x="765" y="37" text-anchor="middle" font-size="15">구글 드라이브 · 시트</text>
+    <rect class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" x="660" y="60" width="210" height="42" rx="10"/><text x="765" y="87" text-anchor="middle" font-size="15">지메일 · 캘린더</text>
+    <rect class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" x="660" y="110" width="210" height="42" rx="10"/><text x="765" y="137" text-anchor="middle" font-size="15">노션 · 깃허브</text>
+    <rect class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" x="660" y="160" width="210" height="36" rx="10"/><text x="765" y="184" text-anchor="middle" font-size="14">Supabase · Firebase 등</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M210 100 H328"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M530 95 L658 32"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M530 98 L658 82"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M530 102 L658 130"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M530 105 L658 176"/>
+  </svg>
+  <ul>
+    <li>커넥터를 켜면 AI가 그 서비스의 기능(함수)을 직접 부릅니다. 코드를 짜지 않아도 됩니다.</li>
+    <li>MCP는 이런 연결의 표준 규격입니다. 한 번 만든 커넥터를 여러 AI 앱이 같이 씁니다.</li>
+    <li>연결할 때 그 서비스 계정으로 로그인해서 권한을 허락합니다. 로그인은 내가 직접 합니다.</li>
+  </ul>
+  <p class="cap">4부에서 본 함수 호출을 남이 미리 만들어 둔 것이 커넥터입니다. 구글 시트 커넥터를 켜면, "시트에 오늘 기록 한 줄 넣어 줘"라는 말만으로 AI가 시트에 씁니다.</p>
+</section>
+
+<section class="slide" data-t="에이전트로 연결하기">
+  <div class="part">5부 · 커넥터와 에이전트</div>
+  <h2>에이전트 = AI + 도구 + 규칙 + 기억</h2>
+  <table>
+    <tr><th>연결 방법</th><th>어떻게</th><th>좋은 때</th><th>주의</th></tr>
+    <tr><td>직접 코드 (API)</td><td>앱 안에 fetch 코드</td><td>앱 사용자가 버튼으로 씀</td><td>키를 코드에 넣지 않기</td></tr>
+    <tr><td>커넥터 (MCP)</td><td>AI 앱 설정에서 연결</td><td>나 대신 AI가 정리·기록</td><td>권한은 꼭 필요한 만큼</td></tr>
+    <tr><td>브라우저 에이전트</td><td>Claude in Chrome 등</td><td>API가 없는 사이트 작업</td><td>유료 요금제, 로그인은 내가</td></tr>
+  </table>
+  <div class="box bl"><b>예시 에이전트:</b> "매일 밤 10시에 구글 시트의 복약기록을 읽고, 이번 주 안 먹은 날을 요약해서 나에게 보여 줘."<br>규칙: 읽기만 한다 · 다른 사람에게 보내지 않는다 · 모르면 묻는다.</div>
+  <div class="box no" style="margin-top:8px"><b>사람이 확인할 것:</b> 메일 보내기, 결제, 삭제, 공개 게시는 에이전트가 하기 전에 반드시 내가 승인합니다.</div>
+  <p class="cap">에이전트는 도구를 가진 AI입니다. 규칙을 심어 두면 매번 같은 방식으로 일합니다. 1부의 기획서처럼, 에이전트에게도 할 일과 하지 않을 일을 먼저 적어 줍니다.</p>
+</section>
+
+<!-- 6 서버·네트워크 -->
+<section class="slide" data-t="URL 읽기">
+  <div class="part">6부 · 서버와 네트워크 기초</div>
+  <h2>URL 읽는 법</h2>
+  <svg viewBox="0 0 900 150" role="img" aria-label="URL의 부분">
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="20" y="20" width="130" height="50" rx="8"/><text x="85" y="52" text-anchor="middle" font-size="17">https://</text>
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="160" y="20" width="260" height="50" rx="8"/><text x="290" y="52" text-anchor="middle" font-size="17">mall.cafe24api.com</text>
+    <rect class="y" fill="#fff7e6" stroke="#b45309" stroke-width="1.5" x="430" y="20" width="250" height="50" rx="8"/><text x="555" y="52" text-anchor="middle" font-size="17">/api/v2/products</text>
+    <rect class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" x="690" y="20" width="190" height="50" rx="8"/><text x="785" y="52" text-anchor="middle" font-size="17">?limit=10</text>
+    <text x="85" y="100" text-anchor="middle" font-size="15">① 프로토콜</text><text x="85" y="120" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">s = 암호화</text>
+    <text x="290" y="100" text-anchor="middle" font-size="15">② 도메인</text><text x="290" y="120" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">어느 서버</text>
+    <text x="555" y="100" text-anchor="middle" font-size="15">③ 경로</text><text x="555" y="120" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">서버 안의 어느 창구</text>
+    <text x="785" y="100" text-anchor="middle" font-size="15">④ 쿼리</text><text x="785" y="120" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">조건(10개만)</text>
+    <text x="450" y="145" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">네 조각을 붙이면 한 줄 주소가 됩니다</text>
+  </svg>
+  <ul>
+    <li>API 주소도, 내 앱 주소도 같은 구조입니다. AI가 준 주소가 맞는지 이 네 조각으로 확인합니다.</li>
+    <li>주소에 키나 토큰이 들어 있으면 남에게 공유하지 않습니다.</li>
+  </ul>
+  <p class="cap">주소는 네 조각입니다. 어떤 방식으로, 어느 서버의, 어느 창구에, 어떤 조건으로. API 오류가 나면 이 중 어디가 틀렸는지 먼저 봅니다.</p>
+</section>
+
+<section class="slide" data-t="서버와 네트워크">
+  <div class="part">6부 · 서버와 네트워크 기초</div>
+  <h2>서버 · 네트워크 · 요청과 응답</h2>
+  <svg viewBox="0 0 900 190" role="img" aria-label="브라우저 인터넷 서버 DB">
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="20" y="60" width="170" height="70" rx="12"/><text x="105" y="92" text-anchor="middle" font-size="17" font-weight="700">브라우저</text><text x="105" y="114" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">클라이언트(내 화면)</text>
+    <ellipse class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" cx="340" cy="95" rx="95" ry="45"/><text x="340" y="100" text-anchor="middle" font-size="17">인터넷(네트워크)</text>
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="500" y="60" width="170" height="70" rx="12"/><text x="585" y="92" text-anchor="middle" font-size="17" font-weight="700">서버</text><text x="585" y="114" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">규칙대로 처리</text>
+    <rect class="y" fill="#fff7e6" stroke="#b45309" stroke-width="1.5" x="720" y="25" width="160" height="56" rx="10"/><text x="800" y="58" text-anchor="middle" font-size="15">DB (표 데이터)</text>
+    <rect class="y" fill="#fff7e6" stroke="#b45309" stroke-width="1.5" x="720" y="110" width="160" height="56" rx="10"/><text x="800" y="143" text-anchor="middle" font-size="15">버킷 (파일 창고)</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M190 88 H243"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M435 88 H498"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M498 104 H437"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M243 104 H192"/>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M670 85 L718 58"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M670 105 L718 135"/>
+    <text x="340" y="170" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">요청 → / ← 응답</text>
+  </svg>
+  <ul>
+    <li><b>정적 사이트:</b> 서버가 파일(HTML)만 건넴. GitHub Pages, Firebase Hosting. 오늘 미니앱은 여기.</li>
+    <li><b>동적 서버:</b> 요청마다 계산·DB 조회. Cloud Run, AWS EC2·Lambda. 비밀키를 둘 수 있는 곳.</li>
+  </ul>
+  <p class="cap">브라우저가 요청하면 서버가 응답합니다. 오늘 만드는 미니앱은 파일만 건네는 정적 사이트로 충분합니다. 비밀키가 필요한 기능부터는 동적 서버가 필요합니다.</p>
+</section>
+
+<section class="slide" data-t="세션과 토큰">
+  <div class="part">6부 · 서버와 네트워크 기초</div>
+  <h2>세션과 토큰: 로그인 상태를 기억하는 법</h2>
+  <svg viewBox="0 0 900 170" role="img" aria-label="로그인 후 토큰을 받아 요청에 붙이는 흐름">
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="20" y="50" width="160" height="60" rx="10"/><text x="100" y="86" text-anchor="middle" font-size="16">① 로그인</text>
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="240" y="50" width="190" height="60" rx="10"/><text x="335" y="78" text-anchor="middle" font-size="16">② 서버가 출입증 발급</text><text x="335" y="98" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">= 토큰</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="490" y="50" width="190" height="60" rx="10"/><text x="585" y="78" text-anchor="middle" font-size="16">③ 요청마다 토큰 첨부</text><text x="585" y="98" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">Authorization: Bearer …</text>
+    <rect class="y" fill="#fff7e6" stroke="#b45309" stroke-width="1.5" x="740" y="50" width="140" height="60" rx="10"/><text x="810" y="78" text-anchor="middle" font-size="16">④ 만료되면</text><text x="810" y="98" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">갱신·재로그인</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M180 80 H238"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M430 80 H488"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M680 80 H738"/>
+    <text x="450" y="150" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">세션 = 이 출입증으로 로그인 상태가 이어지는 기간</text>
+  </svg>
+  <ul>
+    <li>예: 카페24 API는 접근 토큰이 2시간, 갱신 토큰이 2주 동안 유효합니다(카페24 개발자 문서).</li>
+    <li>토큰은 비밀번호와 같습니다. 화면, 코드, 채팅, 깃허브에 붙여 넣지 않습니다.</li>
+    <li>로그인 창은 AI가 열어 줄 수 있어도, 비밀번호 입력은 내가 합니다.</li>
+  </ul>
+  <p class="cap">토큰은 놀이공원 손목 띠와 같습니다. 입구에서 한 번 확인받으면, 띠를 보여 주는 것으로 다시 표를 내지 않아도 됩니다. 대신 띠를 남에게 주면 그 사람도 들어갈 수 있습니다.</p>
+</section>
+
+<section class="slide" data-t="버킷과 비밀키">
+  <div class="part">6부 · 서버와 네트워크 기초</div>
+  <h2>버킷(S3)과 비밀키 지키기</h2>
+  <div class="two">
+    <div class="box bl">
+      <b>버킷 = 파일 창고</b>
+      <ul>
+        <li>사진, PDF, 음성 파일을 넣는 곳입니다. 표 데이터는 DB, 파일은 버킷.</li>
+        <li>AWS S3, Firebase Storage, Supabase Storage가 같은 개념입니다.</li>
+        <li>기본은 비공개. 공개로 바꾸면 주소만 알면 누구나 봅니다.</li>
+      </ul>
+    </div>
+    <div class="box no">
+      <b>비밀키는 어디에?</b>
+      <ul>
+        <li>HTML·JS 파일 안: <b>안 됨</b> (누구나 열어 봄)</li>
+        <li>공개 깃허브: <b>안 됨</b></li>
+        <li>서버의 환경변수·시크릿: <b>됨</b></li>
+        <li>Firebase 웹 설정값처럼 "공개용"이라고 적힌 값은 넣어도 되지만, 보안 규칙을 꼭 켭니다.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="cap">약학 과제에서 환자나 개인 정보를 다룬다면 더 조심합니다. 오늘 실습에는 실제 개인 정보를 넣지 않고, 지어낸 예시 데이터만 씁니다.</p>
+</section>
+
+<!-- 7 게시 -->
+<section class="slide" data-t="게시하기">
+  <div class="part">7부 · 앱 게시</div>
+  <h2>게시 = 내 파일을 주소로 열리게 하기</h2>
+  <table>
+    <tr><th>곳</th><th>무엇에 좋은가</th><th>비용·준비</th></tr>
+    <tr><td>Claude·Gemini 공유 링크</td><td>오늘 바로 보여주기</td><td>무료, 그 서비스 계정</td></tr>
+    <tr><td>GitHub Pages</td><td>HTML 1개 앱(정적)</td><td>무료, 깃허브 가입</td></tr>
+    <tr><td>Netlify</td><td>정적 사이트, 끌어다 놓기</td><td>무료 등급 있음</td></tr>
+    <tr><td>Firebase Hosting</td><td>정적 사이트 + Firestore·로그인</td><td>Spark 무료(저장 10GB, 하루 전송 360MB)</td></tr>
+    <tr><td>Firebase App Hosting</td><td>서버가 있는 앱(워크로드)</td><td>Blaze 종량제만, 카드 필요</td></tr>
+    <tr><td>AWS (S3, Amplify, EC2)</td><td>큰 서비스, 세밀한 설정</td><td>신규 크레딧, 이후 사용량 과금</td></tr>
+  </table>
+  <p class="cap">오늘은 공유 링크나 실습 키트 미리보기로 충분합니다. 동아리 안에서 계속 쓸 앱이면 GitHub Pages나 Firebase Hosting처럼 무료로 시작할 수 있는 곳을 고릅니다. 카드가 필요한 곳은 수업 중에 쓰지 않습니다.</p>
+</section>
+
+<section class="slide" data-t="Firebase 게시 순서">
+  <div class="part">7부 · 앱 게시</div>
+  <h2>Firebase에 앱 등록하고 게시하는 순서</h2>
+  <div class="two">
+    <ol style="font-size:16px;line-height:1.7;padding-left:22px">
+      <li>콘솔에서 프로젝트 만들기</li>
+      <li><b>웹 앱 등록</b> → 설정값(firebaseConfig)을 받음</li>
+      <li>필요하면 Firestore·Authentication 켜고 <b>보안 규칙</b> 정하기</li>
+      <li>내 컴퓨터에 CLI 설치</li>
+      <li>로그인 → 게시 폴더 정하기 → 게시</li>
+      <li>주소 확인: <code>프로젝트ID.web.app</code></li>
+    </ol>
+    <div>
+<pre># 4~5단계 (터미널)
+npm install -g firebase-tools
+firebase login          # 브라우저 창에서 내가 로그인
+firebase init hosting   # 게시할 폴더: public
+firebase deploy         # 주소가 출력됨</pre>
+      <div class="box">서버 코드가 도는 앱(백엔드 워크로드)은 <b>App Hosting</b>에 등록합니다. 이건 Blaze 요금제라 카드가 필요합니다.</div>
+    </div>
+  </div>
+  <p class="cap">앱 등록은 "이 웹 앱이 내 Firebase 프로젝트를 써도 된다"고 이름을 올리는 일입니다. 등록하면 설정값을 주는데, 이것을 AI에게 주고 "이 설정으로 Firestore에 저장해 줘"라고 시키면 됩니다.</p>
+</section>
+
+<section class="slide" data-t="서비스 기업 총정리">
+  <div class="part">7부 · 앱 게시</div>
+  <h2>서비스 제공 기업 총정리</h2>
+  <table>
+    <tr><th>기업·서비스</th><th>주는 것</th><th>이럴 때</th></tr>
+    <tr><td>카페24</td><td>쇼핑몰 빌더, 웹 호스팅, 오픈 API(개발자센터에서 앱 등록 → 클라이언트 ID·시크릿 → OAuth 토큰)</td><td>쇼핑몰 데이터를 내 앱에서 쓸 때</td></tr>
+    <tr><td>AWS</td><td>서버(EC2·Lambda), DB(RDS·DynamoDB), 버킷(S3)</td><td>부품을 골라 조립할 때</td></tr>
+    <tr><td>Google Cloud · Firebase</td><td>호스팅, Firestore, 로그인, Cloud Run</td><td>앱 백엔드를 빠르게</td></tr>
+    <tr><td>Supabase</td><td>Postgres DB, 로그인, 스토리지</td><td>SQL 표 + 로그인</td></tr>
+    <tr><td>GitHub · Netlify</td><td>코드 보관, 정적 사이트 게시</td><td>HTML 앱 공개</td></tr>
+    <tr><td>공공데이터포털</td><td>정부 데이터 API(의약품 등)</td><td>공공 정보를 불러올 때</td></tr>
+    <tr><td>도메인 회사(가비아 등)</td><td>내 주소 이름(.com, .kr)</td><td>주소를 예쁘게 바꿀 때</td></tr>
+  </table>
+  <p class="cap">이름은 달라도 주는 것은 다섯 가지로 묶입니다. 주소, 서버, 표 데이터, 파일 창고, 로그인. 어떤 회사를 쓰든 이 다섯 칸 중 무엇이 필요한지 기획서에서 먼저 정합니다.</p>
+</section>
+
+<!-- 8 마무리 -->
+<section class="slide" data-t="실습 순서">
+  <div class="part">8부 · 실습</div>
+  <h2>실습 순서 (실습 키트에서)</h2>
+  <svg viewBox="0 0 900 120" role="img" aria-label="실습 순서">
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="5" y="30" width="100" height="56" rx="10"/><text x="55" y="63" text-anchor="middle" font-size="15" font-weight="700">기획서</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="120" y="30" width="100" height="56" rx="10"/><text x="170" y="63" text-anchor="middle" font-size="15">규칙 심기</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="235" y="30" width="100" height="56" rx="10"/><text x="285" y="63" text-anchor="middle" font-size="15">요청문</text>
+    <rect class="g" fill="#e9f5f3" stroke="#0f766e" stroke-width="1.5" x="350" y="30" width="100" height="56" rx="10"/><text x="400" y="63" text-anchor="middle" font-size="15">미리보기</text>
+    <rect class="y" fill="#fff7e6" stroke="#b45309" stroke-width="1.5" x="465" y="30" width="110" height="56" rx="10"/><text x="520" y="58" text-anchor="middle" font-size="15">수정 루프</text><text x="520" y="76" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">3번 이상</text>
+    <rect class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" x="590" y="30" width="95" height="56" rx="10"/><text x="637" y="58" text-anchor="middle" font-size="15">저장</text><text x="637" y="76" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">필요할 때만</text>
+    <rect class="b" fill="#fff" stroke="#94a3b8" stroke-width="1.5" x="700" y="30" width="90" height="56" rx="10"/><text x="745" y="58" text-anchor="middle" font-size="15">API·게시</text><text x="745" y="76" text-anchor="middle" class="sm" font-size="13" fill="#4a5568">선택</text>
+    <rect class="u" fill="#eaf0ff" stroke="#1d4ed8" stroke-width="1.5" x="805" y="30" width="90" height="56" rx="10"/><text x="850" y="63" text-anchor="middle" font-size="15">점검</text>
+    <path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M105 58 H118"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M220 58 H233"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M335 58 H348"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M450 58 H463"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M575 58 H588"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M685 58 H698"/><path class="ln" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)" d="M790 58 H803"/>
+  </svg>
+  <ul>
+    <li>저장 없이 먼저 완성합니다. 완료 기준에 "새로고침 뒤에도 남는다"가 있을 때만 저장을 붙입니다.</li>
+    <li>한 번에 하나만 고칩니다. 고칠 때마다 수정 기록에 한 줄 남깁니다.</li>
+  </ul>
+  <p><a href="c04.html">실습 키트 열기 →</a></p>
+  <p class="cap">이제 실습 키트로 넘어갑니다. 기획서 칸부터 채우고, 규칙 심기 파일을 AI에 올린 다음, 요청문을 만들어 첫 결과를 받아 봅니다.</p>
+</section>
+
+<section class="slide" data-t="제출 체크리스트">
+  <div class="part">마무리</div>
+  <h2>제출 전 체크리스트</h2>
+  <div class="two">
+    <div class="box ok">
+      <b>꼭 낼 것</b>
+      <ul>
+        <li>☐ 1쪽 기획서 (7칸)</li>
+        <li>☐ 미니앱 HTML 파일 또는 공유 링크</li>
+        <li>☐ 수정 기록 3번 이상</li>
+        <li>☐ 루브릭 자가 점수 + 남은 문제 1줄</li>
+      </ul>
+    </div>
+    <div class="box">
+      <b>스스로 확인</b>
+      <ul>
+        <li>완료 기준 3개를 직접 눌러 확인했다</li>
+        <li>코드나 링크에 비밀번호·키·토큰이 없다</li>
+        <li>실제 개인 정보 대신 예시 데이터를 썼다</li>
+        <li>DB를 붙였다면, 왜 필요한지 한 줄로 말할 수 있다</li>
+      </ul>
+    </div>
+  </div>
+  <p class="cap">수고했습니다. 오늘 만든 기획서와 수정 기록은 다음 모듈에서 그대로 이어 씁니다. 막힌 부분은 개발 창구에 기획서와 함께 올려 주세요.</p>
+</section>
+
+</div>
+<nav class="ctl">
+  <button type="button" id="prev">← 이전</button>
+  <span id="num"></span>
+  <button type="button" id="next" class="p">다음 →</button>
+</nav>
+<div class="hint">화면 오른쪽 클릭 · → · 스페이스: 다음 / 왼쪽 클릭 · ←: 이전 / C: 자막 켜기·끄기</div>
+</main>
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('section.slide'));
+  var jump = document.getElementById('jump'), num = document.getElementById('num');
+  var bar = document.querySelector('#bar i'), capBtn = document.getElementById('capBtn');
+  var KEY = 'medit-c04-lecture-v1';
+  var st = {i:0, cap:true};
+  try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); if (typeof s.i === 'number') st.i = s.i; if (typeof s.cap === 'boolean') st.cap = s.cap; } catch(e) {}
+  var h = parseInt((location.hash || '').replace('#',''), 10);
+  if (h >= 1 && h <= slides.length) st.i = h - 1;
+  slides.forEach(function(s, k){
+    var o = document.createElement('option');
+    o.value = k; o.textContent = (k+1) + '. ' + (s.getAttribute('data-t') || '');
+    jump.appendChild(o);
+  });
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} }
+  function show(i){
+    st.i = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function(s, k){ s.classList.toggle('on', k === st.i); });
+    jump.value = st.i;
+    num.textContent = (st.i + 1) + ' / ' + slides.length;
+    bar.style.width = ((st.i + 1) / slides.length * 100) + '%';
+    document.getElementById('prev').disabled = st.i === 0;
+    document.getElementById('next').disabled = st.i === slides.length - 1;
+    if (history.replaceState) history.replaceState(null, '', '#' + (st.i + 1));
+    save();
+  }
+  function setCap(on){
+    st.cap = on;
+    document.body.classList.toggle('nocap', !on);
+    capBtn.textContent = on ? '자막 끄기' : '자막 켜기';
+    save();
+  }
+  document.getElementById('prev').addEventListener('click', function(){ show(st.i - 1); });
+  document.getElementById('next').addEventListener('click', function(){ show(st.i + 1); });
+  jump.addEventListener('change', function(){ show(parseInt(jump.value, 10)); });
+  capBtn.addEventListener('click', function(){ setCap(!st.cap); });
+  slides.forEach(function(s){
+    s.addEventListener('click', function(ev){
+      if (ev.target.closest('a,button,select,input,textarea,pre,code')) return;
+      if (window.getSelection && String(window.getSelection()).length) return;
+      var r = s.getBoundingClientRect();
+      show(ev.clientX - r.left < r.width / 3 ? st.i - 1 : st.i + 1);
+    });
+  });
+  document.addEventListener('keydown', function(ev){
+    if (ev.target.closest && ev.target.closest('input,textarea,select')) return;
+    if (ev.key === 'ArrowRight' || ev.key === ' ' || ev.key === 'PageDown') { ev.preventDefault(); show(st.i + 1); }
+    else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); show(st.i - 1); }
+    else if (ev.key === 'Home') show(0);
+    else if (ev.key === 'End') show(slides.length - 1);
+    else if (ev.key === 'c' || ev.key === 'C') setCap(!st.cap);
+  });
+  setCap(st.cap);
+  show(st.i);
+})();
+</script>
+</body>
+</html>
