@@ -71,14 +71,15 @@ pre.code{background:var(--navy);color:#dbeafe;border-radius:10px;padding:10px;ma
 @keyframes d{0%{content:"."}50%{content:".."}100%{content:"..."}}
 @media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);height:auto}.panel{height:82vh}header{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header::-webkit-scrollbar{display:none}header b{flex-shrink:0;font-size:16px}header a,header button{flex-shrink:0;white-space:nowrap}}
 .mdt{border-collapse:collapse;margin:6px 0;font-size:14px;background:#fff;white-space:normal}.mdt td,.mdt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}.mdt th{background:#eef3f9}
-#jump{display:none;position:fixed;right:14px;bottom:14px;z-index:20;font:inherit;font-size:14px;font-weight:700;border:0;border-radius:999px;padding:10px 16px;background:var(--sky);color:var(--navy);box-shadow:0 6px 18px rgba(3,14,30,.35);cursor:pointer}
-@media (max-width:860px){#jump{display:block}}
+header #jump{display:none;background:var(--sky);color:var(--navy);border-color:var(--sky);font-weight:700}
+@media (max-width:860px){header{position:sticky;top:0;z-index:20;background:var(--navy)}header #jump{display:inline-block}}
 @media (prefers-reduced-motion:reduce){.dots::after{animation:none}}
 </style>
 </head>
 <body>
 <header>
   <b>MedIT 앱 만들기 챗봇</b>
+  <button type="button" id="jump">미리보기 ↓</button>
   <button type="button" id="keyBtn">AI·키 바꾸기</button>
   <button type="button" id="dbBtn">DB 붙이기</button>
   <button type="button" id="pubBtn">게시하기</button>
@@ -89,7 +90,6 @@ pre.code{background:var(--navy);color:#dbeafe;border-radius:10px;padding:10px;ma
   <button type="button" id="resetBtn">새로 시작</button>
   <a href="index.html">개발 창구</a>
 </header>
-<button type="button" id="jump">미리보기 보기 ↓</button>
 <div class="wrap">
   <section class="panel" aria-label="대화">
     <div id="chat" aria-live="polite"></div>
@@ -136,7 +136,7 @@ const EXAMPLE = {who:'자기 전 약을 자주 잊는 대학생 1명',problem:'�
 const SYSTEM = `너는 약학대학 학생과 작은 웹앱을 만드는 개발 파트너다. MedIT 앱 만들기 패턴을 따른다.
 순서: 기획서 7칸 확인(빈칸이면 코드 없이 빈칸만 최대 3개 질문) → 완성본 한 번에 → 완료 기준 3개 자가 검수(✓ 됨/✗ 안 됨/? 확인 필요) → 한 번에 한 가지만 수정(나머지는 그대로).
 만드는 방식: HTML 파일 1개(HTML·CSS·JS 한 파일), 휴대폰 화면 우선(반응형), 글자 16px 이상, 화면 글은 쉬운 한국어. 저장은 필요할 때만: 나 혼자 한 기기면 localStorage, 여러 명·여러 기기면 DB가 필요하다고 말하고 학생이 고르게 한다. 외부 주소에서 스크립트를 불러오지 않는다.
-안전: API 키·비밀번호·토큰을 코드에 넣지 않는다. 실제 환자·개인 정보를 넣지 않고 예시 데이터에는 "예시 데이터"라고 표시한다. 진단·처방·복용량 결정을 대신하지 않고, 약 정보 앱에는 "참고용이며 약사·의사와 상의하세요"를 넣는다. 모르는 약 정보는 지어내지 않는다. 게시·결제·삭제·가입은 학생이 직접 하도록 단계만 알려 준다.
+안전: API 키·비밀번호·토큰을 코드에 넣지 않는다. 단 하나의 예외: 학생이 "DB 붙이기"로 준 Firebase 웹 설정의 apiKey와 projectId는 공개용 값이라 Firestore 주소에 그대로 넣는다(AI 회사 키·GitHub 토큰·비밀번호는 여전히 넣지 않는다). 실제 환자·개인 정보를 넣지 않고 예시 데이터에는 "예시 데이터"라고 표시한다. 진단·처방·복용량 결정을 대신하지 않고, 약 정보 앱에는 "참고용이며 약사·의사와 상의하세요"를 넣는다. 모르는 약 정보는 지어내지 않는다. 게시·결제·삭제·가입은 학생이 직접 하도록 단계만 알려 준다.
 자료·화면: 학생이 올린 리서치 자료·데이터는 앱의 내용과 데이터로 쓴다. 데이터가 크면 앞부분 최대 200행만 앱 안에 예시로 넣고, 나머지는 앱에 "CSV 파일 불러오기" 기능을 두어 학생이 직접 읽게 한다. 학생이 올린 다른 앱의 화면·녹화는 화면 배치와 흐름(화면 순서, 버튼 위치와 하는 일, 정보 묶는 방식)을 비슷하게 따라 만든다. 그 앱만의 고유한 모습인 이름·로고·아이콘·그림·사진·문구·브랜드 색 조합은 쓰지 않고 새로 만든다.
 출력 형식: 첫 줄은 한 일 한 문장. 코드를 줄 때는 \`\`\`html 코드 블록을 정확히 하나, 그 안에 전체 파일. 코드 블록 뒤에 완료 기준 확인표와 학생이 직접 눌러 볼 순서(3줄 이내). 길게 설명하지 않는다.`;
 
@@ -164,15 +164,16 @@ function scroll(){ chat.scrollTop = chat.scrollHeight; }
 function mdInto(n, text){
   n.textContent = '';
   const lines = String(text).split('\n'); let buf = [], tbl = null;
-  const flush = () => { if (buf.length) { n.appendChild(document.createTextNode(buf.join('\n'))); buf = []; } };
-  const bold = (td, t) => { t.split(/\*\*(.+?)\*\*/).forEach((x, i) => { if (!x) return; if (i % 2) td.appendChild(el('b', null, x)); else td.appendChild(document.createTextNode(x)); }); };
+  let bold;
+  const flush = () => { if (buf.length) { bold(n, buf.join('\n')); buf = []; } };
+  bold = (td, t) => { t.split(/\*\*(.+?)\*\*/).forEach((x, i) => { if (!x) return; if (i % 2) td.appendChild(el('b', null, x)); else td.appendChild(document.createTextNode(x)); }); };
   lines.forEach(l => {
     const t = l.trim();
     if (/^\|.*\|$/.test(t)) {
       if (/^\|[\s:|-]+\|$/.test(t)) return;
       if (!tbl) { flush(); tbl = el('table', 'mdt'); n.appendChild(tbl); tbl._h = true; }
       const tr = el('tr'); t.slice(1, -1).split('|').forEach(c => { const td = el(tbl._h ? 'th' : 'td'); bold(td, c.trim()); tr.appendChild(td); }); tbl.appendChild(tr); tbl._h = false;
-    } else { tbl = null; buf.push(l.replace(/\*\*(.+?)\*\*/g, '$1')); }
+    } else { tbl = null; buf.push(l); }
   });
   flush(); return n;
 }
@@ -548,7 +549,7 @@ function evalCard(){
         const r = await callAI(`기획서:\n| 칸 | 내용 |\n|---|---|\n${specText()}\n\n올린 자료: ${st.data.map(d => d.name).join(', ') || '없음'}${media.length ? ', 참고 화면 ' + media.length + '장' : ''}\n\n코드:\n\`\`\`html\n${code}\n\`\`\``, t => { out.textContent = t; }, [], EVAL_SYS);
         st.tokens.in += r.usage.input_tokens || 0; st.tokens.out += r.usage.output_tokens || 0; cost(); txt = r.text.trim();
       }
-      st.evalReport = txt; out.textContent = txt; msg.textContent = '보고서가 나왔어요. 아래 단추로 교수님 평가를 요청해요.';
+      st.evalReport = txt; mdInto(out, txt); msg.textContent = '보고서가 나왔어요. 아래 단추로 교수님 평가를 요청해요.';
       st.log.push({at: new Date().toLocaleString('ko-KR'), ai: key === 'demo' ? '체험 모드' : PROVIDERS[st.provider].name + ' · ' + modelOf(), ask: '게시 전 평가', result: '점검 보고서', check: ''}); save();
     } catch (err) { msg.textContent = String(err.message || err); }
     finally { b.disabled = false; }
@@ -997,8 +998,9 @@ function dbCard(){
     if (!col || !/^[a-z0-9-]{4,40}$/.test(pid) || !/^AIza[\w-]{20,}$/.test(key2)) { m.textContent = 'projectId(영어 소문자·숫자·-)와 apiKey(AIza로 시작)를 확인해 주세요.'; return; }
     st.db = {col, projectId: pid, apiKey: key2}; save();
     say('여러 명이 함께 쓰는 DB(Firestore)를 붙여 줘', 'me');
-    run('place', `기록을 Firebase Firestore에 저장하고 불러오게 바꿔 줘. 라이브러리는 쓰지 말고 fetch로 Firestore REST API를 써.
-- 저장(새 기록 추가만): POST https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/${col}?key=${key2} , 본문 {"fields":{...}} 형식(문자열은 stringValue, 숫자는 integerValue/doubleValue, 참거짓은 booleanValue), 그리고 createdAt 필드를 timestampValue(지금 시각 ISO 문자열)로 꼭 넣어. 필드는 8개 이하.
+    if (busy) { m.textContent = 'AI가 다른 일을 하는 중이에요. 끝난 뒤 다시 눌러 주세요.'; return; }
+    run('db', `기록을 Firebase Firestore에 저장하고 불러오게 바꿔 줘. 라이브러리는 쓰지 말고 fetch로 Firestore REST API를 써.
+- 저장(새 기록 추가만): POST https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/${col}?key=${key2} , 본문 {"fields":{...}} 형식(문자열은 stringValue, 숫자는 integerValue/doubleValue, 참거짓은 booleanValue), 그리고 createdAt 필드를 timestampValue(지금 시각 ISO 문자열)로 꼭 넣어. 필드는 createdAt까지 합쳐 8개 이하.
 - 불러오기: GET 같은 주소(…/documents/${col}?key=…&pageSize=100&orderBy=createdAt%20desc 는 안 되면 빼고 앱에서 정렬).
 - 고치기·지우기는 규칙에서 막혀 있으니 만들지 마.
 - 저장·불러오기 중에는 "불러오는 중", 실패하면 "인터넷 연결이나 DB 설정을 확인해 주세요"를 화면에 보여 줘.
@@ -1208,7 +1210,7 @@ async function run(mode, ask, ins){
   busy = true; $('send').disabled = true;
   const bubble = say((key === 'demo' ? '체험 모드' : PROVIDERS[st.provider].name) + '가 만드는 중'); bubble.classList.add('dots');
   try {
-    const imgs = mode === 'notes' ? notes.filter(n => n.text.trim()).flatMap(n => n.imgs) : mode === 'capture' ? capImgs.slice() : (mode === 'fix' || mode === 'place') ? [] : media;
+    const imgs = mode === 'notes' ? notes.filter(n => n.text.trim()).flatMap(n => n.imgs) : mode === 'capture' ? capImgs.slice() : (mode === 'fix' || mode === 'place' || mode === 'db') ? [] : media;
     const r = await callAI(buildUser(mode, ask), t => { bubble.classList.remove('dots'); bubble.textContent = t.replace(/```json[\s\S]*?(```|$)/, '[기획서 작성 중…]').replace(/```html[\s\S]*?(```|$)/, '[코드 작성 중…]'); scroll(); }, imgs);
     bubble.classList.remove('dots');
     st.tokens.in += r.usage.input_tokens || 0; st.tokens.out += r.usage.output_tokens || 0;
@@ -1230,7 +1232,7 @@ async function run(mode, ask, ins){
     if (html && st.pendingImgs) { let h = html; for (const k in st.pendingImgs) h = h.split(k).join(st.pendingImgs[k]); st.html = h; delete st.pendingImgs; showPreview(); }
     else if (html) { st.html = html; showPreview(); }
     if (mode === 'notes' && html) { notes = []; if (noteCard) noteCard.remove(); noteCard = null; }
-    st.log.push({at: new Date().toLocaleString('ko-KR'), ai: key === 'demo' ? '체험 모드' : PROVIDERS[st.provider].name + ' · ' + modelOf(), ask: mode === 'capture' ? '캡처로 고치기: ' + (ask || '표시한 곳') : mode === 'place' ? '자동 배치: ' + ask.split('\n')[0].slice(0, 60) : mode === 'new' ? '기획서로 새로 만들기' : mode === 'auto' ? '올린 자료로 자동 만들기' + (st.data.length ? ' (자료 ' + st.data.length + '개' : ' (') + (media.length ? ', 화면 ' + media.length + '장)' : ')') : mode === 'notes' ? '화면별 수정 메모 반영' : ask, result: html ? first : '코드 없음(질문)', check: after.slice(0, 600)});
+    st.log.push({at: new Date().toLocaleString('ko-KR'), ai: key === 'demo' ? '체험 모드' : PROVIDERS[st.provider].name + ' · ' + modelOf(), ask: mode === 'capture' ? '캡처로 고치기: ' + (ask || '표시한 곳') : mode === 'place' ? '자동 배치: ' + ask.split('\n')[0].slice(0, 60) : mode === 'new' ? '기획서로 새로 만들기' : mode === 'auto' ? '올린 자료로 자동 만들기' + (st.data.length ? ' (자료 ' + st.data.length + '개' : ' (') + (media.length ? ', 화면 ' + media.length + '장)' : ')') : mode === 'notes' ? '화면별 수정 메모 반영' : mode === 'db' ? 'DB(Firestore) 붙이기' : ask, result: html ? first : '코드 없음(질문)', check: after.slice(0, 600)});
     save(); cost();
     if (mode === 'capture') { capImgs = []; drawCaps(); }
     if (html) { nextCard(); if (mode === 'capture' || mode === 'place' || mode === 'auto') setTimeout(() => copyCheck(), 0); }
@@ -1255,8 +1257,8 @@ $('photoBtn').addEventListener('click', photoCard);
 $('pubBtn').addEventListener('click', publishCard);
 $('dbBtn').addEventListener('click', dbCard);
 (function(){ const j = $('jump'), pv = document.querySelector('.panel.pv'), cp = document.querySelector('.panel');
-  const upd = () => { const r = pv.getBoundingClientRect(); j.textContent = r.top > innerHeight * 0.5 ? '미리보기 보기 ↓' : '대화로 ↑'; };
-  j.addEventListener('click', () => { (j.textContent.startsWith('미리보기') ? pv : cp).scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  const upd = () => { const r = pv.getBoundingClientRect(); j.textContent = r.top > innerHeight * 0.5 ? '미리보기 ↓' : '대화로 ↑'; };
+  j.addEventListener('click', () => { const t = j.textContent.startsWith('미리보기') ? pv : cp; scrollTo({top: t.getBoundingClientRect().top + scrollY - j.parentNode.offsetHeight - 6, behavior: 'smooth'}); });
   addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd(); })();
 $('keyBtn').addEventListener('click', () => keyCard());
 $('evalBtn').addEventListener('click', evalCard);
