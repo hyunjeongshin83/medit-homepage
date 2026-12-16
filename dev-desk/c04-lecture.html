@@ -5,55 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C04 바이브코딩 기초 · 클릭 강의</title>
 <meta name="claude:search" content="바이브코딩 기초 강의를 클릭하거나 화살표 키로 한 장씩 넘겨 보는 슬라이드 강의예요. 기획서, 데이터베이스, API, 함수 호출, 커넥터, 서버, 앱 게시를 그림과 자막으로 설명해요. 자막은 켜고 끌 수 있어요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--ink:#14213d;--sub:#4a5568;--line:#d7dde8;--bg:#f4f6fa;--card:#fff;--ac:#0f766e;--ac2:#e9f5f3;--warn:#b45309;--warn2:#fff7e6;--blue:#1d4ed8;--blue2:#eaf0ff}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
-header.top{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--ink);color:#fff;font-size:14px;flex-wrap:wrap}
-header.top b{margin-right:auto}
-header.top button,header.top select{font:inherit;font-size:13px;border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:6px;padding:4px 8px;cursor:pointer}
+:root{--navy:#0a2540;--ink:#0f2236;--sub:#52637a;--line:#dbe4ee;--sky:#8fd3ff;--sky2:#eaf6ff;--pink:#ff5c8a;--pink2:#ffeaf0;--mint2:#e7f7f2;--mint:#14806b;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;color:var(--ink);font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+body{background:var(--navy);background-image:radial-gradient(circle at 1px 1px,rgba(143,211,255,.16) 1px,transparent 0),radial-gradient(1200px 600px at 85% -10%,rgba(143,211,255,.18),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(255,92,138,.14),transparent 60%);background-size:22px 22px,auto,auto;background-attachment:fixed}
+header.top{display:flex;align-items:center;gap:10px;padding:10px 18px;color:#fff;font-size:14px;flex-wrap:wrap}
+header.top b{margin-right:auto;font-weight:700;letter-spacing:-.01em}
+header.top b::before{content:"";display:inline-block;width:22px;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--pink) 50%,var(--sky) 50%);margin-right:8px;vertical-align:middle}
+header.top button,header.top select,header.top a{font:inherit;font-size:13px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;text-decoration:none}
 header.top select option{color:#000}
-#bar{height:4px;background:#ffffff22}#bar i{display:block;height:100%;width:0;background:#5eead4;transition:width .2s}
-main{max-width:1060px;margin:0 auto;padding:14px}
-.deck{position:relative}
-section.slide{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px 18px;min-height:560px;box-shadow:0 2px 10px #0000000d;cursor:pointer}
-section.slide.on{display:block}
-.part{font-size:13px;color:var(--ac);font-weight:700;letter-spacing:.02em;margin-bottom:4px}
-h1{font-size:30px;margin:0 0 6px}h2{font-size:25px;margin:0 0 14px}
-p,li{font-size:17px;line-height:1.6}
+#bar{height:3px;background:rgba(255,255,255,.12)}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--pink));transition:width .25s}
+main{max-width:1080px;margin:0 auto;padding:16px}
+section.slide{display:none;position:relative;overflow:hidden;background:var(--card);border-radius:22px;padding:30px 36px 22px;min-height:580px;box-shadow:0 20px 50px rgba(3,14,30,.45);cursor:pointer}
+section.slide.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+section.slide>*:not(.deco){position:relative;z-index:1}
+section.slide::after{content:"";position:absolute;z-index:0;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:28px solid var(--sky2);pointer-events:none}
+.part{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--navy);font-weight:700;background:var(--sky2);border-radius:999px;padding:4px 12px 4px 8px;margin-bottom:10px}
+.part::before{content:"";width:20px;height:9px;border-radius:5px;background:linear-gradient(90deg,var(--pink) 50%,var(--navy) 50%)}
+h1{font-size:46px;line-height:1.08;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:30px;line-height:1.15;margin:0 0 16px;letter-spacing:-.02em;position:relative;z-index:1}
+p,li{font-size:17px;line-height:1.65}
 ul{padding-left:22px;margin:8px 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfcfe}
-.ok{background:var(--ac2);border-color:#99d5cc}.no{background:var(--warn2);border-color:#f3c98b}.bl{background:var(--blue2);border-color:#b9c9f5}
-table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
-th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-th{background:#eef2f7}
-code,pre{font-family:ui-monospace,Consolas,"D2Coding",monospace;font-size:14px}
-pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:10px 12px;overflow:auto;white-space:pre-wrap;margin:8px 0}
-.tag{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;background:#eef2f7;margin-right:4px}
-.cap{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px;color:var(--sub);font-size:15px;line-height:1.6}
-.cap::before{content:"자막  ";font-weight:700;color:var(--ac)}
+li::marker{color:var(--pink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.box{border-radius:16px;padding:14px 16px;background:#f5f8fc}
+.ok{background:var(--mint2)}.no{background:var(--pink2)}.bl{background:var(--sky2)}
+.box b{color:var(--navy)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;margin:8px 0;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--navy);color:#fff;font-weight:600}
+td{background:#fff}
+tr:nth-child(even) td{background:#f7fafd}
+tr:last-child td{border-bottom:0}
+code,pre{font-family:ui-monospace,"D2Coding",Consolas,monospace;font-size:14px}
+td code,p code,li code{background:var(--sky2);border-radius:6px;padding:1px 6px}
+pre{background:var(--navy);color:#dbeafe;border-radius:14px;padding:12px 14px;overflow:auto;white-space:pre-wrap;margin:8px 0}
+.cap{position:relative;z-index:1;margin:18px auto 0;max-width:880px;background:rgba(10,37,64,.9);color:#fff;border-radius:14px;padding:10px 16px;font-size:15px;line-height:1.6;text-align:center}
+.cap::before{content:"자막";display:inline-block;font-size:11px;font-weight:700;color:var(--navy);background:var(--sky);border-radius:999px;padding:1px 8px;margin-right:8px;vertical-align:2px}
 body.nocap .cap{display:none}
-svg{width:100%;height:auto;display:block;margin:6px 0}
-svg text{font-family:inherit;fill:#14213d}
-svg .b{fill:#fff;stroke:#94a3b8;stroke-width:1.5}
-svg .g{fill:#e9f5f3;stroke:#0f766e;stroke-width:1.5}
-svg .y{fill:#fff7e6;stroke:#b45309;stroke-width:1.5}
-svg .u{fill:#eaf0ff;stroke:#1d4ed8;stroke-width:1.5}
-svg .ln{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#ah)}
-svg .sm{font-size:13px;fill:#4a5568}
-.img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
-nav.ctl{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
-nav.ctl button{font:inherit;font-size:15px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
-nav.ctl button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
-#num{font-size:14px;color:var(--sub)}
-.hint{font-size:13px;color:var(--sub);text-align:center;margin-top:6px}
-@media (max-width:760px){.two{grid-template-columns:1fr}section.slide{padding:18px 16px;min-height:0}h1{font-size:24px}h2{font-size:21px}p,li{font-size:16px}}
-@media print{header.top,nav.ctl,.hint{display:none}section.slide{display:block;page-break-after:always;box-shadow:none}}
+svg{width:100%;height:auto;display:block;margin:8px 0;position:relative;z-index:1}
+svg text{font-family:inherit;fill:var(--ink)}
+svg rect.b,svg ellipse.b{fill:#fff;stroke:#c9d6e3;stroke-width:1.5}
+svg rect.g{fill:var(--sky2);stroke:#7cc3f0;stroke-width:1.5}
+svg rect.y{fill:var(--pink2);stroke:var(--pink);stroke-width:1.5}
+svg rect.u{fill:#e9edff;stroke:#5b74e6;stroke-width:1.5}
+svg rect.b,svg rect.g,svg rect.y,svg rect.u,svg ellipse.b{filter:drop-shadow(0 3px 6px rgba(10,37,64,.10))}
+svg .ln{stroke:#33475b;stroke-width:2;fill:none;marker-end:url(#ah)}
+svg .sm{font-size:13px;fill:var(--sub)}
+.img{max-width:100%;border-radius:16px;box-shadow:0 8px 24px rgba(10,37,64,.18)}
+a{color:#1f6fd1}
+nav.ctl{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
+nav.ctl button{font:inherit;font-size:15px;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;min-height:44px}
+nav.ctl button.p{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+nav.ctl button:disabled{opacity:.35;cursor:default}
+nav.ctl button:focus-visible,header.top button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#num{font-size:14px;color:#cfe3f5}
+.hint{font-size:13px;color:#9fb6cc;text-align:center;margin-top:8px}
+/* 표지 */
+section.slide.cover{background:var(--navy);color:#fff}
+section.slide.cover::after{border-color:rgba(143,211,255,.14)}
+section.slide.cover .part{background:rgba(143,211,255,.16);color:#fff}
+section.slide.cover h1{font-size:56px}
+section.slide.cover p{color:#d7e7f6}
+section.slide.cover svg .sm{fill:#bcd3ea}
+section.slide.cover svg .ln{stroke:#bcd3ea}
+section.slide.cover .cap{background:rgba(255,255,255,.1)}
+.deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+.deco i{position:absolute;display:block;border-radius:999px}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}section.slide{padding:20px 16px;min-height:0;border-radius:16px}h1,section.slide.cover h1{font-size:32px}h2{font-size:23px}p,li{font-size:16px}section.slide::after{display:none}}
+@media (prefers-reduced-motion:reduce){section.slide.on{animation:none}#bar i{transition:none}}
+@media print{body{background:#fff}header.top,nav.ctl,.hint,#bar{display:none}section.slide{display:block;page-break-after:always;box-shadow:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#33475b"/></marker></defs></svg>
 <header class="top">
   <b>C04 바이브코딩 기초 · 클릭 강의</b>
   <select id="jump" aria-label="슬라이드로 이동"></select>
@@ -65,7 +93,12 @@ nav.ctl button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
 <div class="deck" id="deck">
 
 <!-- 0 시작 -->
-<section class="slide" data-t="표지">
+<section class="slide cover" data-t="표지">
+  <div class="deco" aria-hidden="true">
+    <i style="right:56px;top:46px;width:150px;height:54px;background:linear-gradient(90deg,#ff5c8a 50%,#8fd3ff 50%);transform:rotate(-24deg);opacity:.95"></i>
+    <i style="right:200px;top:30px;width:84px;height:30px;background:linear-gradient(90deg,#ffffff 50%,#8fd3ff 50%);transform:rotate(16deg);opacity:.5"></i>
+    <i style="right:36px;top:128px;width:28px;height:28px;background:#8fd3ff;opacity:.45"></i>
+  </div>
   <div class="part">C04 · 온라인 4시간</div>
   <h1>바이브코딩 기초</h1>
   <p style="font-size:20px">말로 기획하고, AI가 만들고, 내가 검수하고, 하나씩 고친다.</p>
