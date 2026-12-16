@@ -183,18 +183,19 @@ function btn(label, fn, primary){ const b = el('button', 'b' + (primary ? ' p' :
 
 function keyCard(){
   const c = card('1. AI 고르고 내 API 키 넣기');
-  c.appendChild(el('p', null, '키는 이 브라우저에만 저장되고 MedIT로 보내지 않아요. 요금은 내 키로 나가니 각 회사 화면에서 월 한도를 꼭 정해 두세요. 공용 컴퓨터에서는 "기억하기"를 켜지 마세요.'));
-  const pl = el('label', null, 'AI'); pl.htmlFor = 'provIn'; c.appendChild(pl);
+  const f = el('form'); f.noValidate = true; f.autocomplete = 'off'; c.appendChild(f);
+  f.appendChild(el('p', null, '키는 이 브라우저에만 저장되고 MedIT로 보내지 않아요. 요금은 내 키로 나가니 각 회사 화면에서 월 한도를 꼭 정해 두세요. 공용 컴퓨터에서는 "기억하기"를 켜지 마세요.'));
+  const pl = el('label', null, 'AI'); pl.htmlFor = 'provIn'; f.appendChild(pl);
   const sel = el('select'); sel.id = 'provIn'; sel.style.cssText = 'width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff';
   Object.keys(PROVIDERS).forEach(k => { const o = el('option', null, PROVIDERS[k].name); o.value = k; sel.appendChild(o); });
-  sel.value = st.provider; c.appendChild(sel);
-  const info = el('p'); c.appendChild(info);
-  const lab = el('label', null, 'API 키'); lab.htmlFor = 'keyIn'; c.appendChild(lab);
-  const inp = el('input'); inp.id = 'keyIn'; inp.type = 'password'; inp.autocomplete = 'off'; c.appendChild(inp);
-  const ml = el('label', null, '모델 (비워 두면 자동으로 골라요)'); ml.htmlFor = 'modelIn'; c.appendChild(ml);
-  const mi = el('input'); mi.id = 'modelIn'; mi.autocomplete = 'off'; mi.setAttribute('list', 'modelList'); mi.value = st.model; c.appendChild(mi);
-  const dl = el('datalist'); dl.id = 'modelList'; c.appendChild(dl);
-  const rl = el('label'); const cb = el('input'); cb.type = 'checkbox'; cb.id = 'remember'; cb.style.width = 'auto'; rl.appendChild(cb); rl.appendChild(document.createTextNode(' 이 기기에서 기억하기')); c.appendChild(rl);
+  sel.value = st.provider; f.appendChild(sel);
+  const info = el('p'); f.appendChild(info);
+  const lab = el('label', null, 'API 키'); lab.htmlFor = 'keyIn'; f.appendChild(lab);
+  const inp = el('input'); inp.id = 'keyIn'; inp.type = 'password'; inp.autocomplete = 'off'; f.appendChild(inp);
+  const ml = el('label', null, '모델 (비워 두면 자동으로 골라요)'); ml.htmlFor = 'modelIn'; f.appendChild(ml);
+  const mi = el('input'); mi.id = 'modelIn'; mi.autocomplete = 'off'; mi.setAttribute('list', 'modelList'); mi.value = st.model; f.appendChild(mi);
+  const dl = el('datalist'); dl.id = 'modelList'; f.appendChild(dl);
+  const rl = el('label'); const cb = el('input'); cb.type = 'checkbox'; cb.id = 'remember'; cb.style.width = 'auto'; rl.appendChild(cb); rl.appendChild(document.createTextNode(' 이 기기에서 기억하기')); f.appendChild(rl);
   const sync = () => {
     const P = PROVIDERS[sel.value];
     info.replaceChildren(document.createTextNode((P.note ? P.note + ' ' : '')));
@@ -227,7 +228,8 @@ function keyCard(){
     catch (e) { info.textContent = '목록을 못 가져왔어요: ' + e.message; }
   }));
   row.appendChild(btn('체험 모드로 보기', () => { inp.value = 'demo'; row.firstChild.click(); }));
-  c.appendChild(row);
+  f.appendChild(row);
+  row.firstChild.type = 'submit'; f.addEventListener('submit', e => e.preventDefault());
 }
 
 function specCard(){
