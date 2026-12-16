@@ -112,6 +112,68 @@ function sse(chunks){ const enc = new TextEncoder(); let i = 0; return {ok: true
     assert.strictEqual(d.getElementById('f_who').value, '혈압약 먹는 할머니 1명', '자료로 7칸이 안 채워짐');
     assert.deepStrictEqual(errors, []);
   });
+  await check('디자인 칸: 비워도 만들기, 참고 사이트는 참조 링크로', async () => {
+    const posts = [];
+    const {w, d, errors} = make(async (url, opt = {}) => {
+      if (!opt.method) return {ok: true, status: 200, json: async () => ({data: [{id: 'claude-opus-5-5', created: 1}]})};
+      posts.push(JSON.parse(opt.body));
+      return sse(['data: {"type":"content_block_delta","delta":{"type":"text_delta","text":"됐어요\\n```html\\n<p>A</p>\\n```"}}\n\n']);
+    });
+    d.getElementById('keyIn').value = 'k'; B(d, '키 저장').click(); await sleep(50);
+    assert.ok(d.getElementById('f_design'), '디자인 칸 없음');
+    B(d, '예시로 채우기').click(); d.getElementById('f_design').value = '';
+    B(d, '이 기획서로 만들기').click(); await sleep(150);
+    assert.ok(d.querySelector('iframe') && d.querySelector('iframe').srcdoc.includes('<p>A</p>'), '디자인 칸 비우면 못 만듦');
+    assert.ok(!JSON.stringify(posts[0].messages).includes('디자인 (선택)'), '빈 디자인 칸이 요청에 들어감');
+    d.getElementById('resetBtn').click(); await sleep(30);
+    B(d, '예시로 채우기').click(); d.getElementById('f_design').value = '파란색 둥근 버튼, 참고 https://www.mfds.go.kr/design';
+    B(d, '이 기획서로 만들기').click(); await sleep(150);
+    const u = JSON.stringify(posts[1].messages);
+    assert.ok(u.includes('파란색 둥근 버튼'), '디자인 칸이 요청에 없음');
+    assert.ok(u.includes('www.mfds.go.kr/design'), '참고 사이트가 참조 링크로 안 들어감');
+    assert.ok(posts[1].system && JSON.stringify(posts[1].system).includes('디자인 칸'), '디자인 규칙 없음');
+    assert.deepStrictEqual(errors, []);
+  });
+  await check('구현 점검(체험) + 만족도', async () => {
+    const {w, d, errors} = make(async () => { throw new Error('x'); });
+    w.MEDIT_TEST_MS = 300;
+    d.getElementById('keyIn').value = 'demo'; B(d, '키 저장').click(); await sleep(30);
+    B(d, '예시로 채우기').click(); B(d, '이 기획서로 만들기').click(); await sleep(800);
+    const rb = [...d.querySelectorAll('button')].find(b => b.getAttribute('aria-label') === '만족도 4점'); assert.ok(rb, '만족도 단추 없음'); rb.click();
+    let st = JSON.parse(w.localStorage.getItem('medit-builder-v1'));
+    assert.strictEqual(st.log[st.log.length - 1].sat, 4, '만족도 저장 안 됨');
+    d.getElementById('checkBtn').click(); B(d, '구현 점검 시작').click(); await sleep(2500);
+    const rep = [...d.querySelectorAll('.report')].pop().textContent;
+    assert.ok(rep.includes('구현 점수') && rep.includes('93점'), '구현 점수 없음: ' + rep.slice(0, 80));
+    assert.ok(rep.includes('AI별 비교') && rep.includes('4.0점'), 'AI별 비교·만족도 없음');
+    st = JSON.parse(w.localStorage.getItem('medit-builder-v1'));
+    assert.ok(st.checks && st.checks.length === 1 && st.log.some(l => l.ask === '구현 점검'), '점검 기록 없음');
+    assert.ok(!d.querySelector('iframe[aria-hidden]'), '숨은 테스트 창이 남음');
+    assert.deepStrictEqual(errors, []);
+  });
+  await check('자동 클릭 테스트 동작', async () => {
+    const lit = html.match(/const HARNESS = ('[\s\S]*?<\\\/script>');/); assert.ok(lit, 'HARNESS 없음');
+    const H = eval(lit[1]);
+    const app = '<!DOCTYPE html><html><head><style>.x{color:#b91c1c}</style></head><body><button id="b">오늘 먹음</button><div id="w"><span class="d x">✗</span></div><script>document.getElementById("b").onclick=function(){var w=document.getElementById("w");w.innerHTML="<span class=\\"d\\">✓</span>"}<\/script>' + H + '</body></html>';
+    const run = async steps => { const dom = new JSDOM(app, {runScripts: 'dangerously'}); const r = new Promise(ok => dom.window.addEventListener('message', e => { if (e.data && e.data.medit === 'testResult') ok(e.data); })); await sleep(20); dom.window.postMessage({medit: 'test', id: 'x', steps}, '*'); return await r; };
+    assert.strictEqual((await run([{do: 'expect', sel: '.d.x', min: 1, color: 'red'}])).ok, true, '색 확인 실패');
+    assert.strictEqual((await run([{do: 'click', text: '오늘 먹음'}, {do: 'expect', sel: '#w .d:last-child', text: '✓'}])).ok, true, '클릭 후 확인 실패');
+    assert.strictEqual((await run([{do: 'click', sel: '#없음'}])).ok, false, '없는 버튼을 통과로 봄');
+    assert.strictEqual((await run([{do: 'expect', text: '없는 글'}])).ok, false, '없는 글을 통과로 봄');
+    assert.strictEqual((await run([{do: 'reload'}])).ok, null, '새로고침을 직접 확인으로 안 봄');
+  });
+  await check('키 눈 단추·아이콘·색', async () => {
+    const {w, d, errors} = make(async () => { throw new Error('x'); });
+    const k = d.getElementById('keyIn'), e = d.getElementById('keyEye');
+    assert.ok(e, '눈 단추 없음'); assert.strictEqual(k.type, 'password');
+    k.value = 'demo'; e.click(); assert.strictEqual(k.type, 'text', '눈을 눌러도 안 보임'); assert.strictEqual(e.getAttribute('aria-pressed'), 'true');
+    e.click(); assert.strictEqual(k.type, 'password', '다시 눌러도 안 숨겨짐');
+    e.click(); B(d, '키 저장').click(); await sleep(30);
+    for (const id of ['keyBtn','dbBtn','pubBtn','photoBtn','iconBtn','checkBtn','evalBtn','logBtn','resetBtn']) assert.ok(d.querySelector('#' + id + ' svg.i use'), id + ' 아이콘 없음');
+    assert.ok(d.querySelector('link[rel=icon]'), '파비콘 없음');
+    assert.ok(/--bur:#8a1c3c/.test(html) && /--blue:#2f6fe4/.test(html) && /--bg:#0b0b0e/.test(html), '버건디·블루·검은 바탕 색 없음');
+    assert.deepStrictEqual(errors, []);
+  });
   let fail = 0; for (const [s, n] of results) { console.log(s, n); if (s !== 'ok') fail++; }
   process.exit(fail ? 1 : 0);
 })();
