@@ -76,6 +76,7 @@ pre.code{background:var(--navy);color:#dbeafe;border-radius:10px;padding:10px;ma
 <body>
 <header>
   <b>MedIT 앱 만들기 챗봇</b>
+  <button type="button" id="keyBtn">AI·키 바꾸기</button>
   <button type="button" id="pubBtn">게시하기</button>
   <button type="button" id="photoBtn">사진 넣기</button>
   <button type="button" id="iconBtn">아이콘 만들기</button>
@@ -200,10 +201,9 @@ function keyCard(){
   }, true));
   row.appendChild(btn('모델 목록 보기', async () => {
     const v = inp.value.trim(); if (!v || v === 'demo') { inp.focus(); return; }
-    const old = [st.provider, key]; st.provider = sel.value; key = v;
-    try { const list = await listModels(); dl.replaceChildren(); list.forEach(m => { const o = el('option'); o.value = m.id; dl.appendChild(o); }); if (!mi.value) mi.value = pickModel(list) || ''; info.textContent = list.length + '개 모델을 찾았어요. 모델 칸을 눌러 고를 수 있어요.'; }
+    const prov = sel.value;
+    try { const list = await listModels(prov, v); dl.replaceChildren(); list.forEach(m => { const o = el('option'); o.value = m.id; dl.appendChild(o); }); if (!mi.value && sel.value === prov) mi.value = pickModel(list, prov) || ''; info.textContent = list.length + '개 모델을 찾았어요. 모델 칸을 눌러 고를 수 있어요.'; }
     catch (e) { info.textContent = '목록을 못 가져왔어요: ' + e.message; }
-    finally { [st.provider, key] = old; }
   }));
   row.appendChild(btn('체험 모드로 보기', () => { inp.value = 'demo'; row.firstChild.click(); }));
   c.appendChild(row);
@@ -358,29 +358,30 @@ async function readSSE(res, onData){
   }
 }
 
-function authHeaders(p){
-  if (p === 'claude') return {'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'};
-  if (p === 'gemini') return {'x-goog-api-key': key};
-  const h = {'Authorization': 'Bearer ' + key};
+function authHeaders(p, k){
+  k = k || key;
+  if (p === 'claude') return {'x-api-key': k, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'};
+  if (p === 'gemini') return {'x-goog-api-key': k};
+  const h = {'Authorization': 'Bearer ' + k};
   if (p === 'openrouter') { h['HTTP-Referer'] = location.origin; h['X-Title'] = 'MedIT App Builder'; }
   return h;
 }
 
-async function listModels(){
-  const p = st.provider, P = PROVIDERS[p];
+async function listModels(p, k){
+  p = p || st.provider; k = k || key; const P = PROVIDERS[p];
   let url;
   if (p === 'claude') url = 'https://api.anthropic.com/v1/models?limit=100';
   else if (p === 'gemini') url = 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200';
   else url = P.base + '/models';
-  const res = await fetch(url, {headers: authHeaders(p)});
+  const res = await fetch(url, {headers: authHeaders(p, k)});
   if (!res.ok) throw await errOf(res);
   const j = await res.json();
   if (p === 'gemini') return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => ({id: String(m.name).replace(/^models\//, ''), created: 0}));
   return (j.data || []).map(m => ({id: m.id, created: m.created || (m.created_at ? Date.parse(m.created_at) / 1000 : 0)}));
 }
 
-function pickModel(list){
-  const p = st.provider, ids = list.map(m => m.id);
+function pickModel(list, p){
+  p = p || st.provider; const ids = list.map(m => m.id);
   const bad = /(audio|realtime|tts|transcribe|image|search|embed|instruct|moderation|whisper|dall|vision|live|aqa|learnlm|gemma|nano|lite)/i;
   if (p === 'claude') return ids.includes(PROVIDERS.claude.model) ? PROVIDERS.claude.model : (ids.find(i => /opus/.test(i)) || ids[0]);
   if (p === 'openrouter') return 'openrouter/auto';
@@ -1180,6 +1181,7 @@ $('noteBtn').addEventListener('click', noteBox);
 $('iconBtn').addEventListener('click', iconCard);
 $('photoBtn').addEventListener('click', photoCard);
 $('pubBtn').addEventListener('click', publishCard);
+$('keyBtn').addEventListener('click', () => keyCard());
 $('evalBtn').addEventListener('click', evalCard);
 $('dlBtn').addEventListener('click', () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([st.html], {type: 'text/html'})); a.download = 'index.html';
