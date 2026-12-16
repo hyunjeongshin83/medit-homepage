@@ -103,21 +103,23 @@ fieldset.q{margin:0}legend{padding:0 6px}
 <header class="band hero" id="top"><div class="wrap" style="display:block">
 <h1>이슈 등록 매뉴얼</h1>
 <p class="lead">이슈는 내 저장소에 남기는 질문 쪽지예요. 제목 앞의 <b>[MedIT 질문]</b>이나 <b>[MedIT 검토]</b>를 보고 MedIT 창구 챗봇이 답해요.</p>
-<p class="note">먼저 <a href="setup.html">세팅 카드</a> 1~7번을 마쳐야 답이 달려요. 오전 9시~밤 12시에는 30분 안팎으로 답이 와요.</p>
+<p class="note">먼저 <a href="setup.html">세팅 카드</a> 1~7번을 마쳐야 답이 달려요. 하루 5번(10·13·16·19·22시) 쌓인 질문에 한꺼번에 답이 와요.</p>
 </div></header>
 <section class="band" id="quick"><div class="wrap"><h2>바로 질문하기</h2>
 <p class="lead">내 저장소 주소를 넣고 단추를 누르면, 제목이 채워진 질문(또는 검토) 양식이 GitHub에서 열려요. 내용만 쓰고 <b>Submit new issue</b>를 누르면 돼요.</p>
 <form id="qf" onsubmit="return false" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0">
-<label for="repo" style="flex:1 1 100%;font-weight:600">내 저장소 주소</label>
+<label for="repo" style="flex:1 1 100%;font-weight:600">내 저장소 주소 (저장소 안의 이슈 링크를 넣어도 돼요)</label>
 <input id="repo" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://github.com/my-github-id/my-repo" style="flex:1 1 320px;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:transparent;color:inherit">
 <button class="btn" type="button" id="goAsk">질문하기</button>
 <button class="btn ghost" type="button" id="goReview">결과 검토 신청</button>
 </form>
 <p class="note" id="qmsg" role="status"></p>
 <p class="note">GitHub에 로그인돼 있어야 열려요. 저장소를 <a href="setup.html">세팅 카드</a>로 등록해야 챗봇이 답해요. 주소는 이 기기에만 기억돼요. 환자정보·개인정보·비밀번호·API 키는 적지 마세요.</p>
+<p class="note"><b>양식에 같이 적으면 좋아요:</b> 게시한 사이트 주소(GitHub Pages·Netlify·내 도메인)와 결과 화면 캡처. 주소를 적으면 챗봇이 화면도 함께 봐요.</p>
+<p class="note"><b>GitHub 저장소와 관계없는 문의</b>(행사·자료·진로 등)는 메일로 보내 주세요. <a href="mailto:hyunjeong.shin@sookmyung.ac.kr?subject=%5B%EB%B0%94%EC%9D%B4%EB%B8%8C%EC%BD%94%EB%94%A9%20%EB%8F%99%EC%95%84%EB%A6%AC%5D%20%EB%AC%B8%EC%9D%98">hyunjeong.shin@sookmyung.ac.kr</a></p>
 </div></section>
 <section class="band alt" id="kinds"><div class="wrap"><h2>이슈는 두 가지예요</h2><div class="cards">
-<div class="card"><h3>[MedIT 질문]</h3><p class="sub">막혔을 때</p><ol><li>에러가 나거나 방법을 모를 때 써요.</li><li>답을 받고, 원하면 수정안(PR)도 받아요.</li></ol><a class="btn" href="downloads/medit-question.yml" download>질문 양식 파일</a></div>
+<div class="card"><h3>[MedIT 질문]</h3><p class="sub">막혔을 때</p><ol><li>에러가 나거나 방법을 모를 때 써요.</li><li>사이트 주소를 적으면 화면도 함께 봐요.</li><li>답을 받고, 원하면 수정안(PR)도 받아요.</li></ol><a class="btn" href="downloads/medit-question.yml" download>질문 양식 파일</a></div>
 <div class="card"><h3>[MedIT 검토]</h3><p class="sub">다 만든 뒤 확인받을 때</p><ol><li>내 사이트 결과 화면(PC·휴대폰)을 찍어 코드와 함께 봐요.</li><li>오류, 보안(키 노출), 고치면 좋을 점을 정리해 줘요.</li><li>요청사항을 적고 "검토 후 수정안(PR)까지"를 고르면 그대로 고친 PR이 와요.</li></ol><a class="btn" href="downloads/medit-review.yml" download>검토 양식 파일</a></div>
 </div><p class="note"><b>라벨은 필요 없어요.</b> 챗봇은 제목 앞 글자만 봐요. 그러니 제목의 [MedIT 질문]·[MedIT 검토]는 지우지 마세요.</p></div></section>
 <section class="band" id="setup-forms"><div class="wrap"><h2>양식 파일 넣기 (처음 한 번)</h2><ol class="steps">
@@ -131,6 +133,7 @@ fieldset.q{margin:0}legend{padding:0 6px}
 <li><div><b>제목</b><span>[MedIT 질문] 뒤에 한 줄로 적어요. 예: [MedIT 질문] 저장 버튼을 눌러도 아무 일이 없어요</span></div></li>
 <li><div><b>무엇이 안 되나요</b><span>하려던 것, 실제로 일어난 일, 에러 글자를 그대로 붙여 넣어요. 사진만 올리면 읽지 못해요.</span></div></li>
 <li><div><b>어느 파일·화면</b><span>예: index.html 복약 시간표 화면</span></div></li>
+<li><div><b>결과 화면 주소·캡처 (선택)</b><span>게시한 사이트 주소를 적고, 화면 캡처를 끌어다 놓아요. 개인정보가 보이면 가려요.</span></div></li>
 <li><div><b>원하는 도움</b><span>"답만" 또는 "수정안(PR)까지"를 골라 Submit new issue를 눌러요.</span></div></li>
 </ol><div class="cards" style="margin-top:20px">
 <div class="card"><h3>좋은 예</h3><pre style="white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;margin:0">[MedIT 질문] 저장 버튼을 눌러도 아무 일이 없어요
@@ -180,7 +183,7 @@ fieldset.q{margin:0}legend{padding:0 6px}
 <div class="card"><h3>댓글 명령어</h3><p class="sub">이슈 댓글에 적어요</p><ol><li><code>/질문</code> 더 묻고 싶을 때. 질문 내용을 함께 적어요.</li><li><code>/수정</code> 답을 보고 PR로 고쳐 받고 싶을 때. 바라는 점을 함께 적어요.</li><li><code>/검토</code> 고친 뒤 다시 검토받고 싶을 때 (검토 이슈에서).</li><li>명령어는 이슈를 연 사람이 적어야 돌아요.</li></ol></div>
 <div class="card"><h3>수정안(PR) 받는 법</h3><p class="sub">내가 확인하고 반영해요</p><ol><li>답에 있는 PR 링크를 눌러요.</li><li>Files changed 탭에서 바뀐 곳을 확인해요.</li><li>Actions(자동 빌드)가 초록색이면 Merge pull request → Confirm을 눌러요.</li><li>원하지 않으면 Close pull request를 눌러요.</li><li>해결되면 이슈에서 Close issue를 눌러요.</li></ol></div>
 <div class="card"><h3>하면 안 되는 것</h3><p class="sub">모두를 위해</p><ol><li>환자정보·개인정보·비밀번호·API 키·.env 파일은 이슈와 저장소에 올리지 않아요.</li><li>내 API 키는 MedIT를 포함해 누구에게도 보내지 않아요.</li><li>한 이슈에는 한 가지 문제만 적어요.</li></ol></div>
-</div><p class="note">MedIT 창구 챗봇은 한 달에 처리할 수 있는 건수가 정해져 있어요. 한도에 닿으면 담당자가 직접 확인해 답해요. 내 키로 쓰는 <a href="setup.html#mybot">내 챗봇(@claude)</a>은 이 한도와 상관없어요.</p></div></section>
+</div><p class="note">MedIT 창구 챗봇은 하루 5번(10·13·16·19·22시) 쌓인 질문에 한꺼번에 답하고, 한 달 예산이 정해져 있어요. 예산에 닿으면 담당자가 직접 확인해 답해요. 내 키로 쓰는 <a href="setup.html#mybot">내 챗봇(@claude)</a>은 이 한도와 상관없어요.</p></div></section>
 <footer class="band"><div class="wrap"><span>MedIT · 숙명여자대학교 창업보육센터</span><a href="./">MedIT 개발 창구</a></div></footer>
 <script>
 {
