@@ -69,9 +69,10 @@ input[type=file]{font-size:14px;width:100%}
 pre.code{background:var(--navy);color:#dbeafe;border-radius:10px;padding:10px;max-height:240px;overflow:auto;font-size:12px;white-space:pre-wrap}
 .dots::after{content:"…";animation:d 1s steps(3) infinite}
 @keyframes d{0%{content:"."}50%{content:".."}100%{content:"..."}}
-@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);height:auto}.panel{height:82vh}header{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header::-webkit-scrollbar{display:none}header b{flex-shrink:0;font-size:16px}header a,header button{flex-shrink:0;white-space:nowrap}#jump{display:block}}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);height:auto}.panel{height:82vh}header{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header::-webkit-scrollbar{display:none}header b{flex-shrink:0;font-size:16px}header a,header button{flex-shrink:0;white-space:nowrap}}
 .mdt{border-collapse:collapse;margin:6px 0;font-size:14px;background:#fff;white-space:normal}.mdt td,.mdt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}.mdt th{background:#eef3f9}
 #jump{display:none;position:fixed;right:14px;bottom:14px;z-index:20;font:inherit;font-size:14px;font-weight:700;border:0;border-radius:999px;padding:10px 16px;background:var(--sky);color:var(--navy);box-shadow:0 6px 18px rgba(3,14,30,.35);cursor:pointer}
+@media (max-width:860px){#jump{display:block}}
 @media (prefers-reduced-motion:reduce){.dots::after{animation:none}}
 </style>
 </head>
