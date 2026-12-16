@@ -4,91 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MedIT 앱 만들기 챗봇</title>
-<meta name="claude:search" content="기획서나 리서치 자료·데이터 파일·따라 하고 싶은 앱 화면 녹화를 올리면 Claude·ChatGPT·Gemini 등 내가 고른 AI가 한 파일짜리 웹앱을 만들어 옆 화면에 바로 미리보기로 보여 주는 앱 만들기 챗봇이에요. 대화창 카드로 한 가지씩 고치기, 다음 페이지 만들기, 저장 붙이기 같은 다음 단계를 고르고, 수정 기록을 남겨요. 남색 바탕에 흰 카드, 채팅과 미리보기가 나란히 놓인 화면이에요.">
+<meta name="claude:search" content="기획서나 리서치 자료·데이터 파일·따라 하고 싶은 앱 화면 녹화를 올리면 Claude·ChatGPT·Gemini 등 내가 고른 AI가 한 파일짜리 웹앱을 만들어 옆 화면에 바로 미리보기로 보여 주는 앱 만들기 챗봇이에요. 대화창 카드로 한 가지씩 고치기, 다음 페이지 만들기, 저장 붙이기 같은 다음 단계를 고르고, 수정 기록을 남겨요. 검은 바탕에 버건디·블루 강조색, 채팅과 미리보기가 나란히 놓인 화면이에요.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 40'><rect x='9' y='1' width='10' height='6' rx='2' fill='%238a1c3c'/><rect x='11' y='7' width='6' height='5' fill='%23d0557c'/><rect x='6' y='12' width='16' height='26' rx='3' fill='%230b0b0e' stroke='%238db8ff' stroke-width='1.6'/><path d='M7 24q3.5-2 7 0t7 0v11q0 2-2 2H9q-2 0-2-2z' fill='%232f6fe4'/></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--navy:#0a2540;--ink:#0f2236;--sub:#52637a;--line:#dbe4ee;--sky:#8fd3ff;--sky2:#eaf6ff;--accent:#1f6feb;--note:#f1f5fb;--mint2:#e7f7f2}
+:root{color-scheme:dark;--bg:#0b0b0e;--panel:#141419;--card:#1b1b23;--card2:#23232d;--field:#0f0f14;--ink:#eef0f5;--sub:#a9aebb;--line:#2c2c38;--line2:#43435a;--bur:#8a1c3c;--bur2:#d0557c;--blue:#2f6fe4;--blue2:#8db8ff;--navy:var(--bur)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
-body{font:16px/1.55 "Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--navy);background-image:radial-gradient(circle at 1px 1px,rgba(143,211,255,.14) 1px,transparent 0);background-size:22px 22px}
-header{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#fff;flex-wrap:wrap}
-header b{margin-right:auto;font-size:17px}
-header b::before{content:"";display:inline-block;width:22px;height:10px;border-radius:6px;background:linear-gradient(90deg,#fff 50%,var(--sky) 50%);margin-right:8px;vertical-align:middle}
-header a,header button{font:inherit;font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);border-radius:999px;padding:6px 12px;text-decoration:none;cursor:pointer}
+body{font:16px/1.55 "Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:radial-gradient(900px 520px at 0% -8%,rgba(138,28,60,.34),transparent 62%),radial-gradient(900px 560px at 100% 0%,rgba(47,111,228,.22),transparent 60%),var(--bg);background-attachment:fixed}
+a{color:var(--blue2)}
+svg.i{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;align-items:center;gap:8px;padding:10px 16px;color:#fff;flex-wrap:wrap}
+header b{margin-right:auto;font-size:17px;display:inline-flex;align-items:center;gap:8px}
+header b svg.logo{width:22px;height:30px}
+header a,header button{font:inherit;font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 12px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+header a:hover,header button:hover{border-color:var(--bur2);background:rgba(138,28,60,.22)}
+header a svg.i,header button svg.i{color:var(--bur2)}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;padding:0 14px 14px;height:calc(100% - 58px)}
-.panel{background:#fff;border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 40px rgba(3,14,30,.4)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 #chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:92%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-break:break-word}
-.me{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
-.bot{align-self:flex-start;background:#f2f6fb;border-bottom-left-radius:4px}
-.card{align-self:stretch;border-radius:16px;padding:14px;background:var(--sky2)}
-.card.warn{background:var(--note);border:1px solid var(--line)}.card.ok{background:var(--mint2)}
-.card h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.me{align-self:flex-end;background:var(--bur);color:#fff;border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:var(--card2);border-bottom-left-radius:4px}
+.card{align-self:stretch;border-radius:16px;padding:14px;background:var(--card);border:1px solid var(--line)}
+.card.warn{border-color:rgba(208,85,124,.45)}.card.ok{border-color:rgba(47,111,228,.6)}
+.card h3{margin:0 0 8px;font-size:16px;color:#fff}
 .card p{margin:4px 0;font-size:14px;color:var(--sub)}
-.card label{display:block;font-size:13px;font-weight:600;margin:8px 0 3px}
-.card input,.card textarea,#box textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.card label{display:block;font-size:13px;font-weight:600;margin:8px 0 3px;color:var(--ink)}
+.card input,.card textarea,.card select,#box textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;background:var(--field);color:var(--ink)}
 .card textarea{min-height:44px;resize:vertical}
+.pw{display:flex;gap:6px;align-items:stretch}.pw input{flex:1}
+.pw button{flex-shrink:0;width:46px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);color:var(--blue2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.pw button svg.i{width:20px;height:20px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-button.b{font:inherit;font-size:14px;border-radius:999px;padding:9px 14px;min-height:40px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-button.b.p{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+button.b{font:inherit;font-size:14px;border-radius:999px;padding:9px 14px;min-height:40px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);cursor:pointer}
+button.b:hover{border-color:var(--blue)}
+button.b.p{background:var(--bur);border-color:var(--bur);color:#fff;font-weight:700}
+button.b.p:hover{background:#a3234a;border-color:var(--bur2)}
 button.b:disabled{opacity:.45;cursor:default}
-button.b:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue2);outline-offset:1px}
 #box{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);align-items:stretch}
 #box .b{white-space:nowrap;flex-shrink:0}
 #box textarea{min-height:44px;max-height:140px;resize:none}
 .pv{display:flex;flex-direction:column;height:100%}
 .pvbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.pvbar b{margin-right:auto;color:var(--navy)}
-.seg button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;padding:6px 10px;cursor:pointer}
+.pvbar b{margin-right:auto;color:#fff}
+.seg button{font:inherit;font-size:13px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);padding:6px 10px;cursor:pointer}
 .seg button:first-child{border-radius:999px 0 0 999px}.seg button:last-child{border-radius:0 999px 999px 0}
-.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.stage{flex:1;display:flex;justify-content:center;align-items:flex-start;background:#eef3f8;overflow:auto;padding:12px}
-iframe{border:0;background:#fff;width:100%;height:100%;border-radius:12px;box-shadow:0 6px 20px rgba(10,37,64,.15)}
-.stage.phone iframe{width:390px;max-width:100%;height:760px;border:12px solid #111827;border-radius:40px}
-.stage.tablet iframe{width:768px;max-width:100%;height:1000px;border:14px solid #111827;border-radius:28px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stage{flex:1;display:flex;justify-content:center;align-items:flex-start;background:#0e0e13;overflow:auto;padding:12px}
+iframe{border:0;background:#fff;width:100%;height:100%;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.stage.phone iframe{width:390px;max-width:100%;height:760px;border:12px solid #000;border-radius:40px;box-shadow:0 0 0 1px var(--line2),0 10px 30px rgba(0,0,0,.6)}
+.stage.tablet iframe{width:768px;max-width:100%;height:1000px;border:14px solid #000;border-radius:28px;box-shadow:0 0 0 1px var(--line2),0 10px 30px rgba(0,0,0,.6)}
 .stage.code{display:block}
 .stage.code pre{margin:0;height:100%;min-height:400px;max-height:none}
 .gh input{font-size:15px}
-.report{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;max-height:420px;overflow:auto}
+.report{white-space:pre-wrap;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;max-height:420px;overflow:auto}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
-.pgrid figure{margin:0;background:#fff;border:2px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px;cursor:pointer}
-.pgrid figure[aria-pressed=true]{border-color:var(--accent)}
-.pgrid img{width:100%;height:96px;object-fit:cover;display:block;background:#eef3f8}
-.pgrid figcaption{padding:4px 6px;color:var(--sub);line-height:1.35}.pgrid .nc{color:#b91c1c;font-weight:600}
-.pad{display:block;width:240px;max-width:100%;aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair}
-.iconOut{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}.iconOut img{width:96px;height:96px;background:#fff;border-radius:20px;border:1px solid var(--line)}.iconOut img.s{width:40px;height:40px;border-radius:10px}
-.sw{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}.sw button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
-input[type=color]{width:44px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:#fff}
+.pgrid figure{margin:0;background:var(--field);border:2px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px;cursor:pointer}
+.pgrid figure[aria-pressed=true]{border-color:var(--blue)}
+.pgrid img{width:100%;height:96px;object-fit:cover;display:block;background:#0e0e13}
+.pgrid figcaption{padding:4px 6px;color:var(--sub);line-height:1.35}.pgrid .nc{color:#ff8fb0;font-weight:600}
+.pad{display:block;width:240px;max-width:100%;aspect-ratio:1;background:#fff;border:1px solid var(--line2);border-radius:12px;touch-action:none;cursor:crosshair}
+.iconOut{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}.iconOut img{width:96px;height:96px;background:#fff;border-radius:20px;border:1px solid var(--line2)}.iconOut img.s{width:40px;height:40px;border-radius:10px}
+.sw{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}.sw button{width:28px;height:28px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line2);cursor:pointer}
+input[type=color]{width:44px;height:32px;padding:0;border:1px solid var(--line2);border-radius:8px;background:var(--field)}
 .files{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-input[type=file]{font-size:14px;width:100%}
+.chip{font-size:13px;background:var(--field);border:1px solid var(--line2);border-radius:999px;padding:4px 10px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line2)}
+input[type=file]{font-size:14px;width:100%;color:var(--sub)}
 .empty{color:var(--sub);text-align:center;margin-top:20%;font-size:15px}
 .tok{font-size:12px;color:var(--sub);padding:0 12px 8px}
-pre.code{background:var(--navy);color:#dbeafe;border-radius:10px;padding:10px;max-height:240px;overflow:auto;font-size:12px;white-space:pre-wrap}
+pre.code{background:#08080b;color:#d6e4ff;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:240px;overflow:auto;font-size:12px;white-space:pre-wrap}
 .dots::after{content:"…";animation:d 1s steps(3) infinite}
 @keyframes d{0%{content:"."}50%{content:".."}100%{content:"..."}}
 @media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);height:auto}.panel{height:82vh}header{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header::-webkit-scrollbar{display:none}header b{flex-shrink:0;font-size:16px}header a,header button{flex-shrink:0;white-space:nowrap}}
-.mdt{border-collapse:collapse;margin:6px 0;font-size:14px;background:#fff;white-space:normal}.mdt td,.mdt th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}.mdt th{background:#eef3f9}
-header #jump{display:none;background:var(--sky);color:var(--navy);border-color:var(--sky);font-weight:700}
-@media (max-width:860px){header{position:sticky;top:0;z-index:20;background:var(--navy)}header #jump{display:inline-block}}
+.mdt{border-collapse:collapse;margin:6px 0;font-size:14px;background:var(--field);white-space:normal}.mdt td,.mdt th{border:1px solid var(--line2);padding:4px 8px;text-align:left;vertical-align:top}.mdt th{background:#262633;color:#fff}
+.mdt b,.report b{color:#fff}
+header #jump{display:none;background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+@media (max-width:860px){header{position:sticky;top:0;z-index:20;background:var(--bg)}header #jump{display:inline-block}}
 @media (prefers-reduced-motion:reduce){.dots::after{animation:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-logo" viewBox="0 0 28 40"><rect x="9" y="1" width="10" height="6" rx="2" fill="#8a1c3c"/><rect x="11" y="7" width="6" height="5" fill="#d0557c"/><rect x="6" y="12" width="16" height="26" rx="3" fill="#0b0b0e" stroke="#8db8ff" stroke-width="1.6"/><path d="M7 24q3.5-2 7 0t7 0v11q0 2-2 2H9q-2 0-2-2z" fill="#2f6fe4"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M18 5l2 2"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-9 8"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12h6M12 9v6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m9 11 3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7M6 10v10h12V10"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+</svg>
 <header>
-  <b>MedIT 앱 만들기 챗봇</b>
+  <b><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg>MedIT 앱 만들기 챗봇</b>
   <button type="button" id="jump">미리보기 ↓</button>
-  <button type="button" id="keyBtn">AI·키 바꾸기</button>
-  <button type="button" id="dbBtn">DB 붙이기</button>
-  <button type="button" id="pubBtn">게시하기</button>
-  <button type="button" id="photoBtn">사진 넣기</button>
-  <button type="button" id="iconBtn">아이콘 만들기</button>
-  <button type="button" id="evalBtn">게시 전 평가</button>
-  <button type="button" id="logBtn">수정 기록 복사</button>
-  <button type="button" id="resetBtn">새로 시작</button>
-  <a href="index.html">개발 창구</a>
+  <button type="button" id="keyBtn"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg>AI·키 바꾸기</button>
+  <button type="button" id="dbBtn"><svg class="i" aria-hidden="true"><use href="#i-db"/></svg>DB 붙이기</button>
+  <button type="button" id="pubBtn"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>게시하기</button>
+  <button type="button" id="photoBtn"><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg>사진 넣기</button>
+  <button type="button" id="iconBtn"><svg class="i" aria-hidden="true"><use href="#i-app"/></svg>아이콘 만들기</button>
+  <button type="button" id="checkBtn"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>구현 점검</button>
+  <button type="button" id="evalBtn"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>게시 전 평가</button>
+  <button type="button" id="logBtn"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>수정 기록 복사</button>
+  <button type="button" id="resetBtn"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg>새로 시작</button>
+  <a href="index.html"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>개발 창구</a>
 </header>
 <div class="wrap">
   <section class="panel" aria-label="대화">
@@ -130,13 +157,15 @@ const FIELDS = [
   ['data','데이터 칸','입력받는 항목, 저장이 필요 없으면 "없음"'],
   ['screens','화면','몇 개, 무엇이 보이는지'],
   ['done','완료 기준 3개','눌러서 확인되는 문장 3개'],
-  ['not','안 할 것','오늘 만들지 않을 기능']
+  ['not','안 할 것','오늘 만들지 않을 기능'],
+  ['design','디자인 (선택)','색·글꼴·분위기, 참고 사이트 주소. 비우면 AI가 정해요. 생김새를 따라 하려면 그 화면 캡처를 아래 자료로 올려요', true]
 ];
-const EXAMPLE = {who:'자기 전 약을 자주 잊는 대학생 1명',problem:'먹었는지 기억이 안 나서 두 번 먹을까 걱정된다',features:'① 오늘 먹었는지 체크한다 ② 최근 7일 기록을 보여준다 ③ 안 먹은 날을 빨간색으로 표시한다',data:'날짜, 약 이름, 먹음 여부, 메모 (나 혼자 한 기기 → 브라우저 저장)',screens:'1개 (체크 버튼 + 7일 표)',done:'① 체크 버튼을 누르면 오늘 칸이 "먹음"으로 바뀐다 ② 새로고침해도 체크가 남아 있다 ③ 7일 중 안 먹은 날이 빨간색이다',not:'로그인, 알림 푸시, 다른 사람과 공유'};
+const EXAMPLE = {who:'자기 전 약을 자주 잊는 대학생 1명',problem:'먹었는지 기억이 안 나서 두 번 먹을까 걱정된다',features:'① 오늘 먹었는지 체크한다 ② 최근 7일 기록을 보여준다 ③ 안 먹은 날을 빨간색으로 표시한다',data:'날짜, 약 이름, 먹음 여부, 메모 (나 혼자 한 기기 → 브라우저 저장)',screens:'1개 (체크 버튼 + 7일 표)',done:'① 체크 버튼을 누르면 오늘 칸이 "먹음"으로 바뀐다 ② 새로고침해도 체크가 남아 있다 ③ 7일 중 안 먹은 날이 빨간색이다',not:'로그인, 알림 푸시, 다른 사람과 공유',design:'차분한 남색과 흰색, 둥근 버튼, 큰 글자, 장식 없이 단순하게'};
 const SYSTEM = `너는 약학대학 학생과 작은 웹앱을 만드는 개발 파트너다. MedIT 앱 만들기 패턴을 따른다.
 순서: 기획서 7칸 확인(빈칸이면 코드 없이 빈칸만 최대 3개 질문) → 완성본 한 번에 → 완료 기준 3개 자가 검수(✓ 됨/✗ 안 됨/? 확인 필요) → 한 번에 한 가지만 수정(나머지는 그대로).
 만드는 방식: HTML 파일 1개(HTML·CSS·JS 한 파일), 휴대폰 화면 우선(반응형), 글자 16px 이상, 화면 글은 쉬운 한국어. 저장은 필요할 때만: 나 혼자 한 기기면 localStorage, 여러 명·여러 기기면 DB가 필요하다고 말하고 학생이 고르게 한다. 외부 주소에서 스크립트를 불러오지 않는다.
-안전: API 키·비밀번호·토큰을 코드에 넣지 않는다. 단 하나의 예외: 학생이 "DB 붙이기"로 준 Firebase 웹 설정의 apiKey와 projectId는 공개용 값이라 Firestore 주소에 그대로 넣는다(AI 회사 키·GitHub 토큰·비밀번호는 여전히 넣지 않는다). 실제 환자·개인 정보를 넣지 않고 예시 데이터에는 "예시 데이터"라고 표시한다. 진단·처방·복용량 결정을 대신하지 않고, 약 정보 앱에는 "참고용이며 약사·의사와 상의하세요"를 넣는다. 모르는 약 정보는 지어내지 않는다. 게시·결제·삭제·가입은 학생이 직접 하도록 단계만 알려 준다.
+안전: API 키·비밀번호·토큰을 코드에 넣지 않는다. 단 하나의 예외: 학생이 "DB 붙이기"로 준 Firebase 웹 설정의 apiKey와 projectId는 공개용 값이라 Firestore 주소에 그대로 넣는다(AI 회사 키·GitHub 토큰·비밀번호는 여전히 넣지 않는다). 실제 환자·개인 정보를 넣지 않고 예시 데이터에는 "예시 데이터"라고 표시한다. 진단·처방·복용량 결정을 대신하지 않고, 약 정보 앱에는 "참고용이며 약사·의사와 상의하세요"를 넣는다. 모르는 약 정보는 지어내지 않는다.
+디자인: 기획서에 디자인 칸이 있으면 그 색·글꼴·분위기를 따른다. 디자인 칸의 참고 사이트는 분위기와 배치만 참고하고, 그 사이트의 이름·로고·그림·문구·고유한 모습은 베끼지 않는다. 디자인 칸이 비어 있으면 읽기 쉬운 차분한 디자인을 네가 정한다. 게시·결제·삭제·가입은 학생이 직접 하도록 단계만 알려 준다.
 자료·화면: 학생이 올린 리서치 자료·데이터는 앱의 내용과 데이터로 쓴다. 데이터가 크면 앞부분 최대 200행만 앱 안에 예시로 넣고, 나머지는 앱에 "CSV 파일 불러오기" 기능을 두어 학생이 직접 읽게 한다. 학생이 올린 다른 앱의 화면·녹화는 화면 배치와 흐름(화면 순서, 버튼 위치와 하는 일, 정보 묶는 방식)을 비슷하게 따라 만든다. 그 앱만의 고유한 모습인 이름·로고·아이콘·그림·사진·문구·브랜드 색 조합은 쓰지 않고 새로 만든다.
 출력 형식: 첫 줄은 한 일 한 문장. 코드를 줄 때는 \`\`\`html 코드 블록을 정확히 하나, 그 안에 전체 파일. 코드 블록 뒤에 완료 기준 확인표와 학생이 직접 눌러 볼 순서(3줄 이내). 길게 설명하지 않는다.`;
 
@@ -186,12 +215,19 @@ function keyCard(){
   const f = el('form'); f.noValidate = true; f.autocomplete = 'off'; c.appendChild(f);
   f.appendChild(el('p', null, '키는 이 브라우저에만 저장되고 MedIT로 보내지 않아요. 요금은 내 키로 나가니 각 회사 화면에서 월 한도를 꼭 정해 두세요. 공용 컴퓨터에서는 "기억하기"를 켜지 마세요.'));
   const pl = el('label', null, 'AI'); pl.htmlFor = 'provIn'; f.appendChild(pl);
-  const sel = el('select'); sel.id = 'provIn'; sel.style.cssText = 'width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff';
+  const sel = el('select'); sel.id = 'provIn'; sel.style.cssText = 'width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--field);color:var(--ink)';
   Object.keys(PROVIDERS).forEach(k => { const o = el('option', null, PROVIDERS[k].name); o.value = k; sel.appendChild(o); });
   sel.value = st.provider; f.appendChild(sel);
   const info = el('p'); f.appendChild(info);
   const lab = el('label', null, 'API 키'); lab.htmlFor = 'keyIn'; f.appendChild(lab);
-  const inp = el('input'); inp.id = 'keyIn'; inp.type = 'password'; inp.autocomplete = 'off'; f.appendChild(inp);
+  const inp = el('input'); inp.id = 'keyIn'; inp.type = 'password'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('autocorrect', 'off');
+  const pw = el('div', 'pw'); pw.appendChild(inp);
+  const eye = el('button'); eye.type = 'button'; eye.setAttribute('aria-label', '키 보이기'); eye.setAttribute('aria-pressed', 'false'); eye.id = 'keyEye';
+  const eyeIcon = n => '<svg class="i" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; eye.innerHTML = eyeIcon('eye');
+  const hideKey = () => { inp.type = 'password'; eye.setAttribute('aria-pressed', 'false'); eye.setAttribute('aria-label', '키 보이기'); eye.innerHTML = eyeIcon('eye'); };
+  eye.addEventListener('click', () => { if (inp.type === 'password') { inp.type = 'text'; eye.setAttribute('aria-pressed', 'true'); eye.setAttribute('aria-label', '키 숨기기'); eye.innerHTML = eyeIcon('eyeoff'); } else hideKey(); inp.focus(); });
+  pw.appendChild(eye); f.appendChild(pw);
+  f.appendChild(el('p', null, '눈 단추를 누르면 넣은 키가 보여서 잘못 붙었는지 확인할 수 있어요. 다른 사람이 화면을 볼 때는 누르지 마세요.'));
   const ml = el('label', null, '모델 (비워 두면 자동으로 골라요)'); ml.htmlFor = 'modelIn'; f.appendChild(ml);
   const mi = el('input'); mi.id = 'modelIn'; mi.autocomplete = 'off'; mi.setAttribute('list', 'modelList'); mi.value = st.model; f.appendChild(mi);
   const dl = el('datalist'); dl.id = 'modelList'; f.appendChild(dl);
@@ -208,7 +244,7 @@ function keyCard(){
   const row = el('div', 'row');
   row.appendChild(btn('키 저장', async () => {
     const v = inp.value.trim(); if (!v) { inp.focus(); return; }
-    st.provider = sel.value; st.model = mi.value.trim(); key = v; inp.value = '';
+    st.provider = sel.value; st.model = mi.value.trim(); key = v; inp.value = ''; hideKey();
     try { sessionStorage.setItem(keyName(st.provider), v); if (cb.checked) localStorage.setItem(keyName(st.provider), v); else localStorage.removeItem(keyName(st.provider)); } catch(e) {}
     save();
     const P = PROVIDERS[st.provider];
@@ -233,8 +269,8 @@ function keyCard(){
 }
 
 function specCard(){
-  const c = card('2. 1쪽 기획서 (7칸)');
-  c.appendChild(el('p', null, '기획이 먼저예요. 7칸이 다 차야 만들 수 있어요. 실제 개인 정보는 넣지 마세요.'));
+  const c = card('2. 1쪽 기획서 (7칸 + 디자인)');
+  c.appendChild(el('p', null, '기획이 먼저예요. 7칸이 다 차야 만들 수 있어요. 디자인 칸은 비워도 돼요. 실제 개인 정보는 넣지 마세요.'));
   c.appendChild(el('p', null, '기획서를 넣는 방법은 세 가지예요. ① 7칸에 직접 쓰기 ② 이미 쓴 기획서 파일(PDF·워드·txt)을 아래 "자료 올리기"에 올리고 "올린 기획서로 7칸 채우기" ③ 자료만 올리고 "올린 자료로 자동으로 만들기"(기획서와 앱을 한 번에).'));
   const ins = {};
   FIELDS.forEach(([k, label, ph]) => {
@@ -254,9 +290,9 @@ function specCard(){
   }));
   row.appendChild(btn('이 기획서로 만들기', () => {
     const spec = {}; const missing = [];
-    FIELDS.forEach(([k, label]) => { spec[k] = ins[k].value.trim(); if (!spec[k]) missing.push(label); });
+    FIELDS.forEach(([k, label, , opt]) => { spec[k] = ins[k].value.trim(); if (!spec[k] && !opt) missing.push(label); });
     if (missing.length) { say('빈칸이 있어요: ' + missing.join(', ') + '. 채운 뒤 다시 눌러 주세요.'); return; }
-    st.spec = spec; save();
+    st.spec = spec; designLinks(spec.design); save();
     say('기획서로 만들어 줘', 'me');
     run('new', '');
   }, true));
@@ -264,7 +300,7 @@ function specCard(){
 }
 
 function uploadBox(c){
-  const box = el('div'); box.style.cssText = 'margin-top:12px;padding:12px;border-radius:12px;background:#fff;border:1px dashed #9fb3c8';
+  const box = el('div'); box.style.cssText = 'margin-top:12px;padding:12px;border-radius:12px;background:var(--field);border:1px dashed var(--line2)';
   box.appendChild(el('h3', null, '자료 올리기 (선택)'));
   box.appendChild(el('p', null, '기획서(PDF·워드 docx·txt·md, 한글 파일은 PDF로 저장), 리서치 결과, 데이터(csv·tsv·json), 따라 하고 싶은 앱의 스크린샷이나 화면 녹화(mp4·webm)를 올리면 그걸로 앱을 만들어요. 파일은 이 브라우저 안에서만 읽고, 내가 고른 AI 회사로만 보내요. MedIT 서버로는 가지 않아요.'));
   box.appendChild(el('p', null, '환자 정보, 이름·연락처·주민번호 같은 개인정보가 든 자료는 올리지 마세요. 엑셀은 CSV로 저장해서 올려 주세요. 다른 앱 화면은 배치와 흐름을 비슷하게 따라 하고, 그 앱의 이름·로고·아이콘·그림·문구·브랜드 색은 새로 만들어요.'));
@@ -392,12 +428,12 @@ async function fillSpec(ins){
     let txt;
     if (key === 'demo') txt = '```json\n' + JSON.stringify(EXAMPLE) + '\n```';
     else {
-      const r = await callAI('올린 기획서·자료를 읽고 1쪽 기획서 7칸만 채워 줘. 코드는 만들지 마. ```json 코드 블록 하나로 쓰고, 키는 who, problem, features, data, screens, done, not 이고 값은 한국어 문장이야. 자료에 없는 칸은 합리적으로 정하고 끝에 "(추정)"을 붙여.' + dataText() + linksText() + mediaText(), () => {}, media.slice(), undefined, {web: (st.links || []).length > 0});
+      const r = await callAI('올린 기획서·자료를 읽고 1쪽 기획서 7칸만 채워 줘. 코드는 만들지 마. ```json 코드 블록 하나로 쓰고, 키는 who, problem, features, data, screens, done, not, design 이고 값은 한국어 문장이야. 자료에 없는 칸은 합리적으로 정하고 끝에 "(추정)"을 붙여. design은 자료에 색·글꼴·분위기·참고 사이트가 있을 때만 쓰고 없으면 빈 문자열.' + dataText() + linksText() + mediaText(), () => {}, media.slice(), undefined, {web: (st.links || []).length > 0});
       st.tokens.in += r.usage.input_tokens || 0; st.tokens.out += r.usage.output_tokens || 0; txt = r.text;
     }
     const js = [...txt.matchAll(/```json\s*\n([\s\S]*?)```/g)].pop(); const spec = js && JSON.parse(js[1]);
     if (!spec || typeof spec !== 'object') throw new Error('AI 답에서 기획서를 찾지 못했어요. 한 번 더 눌러 주세요.');
-    FIELDS.forEach(([k]) => { if (spec[k]) ins[k].value = String(spec[k]); });
+    FIELDS.forEach(([k]) => { if (spec[k] && ins[k]) ins[k].value = String(spec[k]); });
     st.draft = {}; FIELDS.forEach(([k]) => st.draft[k] = ins[k].value.trim());
     st.log.push({at: new Date().toLocaleString('ko-KR'), ai: key === 'demo' ? '체험 모드' : PROVIDERS[st.provider].name + ' · ' + modelOf(), ask: '올린 기획서로 7칸 채우기', result: '기획서 7칸', check: ''}); save(); cost();
     b.classList.remove('dots'); b.textContent = '기획서 7칸을 채웠어요' + (key === 'demo' ? '(체험 모드라 예시로 채움)' : '') + '. "(추정)" 칸을 확인해 고친 뒤 "이 기획서로 만들기"를 눌러 주세요.';
@@ -406,13 +442,19 @@ async function fillSpec(ins){
 }
 function mediaText(){ return media.length ? `\n\n함께 보낸 화면 ${media.length}장은 학생이 따라 하고 싶은 앱의 화면이에요. 화면 배치와 흐름은 비슷하게 하고, 이름·로고·아이콘·그림·문구·브랜드 색은 새로 만들어 주세요.` : ''; }
 
-function specText(){ return FIELDS.map(([k, label]) => `| ${label} | ${st.spec[k]} |`).join('\n'); }
+function specText(){ return FIELDS.filter(([k, , , opt]) => !opt || String(st.spec[k] || '').trim()).map(([k, label]) => `| ${label} | ${String(st.spec[k] || '').replace(/\|/g, '/').replace(/\n/g, ' ')} |`).join('\n'); }
+function designLinks(d){
+  const urls = (String(d || '').match(/https:\/\/[^\s,)]+/gi) || []).filter(u => !(st.links || []).some(l => l.url.replace(/\/$/, '') === u.replace(/\/$/, '')));
+  if (!urls.length) return;
+  const r = parseLinks((st.links || []).map(l => l.url + (l.note ? ' ' + l.note : '')).concat(urls.map(u => u + ' 디자인 참고 사이트')).join('\n'));
+  st.links = r.links; say('디자인 칸의 참고 사이트를 참조 링크에 넣었어요. ' + r.msg);
+}
 
 function buildUser(mode, ask){
   if (mode === 'auto') {
     const d = st.draft || {};
-    const given = FIELDS.filter(([k]) => d[k]).map(([k, label]) => `| ${label} | ${d[k]} |`).join('\n');
-    return `아래 자료로 앱을 자동으로 만들어 줘. 순서: (1) 1쪽 기획서 7칸을 \`\`\`json 코드 블록 하나로 써 줘. 키는 who, problem, features, data, screens, done, not 이고 값은 한국어 문장. 자료에서 알 수 없는 칸은 합리적으로 정하고 끝에 "(추정)"을 붙여. (2) 그 기획서로 완성본을 \`\`\`html 코드 블록 하나로 줘. (3) 완료 기준 확인표.` + (given ? `\n\n학생이 이미 채운 칸(이 내용을 따라):\n| 칸 | 내용 |\n|---|---|\n${given}` : '') + dataText() + linksText() + mediaText();
+    const given = FIELDS.filter(([k]) => d[k]).map(([k, label]) => `| ${label} | ${String(d[k]).replace(/\|/g, '/')} |`).join('\n');
+    return `아래 자료로 앱을 자동으로 만들어 줘. 순서: (1) 1쪽 기획서 7칸을 \`\`\`json 코드 블록 하나로 써 줘. 키는 who, problem, features, data, screens, done, not, design 이고 값은 한국어 문장. 자료에서 알 수 없는 칸은 합리적으로 정하고 끝에 "(추정)"을 붙여. design은 자료에 색·글꼴·분위기가 있을 때만 쓰고 없으면 빈 문자열. (2) 그 기획서로 완성본을 \`\`\`html 코드 블록 하나로 줘. (3) 완료 기준 확인표.` + (given ? `\n\n학생이 이미 채운 칸(이 내용을 따라):\n| 칸 | 내용 |\n|---|---|\n${given}` : '') + dataText() + linksText() + mediaText();
   }
   const spec = '1쪽 기획서\n| 칸 | 내용 |\n|---|---|\n' + specText();
   if (mode === 'notes') {
@@ -697,13 +739,13 @@ function photoCard(){
   const c = card('사진 넣기');
   c.appendChild(el('p', null, '공개 사진을 찾아 앱에 넣어요. 사진마다 작가와 라이선스 표기가 앱 아래 "사진 출처"에 자동으로 들어가요. 사람 얼굴이 크게 나온 사진은 피하고, 상업 이용 불가 표시가 있는 사진은 팔거나 광고하는 앱에 쓰지 마세요.'));
   const pl = el('label', null, '사진 찾을 곳'); pl.htmlFor = 'photoProv'; c.appendChild(pl);
-  const sel = el('select'); sel.id = 'photoProv'; sel.style.cssText = 'width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff';
+  const sel = el('select'); sel.id = 'photoProv'; sel.style.cssText = 'width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--field);color:var(--ink)';
   Object.keys(PHOTO).forEach(k => { const o = el('option', null, PHOTO[k].name); o.value = k; sel.appendChild(o); }); sel.value = st.photoProv || 'commons'; c.appendChild(sel);
   const kw = el('div'); c.appendChild(kw);
   const kl = el('label', null, '사진 API 키'); kl.htmlFor = 'photoKey'; kw.appendChild(kl);
   const ki = el('input'); ki.id = 'photoKey'; ki.type = 'password'; ki.autocomplete = 'off'; kw.appendChild(ki);
   const kp = el('p'); kw.appendChild(kp);
-  const guide = el('div'); guide.style.cssText = 'background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:6px'; kw.appendChild(guide);
+  const guide = el('div'); guide.style.cssText = 'background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:6px'; kw.appendChild(guide);
   const sync = () => {
     const P = PHOTO[sel.value]; kw.hidden = !P.key; guide.replaceChildren();
     if (!P.key) return;
@@ -751,7 +793,7 @@ function photoCard(){
     chk.appendChild(el('p', null, '사진마다 확인하고 모두 체크해야 넣을 수 있어요. 이 점검은 법률 판단이 아니라 확인 순서예요.'));
     const boxes = [];
     picked.forEach((ph, i) => {
-      const w = el('div'); w.style.cssText = 'background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0';
+      const w = el('div'); w.style.cssText = 'background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0';
       const t = el('div', 'thumbs'); const im = el('img'); im.src = ph.thumb; im.alt = ph.credit; im.referrerPolicy = 'no-referrer'; t.appendChild(im); w.appendChild(t);
       w.appendChild(el('p', null, (i + 1) + '. ' + ph.who + ' · ' + ph.lic));
       w.appendChild(el('p', null, '상업 이용: ' + (ph.nc ? '안 돼요(판매·광고 앱에 쓰면 안 돼요)' : '돼요') + ' · 수정(자르기·색 바꾸기): ' + (ph.nd ? '안 돼요' : '돼요') + ' · 출처 표기: 앱에 자동으로 넣어요'));
@@ -819,7 +861,7 @@ function iconCard(){
     const w3 = el('div'); w3.appendChild(el('div', null, '작게')); const sm = el('img', 's'); sm.src = iconUrl(); sm.alt = '만든 아이콘 작게'; w3.appendChild(sm); res.appendChild(w3);
   };
   const hl = el('label', null, '보정 방법'); hl.htmlFor = 'fixHow'; c.appendChild(hl);
-  const how = el('select'); how.id = 'fixHow'; how.style.cssText = 'width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff';
+  const how = el('select'); how.id = 'fixHow'; how.style.cssText = 'width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--field);color:var(--ink)';
   [['svg', '깔끔한 도형 아이콘으로 다시 그리기 (지금 고른 AI, SVG)'], ['openai', '이미지 모델로 보정 (OpenAI 키)'], ['gemini', '이미지 모델로 보정 (Gemini 키)']].forEach(([v, t]) => { const o = el('option', null, t); o.value = v; how.appendChild(o); });
   c.appendChild(how);
   const ikw = el('div'); const ikl = el('label', null, '이미지 모델용 키 (이 탭에만 저장)'); ikl.htmlFor = 'imgKey'; const ik = el('input'); ik.id = 'imgKey'; ik.type = 'password'; ik.autocomplete = 'off'; ikw.appendChild(ikl); ikw.appendChild(ik); ikw.hidden = true; c.appendChild(ikw);
@@ -1017,6 +1059,108 @@ function cost(){
   $('tok').textContent = `지금까지 토큰: 입력 ${t.in.toLocaleString()} · 출력 ${t.out.toLocaleString()}` + (claude ? ` (약 $${(t.in / 1e6 * 4 + t.out / 1e6 * 20).toFixed(2)}, Opus 5.5 기준 추정)` : ' (요금은 쓰는 회사 화면에서 확인하세요)');
 }
 
+// 만족도: 결과마다 1~5점
+function rateRow(bubble, i){
+  const box = el('div', 'row'); box.style.marginTop = '8px';
+  box.appendChild(el('span', null, '이번 결과 만족도'));
+  for (let n = 1; n <= 5; n++) { const b = btn(String(n), () => { if (!st.log[i]) return; st.log[i].sat = n; save(); box.replaceChildren(el('span', null, '만족도 ' + n + '점을 남겼어요. 수정 기록과 구현 점검의 AI별 비교에 들어가요.')); }); b.style.minWidth = '44px'; b.setAttribute('aria-label', '만족도 ' + n + '점'); box.appendChild(b); }
+  bubble.appendChild(box);
+}
+
+// 구현 점검: 완료 기준 자동 클릭 테스트 + 기획서 대비 AI 채점
+const IMPL_SYS = `너는 학생 웹앱이 기획서대로 만들어졌는지 확인하는 시험관이다. 받은 기획서와 코드를 보고 \`\`\`json 코드 블록 하나만 쓴다. 다른 말은 쓰지 않는다.
+형식: {"tests":[{"name":"완료 기준 문장","steps":[동작...]}],"scores":[{"item":"항목","score":0,"reason":"근거 한 문장"}],"summary":"한 문장 총평"}
+tests: 완료 기준마다 하나. 동작은 아래만 쓴다.
+- {"do":"click","sel":"CSS 선택자"} 또는 {"do":"click","text":"버튼에 보이는 글자"}
+- {"do":"type","sel":"CSS 선택자","value":"넣을 글"}
+- {"do":"wait","ms":300}
+- {"do":"reload"} (새로고침해야 확인되는 기준일 때)
+- {"do":"expect","sel":"CSS 선택자","text":"들어 있어야 할 글(선택)","count":개수(선택),"min":최소 개수(선택),"color":"red|green|blue(선택)"} 또는 {"do":"expect","text":"화면 어딘가에 보여야 할 글"}
+선택자와 글자는 코드에 실제로 있는 것만 쓴다. 동작은 기준 하나에 8개 이하.
+scores: 항목은 "핵심 기능 ①", "핵심 기능 ②", "핵심 기능 ③", "화면", "데이터 칸", "안 할 것 지킴", 그리고 기획서에 디자인 칸이 있으면 "디자인". score는 0(안 됨), 1(일부), 2(됨). 근거는 코드에서 실제로 본 것만 쓰고, 모르면 1점과 "확인 필요".`;
+const HARNESS = '<script>(function(){function W(ms){return new Promise(function(r){setTimeout(r,ms)})}var C="button,a,[role=button],input[type=button],input[type=submit],input[type=checkbox],input[type=radio],summary,label";function txt(e){return String(e.textContent||e.value||"").replace(/\\s+/g," ").trim()}function find(s){if(s.sel){try{return [].slice.call(document.querySelectorAll(s.sel))}catch(e){return []}}if(s.text){var a=[].slice.call(document.querySelectorAll(C));var x=a.filter(function(e){return txt(e)===s.text});if(x.length)return x;x=a.filter(function(e){return txt(e).indexOf(s.text)>=0});if(x.length)return x;return [].slice.call(document.querySelectorAll("body *")).filter(function(e){return !e.children.length&&txt(e).indexOf(s.text)>=0})}return []}function hue(c,w){var m=/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?/.exec(c||"");if(!m||(m[4]!==undefined&&+m[4]===0))return false;var r=+m[1],g=+m[2],b=+m[3];if(w==="red")return r>g+40&&r>b+40;if(w==="green")return g>r+30&&g>=b;if(w==="blue")return b>r+30&&b>=g-10;return false}addEventListener("message",async function(ev){var d=ev.data;if(!d||d.medit!=="test")return;var res={ok:true,note:""};try{var st=(d.steps||[]).slice(0,12);for(var i=0;i<st.length;i++){var s=st[i]||{};if(s.do==="reload"){res={ok:null,note:"새로고침은 미리보기에서 확인할 수 없어요. 내려받은 파일로 직접 확인해 주세요."};break}if(s.do==="wait"){await W(Math.min(+s.ms||300,2000));continue}var e=find(s);if(s.do==="click"){if(!e.length){res={ok:false,note:"누를 곳을 찾지 못했어요: "+(s.sel||s.text)};break}e[0].click();await W(250);continue}if(s.do==="type"){if(!e.length){res={ok:false,note:"입력 칸을 찾지 못했어요: "+(s.sel||s.text)};break}var t=e[0];t.focus();t.value=String(s.value==null?"":s.value);t.dispatchEvent(new Event("input",{bubbles:true}));t.dispatchEvent(new Event("change",{bubbles:true}));await W(150);continue}if(s.do==="expect"){if(!s.sel&&s.text!=null){if(txt(document.body).indexOf(String(s.text))<0){res={ok:false,note:"화면에 \\""+s.text+"\\"가 없어요"};break}continue}var f=e;if(s.text!=null)f=f.filter(function(x){return txt(x).indexOf(String(s.text))>=0});if(s.count!=null&&f.length!==+s.count){res={ok:false,note:(s.sel||"")+" 개수가 "+f.length+"개예요 (기대 "+s.count+"개)"};break}if(s.min!=null&&f.length<+s.min){res={ok:false,note:(s.sel||"")+" 개수가 "+f.length+"개예요 (최소 "+s.min+"개)"};break}if(s.count==null&&s.min==null&&!f.length){res={ok:false,note:"찾지 못했어요: "+(s.sel||"")+(s.text!=null?" \\""+s.text+"\\"":"")};break}if(s.color&&!f.some(function(x){var c=getComputedStyle(x);return hue(c.color,s.color)||hue(c.backgroundColor,s.color)})){res={ok:false,note:(s.sel||"")+" 색이 "+s.color+"가 아니에요"};break}continue}}}catch(err){res={ok:false,note:"앱 오류: "+String(err&&err.message||err).slice(0,80)}}parent.postMessage({medit:"testResult",id:d.id,ok:res.ok,note:res.note},"*")})})()<\/script>';
+function withHarness(html){
+  let h = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + SHIM) : SHIM + html;
+  return /<\/body>/i.test(h) ? h.replace(/<\/body>(?![\s\S]*<\/body>)/i, HARNESS + '</body>') : h + HARNESS;
+}
+function runOneTest(test, id){
+  return new Promise(done => {
+    const f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts allow-forms'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    f.style.cssText = 'position:fixed;left:-10000px;top:0;width:390px;height:760px;border:0;visibility:hidden';
+    let fin = false;
+    const end = r => { if (fin) return; fin = true; removeEventListener('message', on); clearTimeout(tm); f.remove(); done(r); };
+    const on = e => { if (e.source === f.contentWindow && e.data && e.data.medit === 'testResult' && e.data.id === id) end({ok: e.data.ok, note: String(e.data.note || '').slice(0, 160)}); };
+    addEventListener('message', on);
+    const tm = setTimeout(() => end({ok: null, note: '시간 안에 끝나지 않았어요. 직접 눌러 확인해 주세요.'}), window.MEDIT_TEST_MS || 8000);
+    f.addEventListener('load', () => setTimeout(() => { try { f.contentWindow.postMessage({medit: 'test', id, steps: test.steps || []}, '*'); } catch (e) { end({ok: null, note: '테스트를 시작하지 못했어요.'}); } }, 300));
+    f.srcdoc = withHarness(st.html); document.body.appendChild(f);
+  });
+}
+const DEMO_IMPL = {tests: [
+  {name: '① 체크 버튼을 누르면 오늘 칸이 "먹음"으로 바뀐다', steps: [{do: 'click', text: '오늘 먹음'}, {do: 'expect', sel: '#w .d:last-child', text: '✓'}]},
+  {name: '② 새로고침해도 체크가 남아 있다', steps: [{do: 'click', sel: '#b'}, {do: 'reload'}]},
+  {name: '③ 7일 중 안 먹은 날이 빨간색이다', steps: [{do: 'expect', sel: '.d.x', min: 1, color: 'red'}]}],
+  scores: [{item: '핵심 기능 ①', score: 2, reason: '"오늘 먹음" 버튼이 오늘 칸을 ✓로 바꿔요'}, {item: '핵심 기능 ②', score: 2, reason: '최근 7일 칸을 그려요'}, {item: '핵심 기능 ③', score: 2, reason: '안 먹은 날에 빨간 글자 칸(.x)을 써요'}, {item: '화면', score: 2, reason: '화면 1개에 버튼과 7일 표가 있어요'}, {item: '데이터 칸', score: 1, reason: '날짜·먹음 여부만 저장하고 약 이름·메모 칸이 없어요'}, {item: '안 할 것 지킴', score: 2, reason: '로그인·알림·공유 기능이 없어요'}, {item: '디자인', score: 2, reason: '남색 버튼, 둥근 모서리, 16px 글자'}],
+  summary: '기획서의 핵심 기능은 다 됐고, 데이터 칸 중 약 이름·메모가 빠졌어요. (체험 모드 예시)'};
+function implRows(arr){ return arr.map(r => '| ' + r.map(x => String(x == null ? '' : x).replace(/\|/g, '/').replace(/\n/g, ' ')).join(' | ') + ' |').join('\n'); }
+function compareText(){
+  const C = st.checks || []; if (!C.length) return '';
+  const by = {}; C.forEach(c => { by[c.ai] = c; });
+  const sat = ai => { const s = st.log.filter(l => l.ai === ai && l.sat).map(l => l.sat); return s.length ? (s.reduce((a, b) => a + b, 0) / s.length).toFixed(1) + '점 (' + s.length + '번)' : '-'; };
+  return '\n\n## AI별 비교 (이 기기에 쌓인 기록)\n| AI · 모델 | 구현 점수 | 자동 테스트 | 평균 만족도 |\n|---|---|---|---|\n' + implRows(Object.keys(by).map(ai => [ai, by[ai].score == null ? '-' : by[ai].score + '점', by[ai].pass + '/' + by[ai].total + ' 통과', sat(ai)]));
+}
+function checkCard(){
+  if (!st.html || !st.spec) { say('먼저 기획서로 앱을 만든 뒤에 구현 점검을 할 수 있어요.'); return; }
+  if (!key) { say('먼저 API 키를 넣어 주세요.'); keyCard(); return; }
+  const c = card('구현 점검');
+  c.appendChild(el('p', null, '기획서대로 만들어졌는지 두 가지로 봐요. ① 완료 기준을 숨은 미리보기에서 자동으로 눌러 보기 ② AI가 기능·화면·데이터·디자인을 기획서와 맞춰 보고 점수 매기기. 점수는 참고용이고, 마지막 확인은 직접 눌러 보는 거예요.'));
+  c.appendChild(el('p', null, '같은 기획서를 다른 AI로 만들고 다시 점검하면 아래에 AI별 점수와 만족도가 쌓여서 비교돼요. 채점은 지금 고른 AI가 해요.'));
+  const out = el('div', 'report'); const prev = compareText(); if (prev) mdInto(out, prev.trim()); out.hidden = !prev; c.appendChild(out);
+  const msg = el('p'); c.appendChild(msg);
+  const row = el('div', 'row');
+  row.appendChild(btn('구현 점검 시작', async e => {
+    const b = e.currentTarget;
+    if (busy) { msg.textContent = 'AI가 다른 일을 하는 중이에요. 끝난 뒤 다시 눌러 주세요.'; return; }
+    busy = true; $('send').disabled = true; b.disabled = true; out.hidden = true;
+    const ai = key === 'demo' ? '체험 모드' : PROVIDERS[st.provider].name + ' · ' + modelOf();
+    try {
+      let plan;
+      if (key === 'demo') plan = JSON.parse(JSON.stringify(DEMO_IMPL));
+      else {
+        msg.textContent = 'AI가 기획서와 코드를 맞춰 보는 중…';
+        const code = st.html.length > 60000 ? st.html.slice(0, 60000) + '\n<!-- 이후 생략 -->' : st.html;
+        const r = await callAI(`기획서:\n| 칸 | 내용 |\n|---|---|\n${specText()}\n\n코드:\n\`\`\`html\n${code}\n\`\`\``, () => {}, [], IMPL_SYS);
+        st.tokens.in += r.usage.input_tokens || 0; st.tokens.out += r.usage.output_tokens || 0; cost();
+        const js = [...r.text.matchAll(/```json\s*\n([\s\S]*?)```/g)].pop();
+        try { plan = JSON.parse(js ? js[1] : r.text.slice(r.text.indexOf('{'), r.text.lastIndexOf('}') + 1)); } catch (err) { plan = null; }
+        if (!plan || typeof plan !== 'object') throw new Error('AI 답에서 점검표를 찾지 못했어요. 한 번 더 눌러 주세요.');
+      }
+      const tests = (Array.isArray(plan.tests) ? plan.tests : []).slice(0, 5);
+      const scores = (Array.isArray(plan.scores) ? plan.scores : []).slice(0, 10).map(x => ({item: String(x.item || ''), score: Math.max(0, Math.min(2, Math.round(+x.score || 0))), reason: String(x.reason || '')}));
+      const res = [];
+      for (let i = 0; i < tests.length; i++) { msg.textContent = '완료 기준 ' + (i + 1) + '/' + tests.length + ' 자동으로 눌러 보는 중…'; res.push(await runOneTest(tests[i], 't' + Date.now() + i)); }
+      const pass = res.filter(r => r.ok === true).length, fail = res.filter(r => r.ok === false).length, unk = res.length - pass - fail;
+      const score = scores.length ? Math.round(scores.reduce((a, x) => a + x.score, 0) / (scores.length * 2) * 100) : null;
+      let md = '# 구현 점검 결과\n' + '- 구현 점수(AI 채점): ' + (score == null ? '못 매김' : '**' + score + '점** / 100') + '\n- 자동 테스트: **' + pass + '/' + res.length + ' 통과**' + (fail ? ', 실패 ' + fail : '') + (unk ? ', 직접 확인 ' + unk : '') + '\n- 채점한 AI: ' + ai + '\n';
+      if (plan.summary) md += '\n' + String(plan.summary) + '\n';
+      if (res.length) md += '\n## 완료 기준 자동 테스트\n| 완료 기준 | 결과 | 메모 |\n|---|---|---|\n' + implRows(tests.map((t, i) => [t.name || ('기준 ' + (i + 1)), res[i].ok === true ? '✓ 통과' : res[i].ok === false ? '✗ 실패' : '? 직접 확인', res[i].note || ''])) + '\n';
+      if (scores.length) md += '\n## 기획서 대비 채점 (0 안 됨 · 1 일부 · 2 됨)\n| 항목 | 점수 | 근거 |\n|---|---|---|\n' + implRows(scores.map(x => [x.item, x.score + '/2', x.reason])) + '\n';
+      st.checks = (st.checks || []).concat([{at: new Date().toLocaleString('ko-KR'), ai, score, pass, total: res.length}]).slice(-30);
+      md += compareText();
+      st.log.push({at: new Date().toLocaleString('ko-KR'), ai, ask: '구현 점검', result: '구현 점수 ' + (score == null ? '-' : score + '점') + ', 자동 테스트 ' + pass + '/' + res.length + ' 통과', check: md.slice(0, 600)}); save();
+      mdInto(out, md); out.hidden = false;
+      msg.textContent = fail ? '실패한 기준은 아래 입력창에 "○○가 안 돼요"처럼 한 가지만 적어 고쳐요.' : '점검을 마쳤어요. "? 직접 확인"인 기준은 미리보기나 내려받은 파일에서 직접 눌러 보세요.';
+    } catch (err) { msg.textContent = String(err && err.message || err); }
+    finally { busy = false; $('send').disabled = false; b.disabled = false; }
+  }, true));
+  row.appendChild(btn('결과 복사', async () => {
+    const t = out.hidden ? '' : out.innerText || out.textContent; if (!t) { msg.textContent = '먼저 점검을 해 주세요.'; return; }
+    try { await navigator.clipboard.writeText(t); msg.textContent = '복사했어요.'; } catch (e) { msg.textContent = '복사가 막혔어요. 결과 칸을 길게 눌러 직접 복사해 주세요.'; }
+  }));
+  c.appendChild(row);
+}
+
 let lastNext = null;
 function linksCard(){
   const c = card('참조 링크 넣기');
@@ -1036,15 +1180,16 @@ function linksCard(){
 function nextCard(){
   if (lastNext && lastNext.isConnected) lastNext.remove();
   const c = card('다음에 할 일을 하나 고르세요', 'ok'); lastNext = c;
-  c.appendChild(el('p', null, '먼저 미리보기에서 완료 기준 3개를 직접 눌러 보세요. 고칠 게 있으면 아래 입력창에 한 가지만 적거나 캡처를 붙여 넣어요. 다 되면 "반응형으로 바꾸기" → "HTML로 게시하기" 순서로 가요.'));
+  c.appendChild(el('p', null, '먼저 미리보기에서 완료 기준 3개를 직접 눌러 보세요. "구현 점검"을 누르면 자동으로 눌러 보고 기획서대로 됐는지 점수도 매겨요. 고칠 게 있으면 아래 입력창에 한 가지만 적거나 캡처를 붙여 넣어요. 다 되면 "반응형으로 바꾸기" → "HTML로 게시하기" 순서로 가요.'));
   const row = el('div', 'row');
   const pre = text => () => { const a = $('ask'); a.value = text; a.focus(); };
   row.appendChild(btn('한 가지 고치기', pre('')));
   row.appendChild(btn('화면 넘기며 메모하기', noteBox));
+  row.appendChild(btn('구현 점검', checkCard));
   row.appendChild(btn('반응형으로 바꾸기', () => { if (!st.html) return; say('휴대폰·태블릿·PC 모두 맞게 반응형으로 바꿔 줘', 'me'); run('fix', RESPONSIVE_ASK); }));
   row.appendChild(btn('HTML로 게시하기', publishCard, true));
   c.appendChild(row);
-  const more = el('details'); more.style.marginTop = '8px'; const sm = el('summary', null, '다른 일 더 보기 (참조 링크·사진·아이콘·DB·APK 등)'); sm.style.cssText = 'cursor:pointer;font-size:14px;color:var(--navy);font-weight:600'; more.appendChild(sm);
+  const more = el('details'); more.style.marginTop = '8px'; const sm = el('summary', null, '다른 일 더 보기 (참조 링크·사진·아이콘·DB·APK 등)'); sm.style.cssText = 'cursor:pointer;font-size:14px;color:var(--blue2);font-weight:600'; more.appendChild(sm);
   const row2 = el('div', 'row'); more.appendChild(row2); c.appendChild(more);
   row2.appendChild(btn('참조 링크 넣기', linksCard));
   row2.appendChild(btn('사진 넣기', photoCard));
@@ -1122,8 +1267,8 @@ function publishCard(){
     ['GitHub Pages (무료, 주소: 아이디.github.io/저장소)', '저장소에 index.html을 올리고 Settings → Pages에서 main을 고르면 1~2분 뒤 주소가 나와요. 여기서 토큰으로 바로 반영할 수도 있어요.', 'GitHub 올리는 법', githubCard],
     ['Netlify Drop (가입 없이 바로, 주소: 무작위.netlify.app)', 'app.netlify.com/drop 화면에 index.html이 든 폴더를 끌어다 놓으면 바로 주소가 나와요. 가입하지 않으면 잠깐 뒤 사라지니, 계속 쓰려면 화면 안내대로 내 계정에 저장해요.', 'Netlify Drop 열기', () => window.open('https://app.netlify.com/drop', '_blank', 'noopener')]
   ];
-  opts.forEach(([t, d, b, fn]) => { const w = el('div'); w.style.cssText = 'background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0'; w.appendChild(el('b', null, t)); w.appendChild(el('p', null, d)); const r = el('div', 'row'); r.appendChild(btn(b, fn)); w.appendChild(r); c.appendChild(w); });
-  const aw = el('div'); aw.style.cssText = 'background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0'; aw.appendChild(el('b', null, '안드로이드 앱(APK)으로도 만들기')); aw.appendChild(el('p', null, 'GitHub에 빌드 설정을 자동으로 보내 APK를 만들어요.')); const ar = el('div', 'row'); ar.appendChild(btn('안드로이드 APK 만들기', androidCard)); aw.appendChild(ar); c.appendChild(aw);
+  opts.forEach(([t, d, b, fn]) => { const w = el('div'); w.style.cssText = 'background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0'; w.appendChild(el('b', null, t)); w.appendChild(el('p', null, d)); const r = el('div', 'row'); r.appendChild(btn(b, fn)); w.appendChild(r); c.appendChild(w); });
+  const aw = el('div'); aw.style.cssText = 'background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0'; aw.appendChild(el('b', null, '안드로이드 앱(APK)으로도 만들기')); aw.appendChild(el('p', null, 'GitHub에 빌드 설정을 자동으로 보내 APK를 만들어요.')); const ar = el('div', 'row'); ar.appendChild(btn('안드로이드 APK 만들기', androidCard)); aw.appendChild(ar); c.appendChild(aw);
   c.appendChild(el('h3', null, '5. 결과 링크 확인'));
   c.appendChild(el('p', null, '나온 주소를 휴대폰으로 열어 완료 기준 3개를 다시 눌러 봐요. 새로고침해도 기록이 남는지도 여기서 확인해요. 그 주소를 수정 기록과 제출물에 붙여 넣어요.'));
   const ll = el('label', null, '게시한 주소'); ll.htmlFor = 'pubUrl'; c.appendChild(ll);
@@ -1322,10 +1467,10 @@ async function run(mode, ask, ins){
       const js = [...r.text.matchAll(/```json\s*\n([\s\S]*?)```/g)].pop();
       let spec = null; try { spec = js && JSON.parse(js[1]); } catch (e) {}
       if (spec && typeof spec === 'object') {
-        st.spec = {}; FIELDS.forEach(([k]) => st.spec[k] = String(spec[k] || (st.draft && st.draft[k]) || '(비어 있음)'));
+        st.spec = {}; FIELDS.forEach(([k, , , opt]) => st.spec[k] = String(spec[k] || (st.draft && st.draft[k]) || (opt ? '' : '(비어 있음)')));
         if (ins) FIELDS.forEach(([k]) => { if (ins[k]) ins[k].value = st.spec[k]; });
         say('자료로 기획서 7칸을 채웠어요. "(추정)" 칸은 맞는지 확인해 주세요.');
-      } else if (html) { st.spec = {}; FIELDS.forEach(([k]) => st.spec[k] = (st.draft && st.draft[k]) || '(자동 작성 실패, 직접 채우기)'); say('기획서는 자동으로 못 채웠어요. 앱은 만들었으니 기획서 칸을 직접 채워 주세요.'); }
+      } else if (html) { st.spec = {}; FIELDS.forEach(([k, , , opt]) => st.spec[k] = (st.draft && st.draft[k]) || (opt ? '' : '(자동 작성 실패, 직접 채우기)')); say('기획서는 자동으로 못 채웠어요. 앱은 만들었으니 기획서 칸을 직접 채워 주세요.'); }
     }
     if (html && st.pendingImgs) { let h = html; for (const k in st.pendingImgs) h = h.split(k).join(st.pendingImgs[k]); st.html = h; delete st.pendingImgs; showPreview(); }
     else if (html) { st.html = (st.links || []).length && (mode === 'auto' || mode === 'new' || mode === 'links') ? ensureRefs(html) : html; showPreview(); }
@@ -1333,7 +1478,7 @@ async function run(mode, ask, ins){
     st.log.push({at: new Date().toLocaleString('ko-KR'), ai: key === 'demo' ? '체험 모드' : PROVIDERS[st.provider].name + ' · ' + modelOf(), ask: mode === 'capture' ? '캡처로 고치기: ' + (ask || '표시한 곳') : mode === 'place' ? '자동 배치: ' + ask.split('\n')[0].slice(0, 60) : mode === 'new' ? '기획서로 새로 만들기' : mode === 'auto' ? '올린 자료로 자동 만들기' + (st.data.length ? ' (자료 ' + st.data.length + '개' : ' (') + (media.length ? ', 화면 ' + media.length + '장)' : ')') : mode === 'notes' ? '화면별 수정 메모 반영' : mode === 'db' ? 'DB(Firestore) 붙이기' : mode === 'links' ? '참조 링크 반영' : ask, result: html ? first : '코드 없음(질문)', check: after.slice(0, 600)});
     save(); cost();
     if (mode === 'capture') { capImgs = []; drawCaps(); }
-    if (html) { nextCard(); if (mode === 'capture' || mode === 'place' || mode === 'auto') setTimeout(() => copyCheck(), 0); }
+    if (html) { rateRow(bubble, st.log.length - 1); nextCard(); if (mode === 'capture' || mode === 'place' || mode === 'auto') setTimeout(() => copyCheck(), 0); }
   } catch (e) {
     bubble.classList.remove('dots');
     bubble.textContent = String(e && e.message || e).includes('Failed to fetch') ? 'AI에 연결하지 못했어요. 인터넷과 학교망 차단 여부를 확인해 주세요. 이 회사가 브라우저 직접 호출을 막았을 수도 있어요. 그때는 다른 AI를 골라 주세요.' : String(e.message || e);
@@ -1360,12 +1505,13 @@ $('dbBtn').addEventListener('click', dbCard);
   addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd(); })();
 $('keyBtn').addEventListener('click', () => keyCard());
 $('evalBtn').addEventListener('click', evalCard);
+$('checkBtn').addEventListener('click', checkCard);
 $('dlBtn').addEventListener('click', () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([st.html], {type: 'text/html'})); a.download = 'index.html';
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 });
 $('logBtn').addEventListener('click', async () => {
-  const txt = '# 수정 기록\n\n## 기획서\n| 칸 | 내용 |\n|---|---|\n' + (st.spec ? specText() : '') + '\n\n' + st.log.map((l, i) => `## ${i + 1}. ${l.at}\n- AI: ${l.ai || ''}\n- 요청: ${l.ask}\n- 결과: ${l.result}\n\n${l.check}\n`).join('\n');
+  const txt = '# 수정 기록\n\n## 기획서\n| 칸 | 내용 |\n|---|---|\n' + (st.spec ? specText() : '') + '\n\n' + st.log.map((l, i) => `## ${i + 1}. ${l.at}\n- AI: ${l.ai || ''}\n- 요청: ${l.ask}\n- 결과: ${l.result}\n` + (l.sat ? `- 만족도: ${l.sat}/5\n` : '') + `\n${l.check}\n`).join('\n');
   try { await navigator.clipboard.writeText(txt); say('수정 기록을 복사했어요. 제출 창구에 붙여 넣으세요.'); }
   catch (e) { const c = card('수정 기록 (직접 복사하세요)'); const p = el('pre', 'code', txt); c.appendChild(p); }
 });
