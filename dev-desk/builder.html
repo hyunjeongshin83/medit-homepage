@@ -675,6 +675,7 @@ function photoCard(){
     const ask = `사진 ${lines.length}장을 넣어 줘. 위치: ${wi.value.trim() || '어울리는 곳'}.\n각 사진은 아래 src를 그대로 쓰고 alt를 넣어 줘` + (big.length ? ' (data: 주소는 {{IMG1}}처럼 자리표시로 남겨 두면 내가 채울게)' : '') + `.\n앱 맨 아래에 "사진 출처" 칸을 만들고 사진마다 작가 이름(링크), 원본 페이지 링크, 라이선스(링크)를 적어 줘. 상업 이용 불가인 사진은 "상업 이용 불가"도 적어 줘.\n` +
       lines.map((l, i) => `${i + 1}. src: ${l.src.startsWith('data:') ? '{{IMG' + (i + 1) + '}}' : l.src} | 작가: ${l.who} (${l.whoUrl}) | 원본: ${l.page} | 라이선스: ${l.lic} (${l.licUrl})${l.nc ? ' | 상업 이용 불가' : ''}`).join('\n');
     st.pendingImgs = {}; lines.forEach((l, i) => { if (l.src.startsWith('data:')) st.pendingImgs['{{IMG' + (i + 1) + '}}'] = l.src; });
+    msg.textContent = '사진을 앱에 넣는 중이에요. 결과는 대화창 아래에 나와요.';
     say('고른 사진 ' + lines.length + '장을 앱에 넣어 줘', 'me'); b.disabled = false; picked = []; grid.querySelectorAll('figure').forEach(f => f.setAttribute('aria-pressed', 'false'));
     run('place', ask);
   };
