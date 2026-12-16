@@ -13,7 +13,7 @@
   var KEY_BUILDER = 'medit-builder-key-claude'; // 앱 만들기 챗봇에 넣어 둔 키가 있으면 같이 써요
 
   var T = EN ? {
-    open: 'Questions', title: 'Dev Desk helper', close: 'Close',
+    open: 'Ask the bot', title: 'Dev Desk helper', close: 'Close',
     hello: 'Hi! Ask me how to use the MedIT Dev Desk. I answer from the site guides. Please don\'t type personal details, passwords or API keys here.',
     ph: 'Type a question', send: 'Send', sug: 'Try:',
     none: 'I couldn\'t find that in the guides. You can ask Claude with your own key, or send it as a GitHub question.',
@@ -24,9 +24,9 @@
     repoAsk: 'Your repository address (github.com/ID/repo). It is remembered on this device only.',
     repoBad: 'Please check the address. Example: https://github.com/my-id/my-repo',
     pii: 'This looks like it may include personal details or a key. Please remove it first.',
-    sugs: ['Where do I post a question?', 'When will I get an answer?', 'How do I register my repository?', 'How do I get a fix as a PR?']
+    repoGo: 'Open', sugs: ['Where do I post a question?', 'When will I get an answer?', 'How do I register my repository?', 'How do I get a fix as a PR?']
   } : {
-    open: '질문하기', title: '개발 창구 도우미', close: '닫기',
+    open: '챗봇에 묻기', title: '개발 창구 도우미', close: '닫기',
     hello: '안녕하세요! 개발 창구 쓰는 법을 물어보세요. 사이트 안내에서 바로 답해요. 개인정보·비밀번호·API 키는 적지 말아 주세요.',
     ph: '궁금한 것을 적어 주세요', send: '보내기', sug: '이런 걸 물어보세요:',
     none: '안내에서 답을 찾지 못했어요. 내 키로 Claude에게 더 물어보거나, GitHub 질문으로 보낼 수 있어요.',
@@ -37,7 +37,7 @@
     repoAsk: '내 저장소 주소(github.com/아이디/저장소)를 넣어 주세요. 이 기기에만 기억해요.',
     repoBad: '주소를 확인해 주세요. 예: https://github.com/my-id/my-repo',
     pii: '개인정보나 키가 들어 있는 것 같아요. 지우고 다시 적어 주세요.',
-    sugs: ['질문은 어디에 올려요?', '답은 언제 와요?', '저장소 등록은 어떻게 해요?', '수정안(PR)은 어떻게 받아요?']
+    repoGo: '열기', sugs: ['질문은 어디에 올려요?', '답은 언제 와요?', '저장소 등록은 어떻게 해요?', '수정안(PR)은 어떻게 받아요?']
   };
 
   // 자주 묻는 질문: [찾는 말들, 한국어 답, 영어 답]. 링크는 사이트 안 상대 주소만 써요.
@@ -103,6 +103,7 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
 
   var css = '' +
+    'body{padding-bottom:76px}' +
     '#mqb-btn{position:fixed;right:16px;bottom:16px;z-index:2147483000;min-height:52px;padding:0 20px;border-radius:26px;border:0;background:#19d3b0;color:#04211b;font:700 16px/1 "IBM Plex Sans KR",system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer}' +
     '#mqb{position:fixed;right:16px;bottom:80px;z-index:2147483000;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 110px));display:none;flex-direction:column;background:#121826;color:#eef3f7;border:1px solid #232b3b;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);font:15px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow:hidden}' +
     '#mqb.on{display:flex}#mqb *{box-sizing:border-box;min-width:0}' +
@@ -235,7 +236,7 @@
     if (saved) { openIssue(saved, q); return; }
     add(esc(T.repoAsk));
     var f = document.createElement('form'); f.className = 'acts'; f.style.display = 'flex'; f.style.width = '100%'; f.style.gap = '6px';
-    f.innerHTML = '<input type="text" inputmode="url" autocomplete="off" aria-label="repository" placeholder="https://github.com/my-id/my-repo" style="flex:1;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #232b3b;background:#0b0f17;color:#eef3f7;font-size:16px"><button type="submit">OK</button>';
+    f.innerHTML = '<input type="text" inputmode="url" autocomplete="off" aria-label="repository" placeholder="https://github.com/my-id/my-repo" style="flex:1;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #232b3b;background:#0b0f17;color:#eef3f7;font-size:16px"><button type="submit">' + esc(T.repoGo) + '</button>';
     log.appendChild(f); f.querySelector('input').focus();
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var r = parseRepo(f.querySelector('input').value);
