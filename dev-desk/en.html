@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedIT Dev Desk (English)</title>
+<meta name="claude:search" content="English summary page of the MedIT Dev Desk, a development help desk for a university vibe coding club. It explains what students get, how to ask questions through GitHub issues, the answer schedule, Korean videos and guides, and the rules. Dark page with mint accents.">
+<link rel="alternate" hreflang="ko" href="index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f17;--bg2:#121826;--line:#232b3b;--ink:#eef3f7;--mute:#9aa6b8;--mint:#19d3b0;--mint2:#0e8f78;--warn:#ffb86b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+a{color:var(--mint)}
+img{max-width:100%}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,15,23,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+.brand img{width:28px;height:28px}
+.links{display:flex;gap:16px;overflow-x:auto;flex:1}
+.links a{color:var(--mute);text-decoration:none;white-space:nowrap;font-size:15px;padding:8px 0}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--mint);color:#04211b;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 16px}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 12px}
+h3{font-size:19px;margin:0 0 6px}
+.lead{font-size:18px;color:var(--mute);max-width:36em;margin:0 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+/* hero picture: a mock issue with Claude's answer */
+.mock{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 30px 60px -30px rgba(25,211,176,.35)}
+.issue{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:#18324a;color:#9fd2ff;margin-right:6px}
+.tag.m{background:#0f3b33;color:var(--mint)}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.av{width:26px;height:26px;border-radius:50%;background:#2b3448;display:grid;place-items:center;font-size:13px;color:var(--ink)}
+.av.c{background:var(--mint);color:#04211b;font-weight:700}
+.err{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#0a0d14;border-radius:8px;padding:10px;color:#ff9f9f;overflow-x:auto;white-space:pre}
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{display:flex;gap:8px;font-size:15px;padding:4px 0}
+.check li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border:2px solid var(--mint);border-radius:4px}
+.alt{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 40px;margin-top:28px}
+.feat h3{color:var(--mint)}
+.feat p{margin:0;color:var(--mute)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--mint);color:#04211b;font-weight:700;display:grid;place-items:center;font-size:18px}
+.steps b{display:block}
+.steps span{color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:20px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:14px}
+.auto{display:grid;gap:18px;margin-top:24px}
+.ex{border-left:3px solid var(--mint);padding:4px 0 4px 18px}
+.ex p{margin:4px 0;color:var(--mute)}
+.prompt{display:flex;gap:10px;align-items:flex-start;background:#0a0d14;border-radius:10px;padding:12px;margin-top:8px}
+.prompt code{flex:1;font-size:14px;color:var(--ink);white-space:normal}
+.copy{flex:none;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.warn{background:#2a1d0e;border:1px solid #5b3b14;border-radius:14px;padding:20px 22px}
+.warn h2{color:var(--warn)}
+.warn ul{margin:8px 0 0;padding-left:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:24px}
+video{width:100%;border-radius:14px;background:#000;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:24px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column}
+.alt .card{background:var(--bg)}
+.card h3{color:var(--mint)}
+.card .sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.card ol,.card ul{margin:0 0 14px;padding-left:20px;color:var(--ink);font-size:15px}
+.card li{margin:4px 0}
+.card .btn{margin-top:auto;align-self:flex-start}
+.src{font-size:13px;color:var(--mute);margin-top:auto}
+.src a{margin-right:10px;white-space:nowrap}
+.tabs{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--mint);color:#04211b;border-color:var(--mint)}
+.lawtbl td:first-child{white-space:nowrap}
+.checks{list-style:none;padding:0}.checks li{display:flex;gap:10px;padding:6px 0}.checks li::before{content:"";flex:none;width:16px;height:16px;margin-top:5px;border:2px solid var(--mint);border-radius:4px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+</style>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;color:var(--mint);font-size:18px} .card p{margin:0;color:var(--mute)}
+.lang{margin-left:auto}
+video{width:100%;border-radius:14px;background:#000;display:block}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="en.html"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmFhZmRiMTFmLWVhMTItNGI1ZC1iZWUxLTBhYmVhNjFkOTFjYgAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoQLouARf+EqSq+qg9zXBtPgAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6NGE3MDE3ODgtMTJhYi00ODQ2LTlmNmEtMWI2MzU2OWVkZjFlbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaCIhbkGDnI/3eVXhcLqkSg4AAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIO3wlIB2v+Luqz4DYIcNt46Z6VEczEqcWeqhE5F8+grVpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2gGS/Jf16qq2QLYB93mhmUsAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggLLPTXtWwEwh+xIeFcK+y4HLFFfPMz9x8B9Gj9W25PWlkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTphYWZkYjExZi1lYTEyLTRiNWQtYmVlMS0wYWJlYTYxZDkxY2IvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDpjNWQ0ZWE4My03NjM2LTRjODYtOWY1Mi0zZTYzZmI2NWIyYjhyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg7fCUgHa/4u6rPgNghw23jpnpURzMSpxZ6qETkXz6CtWiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIE74jxQOJmjfX9sbbRytWr1VEUXlJOJd00gYR7IP7GumomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIL2g4ikt74m/Nu4g74r7FbZunt7biywVcrkckT2l7ieLdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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">MedIT Dev Desk</a>
+<div class="links scroll"><a href="#support">What you get</a><a href="#how">How to use</a><a href="#video">Videos</a><a href="#pages">Guides</a><a href="#mail">Email</a><a href="#rules">Rules</a></div>
+<a class="btn ghost lang" href="index.html" lang="ko" hreflang="ko">한국어</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap" style="display:block">
+<h1>Stuck while coding? Ask the MedIT Dev Desk.</h1>
+<p class="lead">Development support for the vibe coding club at Sookmyung Women's University College of Pharmacy. Post a question in your own GitHub repository, and Claude answers first. MedIT staff follow up when a person is needed.</p>
+<div class="cta"><a class="btn" href="issues.html#quick">Ask a question</a><a class="btn ghost" href="#how">How it works</a></div>
+<p class="note">The detailed guides are in Korean. This page is a short English summary.</p>
+</div></header>
+
+<section class="band alt" id="support"><div class="wrap">
+<h2>What you get</h2>
+<p class="lead">The desk is free for club members. You only pay for AI tools you use with your own account.</p>
+<div class="grid"><div class="card"><h3>First answer from Claude</h3><p>Post a question and Claude replies with the likely cause and step-by-step things to try.</p></div><div class="card"><h3>Result review</h3><p>Give your site address and Claude looks at the PC, phone and code, then lists errors, security issues and fixes.</p></div><div class="card"><h3>Fix as a pull request</h3><p>If you ask for it, MedIT sends the fix to your repository as a pull request (PR). You review and merge it.</p></div><div class="card"><h3>A person when needed</h3><p>Questions about accounts, data or research go to MedIT staff.</p></div><div class="card"><h3>Tool setup guides</h3><p>Free tools to start with, plus simple automation examples.</p></div></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+<h2>How to use</h2>
+<ol class="steps"><li><div><b>Sign up for GitHub</b><span>It is free with an email address.</span></div></li><li><div><b>Register your repository</b><span>Follow the GitHub setup cards (Korean) and invite hyunjeongshin83 as a collaborator.</span></div></li><li><div><b>Open an issue</b><span>In your repository: Issues → New issue → "MedIT에 질문하기" (question) or "MedIT에 결과 검토 신청" (result review). Keep the [MedIT 질문] / [MedIT 검토] title prefix.</span></div></li><li><div><b>Add your result link</b><span>If you published your site (GitHub Pages, Netlify or your own domain), paste the address and a screenshot.</span></div></li><li><div><b>Get the answer</b><span>Claude answers in the issue five times a day: 10:00, 13:00, 16:00, 19:00 and 22:00 Korea time.</span></div></li></ol>
+<p class="note">The desk answers within a monthly budget. When the budget is used up, MedIT staff answer instead.</p>
+</div></section>
+
+<section class="band alt" id="video"><div class="wrap">
+<h2>Videos (Korean)</h2>
+<p class="lead">Both videos are in Korean.</p>
+<h3>1-minute introduction</h3>
+<video controls preload="metadata" src="intro.mp4"></video>
+<h3 style="margin-top:28px">Lecture: Pharmacy &amp; Bio Map 2026 (AI voice · elevenlabs.io)</h3>
+<video controls preload="metadata" src="pharm-bio-map-2026_ai-voice_elevenlabs.io.mp4" aria-label="Pharmacy and Bio Map 2026 lecture video, AI voice by elevenlabs.io"></video>
+<p class="note">The narration is an AI voice made with elevenlabs.io. It is for free club education only. Figures were checked on December 16, 2026, and sources are on each slide.</p>
+</div></section>
+
+<section class="band" id="pages"><div class="wrap">
+<h2>Guides (Korean)</h2>
+<ul>
+<li><a href="setup.html" hreflang="ko">GitHub setup cards</a>: sign up, create a repository and register it with the desk.</li>
+<li><a href="issues.html" hreflang="ko">Issue manual</a>: how to write a question or a result review, with the quick-ask box.</li>
+<li><a href="survey.html" hreflang="ko">Club goals and first-meeting survey</a></li>
+<li><a href="c04-lecture.html" hreflang="ko">C04 vibe coding basics: click-through lecture</a> and <a href="c04.html" hreflang="ko">practice kit</a></li>
+</ul>
+</div></section>
+
+<section class="band alt" id="mail"><div class="wrap">
+<h2>Questions outside GitHub</h2>
+<p class="lead">For anything not about your repository, such as events, materials or careers, email <a href="mailto:hyunjeong.shin@sookmyung.ac.kr?subject=%5BMedIT%20Dev%20Desk%5D%20Question">hyunjeong.shin@sookmyung.ac.kr</a>.</p>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap warn">
+<h2>Please follow these rules</h2>
+<ul>
+<li>Never post patient information or personal details such as real names, phone numbers or student IDs.</li>
+<li>Never post passwords, API keys or <code>.env</code> files. If you posted one by mistake, delete it and tell the desk right away.</li>
+<li>Club members can see each other's questions. Search for a similar question first.</li>
+<li>Claude's answer is a first answer. Pharmacy content such as doses or interactions needs a professor or pharmacist to check it.</li>
+</ul>
+</div></section>
+</body>
+</html>
