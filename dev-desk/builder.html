@@ -312,7 +312,7 @@ function draftFromIns(){ const spec = {}; FIELDS.forEach(([k]) => spec[k] = spec
 function promptCard(){
   if (lastPrompt && lastPrompt.isConnected) lastPrompt.remove();
   const c = card('3. 하고 싶은 말 보내기', 'ok'); lastPrompt = c;
-  c.appendChild(el('p', null, '아래 입력창에 만들고 싶은 앱을 한두 줄로 써서 보내세요. 올린 기획서·자료와 함께 AI가 기획서를 정리하고 앱을 만들어 왼쪽 결과 화면에 띄워요. 그다음 AI가 결과를 살펴보고 부족한 점을 안내 카드로 알려 줘요(자동 분석 ' + AUTO_MAX + '번까지).'));
+  c.appendChild(el('p', null, '아래 입력창에 만들고 싶은 앱을 한두 줄로 써서 보내세요. 올린 기획서·자료와 함께 AI가 기획서를 정리하고 앱을 만들어 결과 화면(PC는 왼쪽, 휴대폰은 위)에 띄워요. 그다음 AI가 결과를 살펴보고 부족한 점을 안내 카드로 알려 줘요(자동 분석 ' + AUTO_MAX + '번까지).'));
   const row = el('div', 'row');
   [['복약 체크', '자기 전 약을 먹었는지 하루 한 번 체크하고 최근 7일을 보여 주는 앱'], ['상호작용 안내', '올린 자료의 약 목록으로 같이 먹으면 주의할 조합을 찾아 보여 주는 앱'], ['설문·기록', '올린 설문 문항으로 응답을 받고 결과를 표로 보여 주는 앱']].forEach(([t, v]) => row.appendChild(btn(t, () => { const a = $('ask'); a.value = v; a.focus(); })));
   c.appendChild(row);
@@ -1657,7 +1657,7 @@ Object.keys(VIEWS).forEach(id => $(id).addEventListener('click', () => {
 
 function start(){
   const c = card('MedIT 앱 만들기 챗봇', 'warn');
-  c.appendChild(el('p', null, '① 기획서 올리기 → ② 내 AI 키 넣기 → ③ 하고 싶은 말 보내기. 그러면 왼쪽에 결과 화면이 뜨고, AI가 살펴본 부족한 점이 안내 카드로 와요. 카드를 눌러 한 가지씩 고쳐요.'));
+  c.appendChild(el('p', null, '① 기획서 올리기 → ② 내 AI 키 넣기 → ③ 하고 싶은 말 보내기. 그러면 결과 화면(PC는 왼쪽, 휴대폰은 위)에 앱이 뜨고, AI가 살펴본 부족한 점이 안내 카드로 와요. 카드를 눌러 한 가지씩 고쳐요.'));
   c.appendChild(el('p', null, '비밀번호·토큰·실제 환자 정보는 입력하지 마세요. 만든 코드는 키와 분리된 미리보기 창에서만 실행돼요.'));
   if (st.html) { say('이어서 해요. 고칠 점이나 다음에 할 일을 한 가지만 적어 주세요.'); if (!key) keyCard(); nextCard(); return; }
   specCard(); if (!key) keyCard(); else promptCard();
