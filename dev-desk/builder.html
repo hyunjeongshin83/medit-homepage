@@ -82,7 +82,7 @@ input[type=file]{font-size:14px;width:100%;color:var(--sub)}
 pre.code{background:#08080b;color:#d6e4ff;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:240px;overflow:auto;font-size:12px;white-space:pre-wrap}
 .dots::after{content:"…";animation:d 1s steps(3) infinite}
 @keyframes d{0%{content:"."}50%{content:".."}100%{content:"..."}}
-@media (max-width:860px){body{display:block}.wrap{grid-template-columns:minmax(0,1fr);height:auto}.panel{height:82vh}.panel.pv{height:auto}.panel.pv .stage{height:62vh}header{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header::-webkit-scrollbar{display:none}header b{flex-shrink:0;font-size:16px}header a,header button{flex-shrink:0;white-space:nowrap}}
+@media (max-width:860px){body{display:block}.wrap{grid-template-columns:minmax(0,1fr);height:auto}.panel{height:82vh}.panel.pv{height:auto}.panel.pv .stage{height:62vh}body.nohtml .panel.pv .stage{height:auto;min-height:0;padding:4px 12px}body.nohtml .panel.pv .empty{margin:8px 0}body.nohtml .panel.pv>.tok:first-of-type{display:none}header{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header::-webkit-scrollbar{display:none}header b{flex-shrink:0;font-size:16px}header a,header button{flex-shrink:0;white-space:nowrap}}
 .mdt{border-collapse:collapse;margin:6px 0;font-size:14px;background:var(--field);white-space:normal}.mdt td,.mdt th{border:1px solid var(--line2);padding:4px 8px;text-align:left;vertical-align:top}.mdt th{background:#262633;color:#fff}
 .mdt b,.report b{color:#fff}
 header #jump{display:none;background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
@@ -1100,7 +1100,7 @@ function drawNotes(){
 
 function showPreview(){
   const stage = $('stage'); stage.replaceChildren();
-  stage.className = 'stage ' + view;
+  stage.className = 'stage ' + view; document.body.classList.toggle('nohtml', !st.html);
   frame = null; $('noteBar').hidden = !st.html || view === 'code';
   if (!st.html) { stage.appendChild(el('p', 'empty', '기획서를 올리고, 키를 넣고, 하고 싶은 말을 보내면 여기에 앱이 떠요.')); $('dlBtn').disabled = true; return; }
   $('dlBtn').disabled = false;
