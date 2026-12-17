@@ -179,6 +179,32 @@ function sse(chunks){ const enc = new TextEncoder(); let i = 0; return {ok: true
     assert.ok(/--bur:#8a1c3c/.test(html) && /--blue:#2f6fe4/.test(html) && /--bg:#0b0b0e/.test(html), '버건디·블루·검은 바탕 색 없음');
     assert.deepStrictEqual(errors, []);
   });
+  await check('안드로이드 APK: 빌드 설정·아이콘·받는 주소', async () => {
+    const puts = [];
+    const fetchImpl = async (u, o) => {
+      if (o && o.method === 'PUT') { puts.push([decodeURIComponent(u.split('/contents/')[1]), JSON.parse(o.body)]); return {ok: true, status: 201, json: async () => ({commit: {html_url: 'x'}})}; }
+      if (String(u).includes('/contents/')) return {ok: false, status: 404, json: async () => ({})};
+      throw new Error('no network');
+    };
+    const {w, d, errors} = make(fetchImpl);
+    d.getElementById('keyIn').value = 'demo'; B(d, '키 저장').click(); await sleep(30);
+    B(d, '예시로 채우기').click(); B(d, '이 기획서로 만들기').click(); await sleep(800);
+    const i0 = html.indexOf('const APK_WORKFLOW = `'), i1 = html.indexOf('`;\n', i0);
+    const wf = eval(html.slice(i0 + 'const APK_WORKFLOW = '.length, i1 + 1));
+    assert.ok(!/uses: android-actions\/setup-android/.test(wf), '없어진 tools 패키지를 받는 setup-android가 남아 있음');
+    assert.ok(/apk-latest/.test(wf) && /contents: write/.test(wf) && /\$\{\{ github\.token \}\}/.test(wf), 'Release 올리기 단계 없음');
+    assert.ok(/medit-icon\.png/.test(wf) && /versionCode \$GITHUB_RUN_NUMBER/.test(wf) && /debug\.keystore/.test(wf), '아이콘·버전·같은 서명 키 단계 없음');
+    B(d, '안드로이드 APK 만들기').click(); await sleep(30);
+    const set = (id, v) => { d.getElementById(id).value = v; };
+    set('and_owner', 'stu'); set('and_repo', 'app'); set('and_tok', 'github_pat_test'); set('and_appName', '약 체크');
+    B(d, '빌드 환경 자동으로 보내기').click(); await sleep(300);
+    const paths = puts.map(p => p[0]);
+    assert.deepStrictEqual(paths, ['index.html', 'medit-android.json', '.github/workflows/medit-android.yml'], '보낸 파일: ' + paths.join(','));
+    const link = [...d.querySelectorAll('a')].find(a => a.textContent === 'APK 받는 주소');
+    assert.ok(link && link.href === 'https://github.com/stu/app/releases/download/apk-latest/app.apk', 'APK 받는 주소 없음');
+    assert.ok(B(d, '빌드 끝났는지 보기'), '빌드 상태 단추 없음');
+    assert.deepStrictEqual(errors, []);
+  });
   let fail = 0; for (const [s, n] of results) { console.log(s, n); if (s !== 'ok') fail++; }
   process.exit(fail ? 1 : 0);
 })();
