@@ -1381,6 +1381,14 @@ jobs:
         with:
           path: ~/.android/debug.keystore
           key: medit-debug-keystore-v1
+      - name: Debug signing key
+        run: |
+          mkdir -p "$HOME/.android"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
+          keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android | grep SHA256: | head -1
       - name: Make Capacitor project
         run: |
           mkdir -p build/www
