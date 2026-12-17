@@ -128,10 +128,11 @@ function sse(chunks){ const enc = new TextEncoder(); let i = 0; return {ok: true
     d.getElementById('resetBtn').click(); await sleep(30);
     B(d, '예시로 채우기').click(); d.getElementById('f_design').value = '파란색 둥근 버튼, 참고 https://www.mfds.go.kr/design';
     B(d, '이 기획서로 만들기').click(); await sleep(150);
-    const u = JSON.stringify(posts[1].messages);
+    const p1 = posts.filter(x => JSON.stringify(x.messages).includes('다음 기획서로')).pop();
+    const u = JSON.stringify(p1.messages);
     assert.ok(u.includes('파란색 둥근 버튼'), '디자인 칸이 요청에 없음');
     assert.ok(u.includes('www.mfds.go.kr/design'), '참고 사이트가 참조 링크로 안 들어감');
-    assert.ok(posts[1].system && JSON.stringify(posts[1].system).includes('디자인 칸'), '디자인 규칙 없음');
+    assert.ok(p1.system && JSON.stringify(p1.system).includes('디자인 칸'), '디자인 규칙 없음');
     assert.deepStrictEqual(errors, []);
   });
   await check('구현 점검(체험) + 만족도', async () => {
@@ -176,7 +177,32 @@ function sse(chunks){ const enc = new TextEncoder(); let i = 0; return {ok: true
     e.click(); B(d, '키 저장').click(); await sleep(30);
     for (const id of ['keyBtn','dbBtn','pubBtn','photoBtn','iconBtn','checkBtn','evalBtn','logBtn','resetBtn']) assert.ok(d.querySelector('#' + id + ' svg.i use'), id + ' 아이콘 없음');
     assert.ok(d.querySelector('link[rel=icon]'), '파비콘 없음');
-    assert.ok(/--bur:#8a1c3c/.test(html) && /--blue:#2f6fe4/.test(html) && /--bg:#0b0b0e/.test(html), '버건디·블루·검은 바탕 색 없음');
+    assert.ok(/--bur:#8a1c3c/.test(html) && /--blue:#3370e8/.test(html) && !/#2f6fe4|#8db8ff|#d0557c/.test(html) && /--bg:#0b0b0e/.test(html), '버건디·블루·검은 바탕 색 없음');
+    assert.deepStrictEqual(errors, []);
+  });
+  await check('개편: 기획서→키→하고 싶은 말, 왼쪽 결과, 안내 카드', async () => {
+    const {w, d, errors} = make(async () => { throw new Error('x'); });
+    const secs = [...d.querySelectorAll('.wrap > section')]; assert.ok(secs[0].classList.contains('pv'), '결과 화면이 왼쪽(먼저)이 아님');
+    const h3 = [...d.querySelectorAll('#chat .card h3')].map(h => h.textContent);
+    assert.ok(h3.indexOf('1. 기획서 올리기') >= 0 && h3.indexOf('1. 기획서 올리기') < h3.indexOf('2. AI 고르고 내 API 키 넣기'), '순서가 기획서→키가 아님: ' + h3.join('/'));
+    assert.strictEqual(d.querySelector('header img.logo').getAttribute('src'), 'pour_icon.png', '약병 아이콘 아님');
+    assert.strictEqual(d.querySelector('link[rel=icon]').getAttribute('href'), 'pour_icon.png', '파비콘이 약병 아이콘 아님');
+    d.getElementById('ask').value = '약 체크 앱'; d.getElementById('send').click(); await sleep(20);
+    assert.ok([...d.querySelectorAll('.msg.bot')].pop().textContent.includes('키'), '키 없이 보낼 때 안내 없음');
+    d.getElementById('keyIn').value = 'demo'; B(d, '키 저장').click(); await sleep(30);
+    assert.ok([...d.querySelectorAll('#chat .card h3')].some(h => h.textContent === '3. 하고 싶은 말 보내기'), '3단계 카드 없음');
+    d.getElementById('ask').value = '자기 전 약 체크 앱'; d.getElementById('send').click(); await sleep(1200);
+    assert.ok(d.querySelector('iframe'), '하고 싶은 말만으로 앱이 안 만들어짐');
+    let st = JSON.parse(w.localStorage.getItem('medit-builder-v1')); assert.ok(st.spec && st.spec.who, '기획서 자동 정리 안 됨');
+    const g = d.querySelector('.card.guide'); assert.ok(g && g.querySelectorAll('.gap').length === 2, '안내 카드 없음');
+    assert.strictEqual(st.autoN, 1);
+    B(d, '이걸로 고치기').click(); await sleep(1500);
+    st = JSON.parse(w.localStorage.getItem('medit-builder-v1'));
+    assert.ok(st.log.length >= 2 && /오늘은 이미 먹었어요/.test(st.log[st.log.length - 1].ask), '안내 카드로 고치기 안 됨');
+    assert.strictEqual(st.autoN, 2, '고친 뒤 다시 분석 안 함');
+    B(d, '이걸로 고치기').click(); await sleep(1500); B(d, '이걸로 고치기').click(); await sleep(1500);
+    st = JSON.parse(w.localStorage.getItem('medit-builder-v1')); assert.strictEqual(st.autoN, 3, '자동 분석이 3번에서 안 멈춤');
+    assert.ok(d.querySelector('.card.guide') === null || !/분석 4번째/.test(d.querySelector('.card.guide').textContent), '4번째 자동 분석이 돔');
     assert.deepStrictEqual(errors, []);
   });
   await check('안드로이드 APK: 빌드 설정·아이콘·받는 주소', async () => {

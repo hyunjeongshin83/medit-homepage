@@ -4,44 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MedIT 앱 만들기 챗봇</title>
-<meta name="claude:search" content="기획서나 리서치 자료·데이터 파일·따라 하고 싶은 앱 화면 녹화를 올리면 Claude·ChatGPT·Gemini 등 내가 고른 AI가 한 파일짜리 웹앱을 만들어 옆 화면에 바로 미리보기로 보여 주는 앱 만들기 챗봇이에요. 대화창 카드로 한 가지씩 고치기, 다음 페이지 만들기, 저장 붙이기 같은 다음 단계를 고르고, 수정 기록을 남겨요. 검은 바탕에 버건디·블루 강조색, 채팅과 미리보기가 나란히 놓인 화면이에요.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 40'><rect x='9' y='1' width='10' height='6' rx='2' fill='%238a1c3c'/><rect x='11' y='7' width='6' height='5' fill='%23d0557c'/><rect x='6' y='12' width='16' height='26' rx='3' fill='%230b0b0e' stroke='%238db8ff' stroke-width='1.6'/><path d='M7 24q3.5-2 7 0t7 0v11q0 2-2 2H9q-2 0-2-2z' fill='%232f6fe4'/></svg>">
+<meta name="claude:search" content="기획서나 리서치 자료·데이터 파일·따라 하고 싶은 앱 화면 녹화를 올리면 Claude·ChatGPT·Gemini 등 내가 고른 AI가 한 파일짜리 웹앱을 만들어 옆 화면에 바로 미리보기로 보여 주는 앱 만들기 챗봇이에요. 대화창 카드로 한 가지씩 고치기, 다음 페이지 만들기, 저장 붙이기 같은 다음 단계를 고르고, 수정 기록을 남겨요. 검은 바탕에 버건디·블루 두 색, 왼쪽에 결과 미리보기와 오른쪽에 대화가 놓인 화면이에요. 기획서 올리기 → 키 넣기 → 하고 싶은 말 순서이고, AI가 결과를 살펴 부족한 점을 안내 카드로 알려 줘요.">
+<link rel="icon" type="image/png" href="pour_icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:dark;--bg:#0b0b0e;--panel:#141419;--card:#1b1b23;--card2:#23232d;--field:#0f0f14;--ink:#eef0f5;--sub:#a9aebb;--line:#2c2c38;--line2:#43435a;--bur:#8a1c3c;--bur2:#d0557c;--blue:#2f6fe4;--blue2:#8db8ff;--navy:var(--bur)}
+:root{color-scheme:dark;--bg:#0b0b0e;--panel:#141419;--card:#1b1b23;--card2:#23232d;--field:#0f0f14;--ink:#eef0f5;--sub:#a9aebb;--line:#2c2c38;--line2:#43435a;--bur:#8a1c3c;--blue:#3370e8;--bur2:var(--bur);--blue2:var(--blue);--navy:var(--bur)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
-body{font:16px/1.55 "Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:radial-gradient(900px 520px at 0% -8%,rgba(138,28,60,.34),transparent 62%),radial-gradient(900px 560px at 100% 0%,rgba(47,111,228,.22),transparent 60%),var(--bg);background-attachment:fixed;display:flex;flex-direction:column}
-a{color:var(--blue2)}
+body{font:16px/1.55 "Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:radial-gradient(900px 520px at 0% -8%,rgba(138,28,60,.30),transparent 62%),radial-gradient(900px 560px at 100% 0%,rgba(51,112,232,.20),transparent 60%),var(--bg);background-attachment:fixed;display:flex;flex-direction:column}
+a{color:#fff;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
 svg.i{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 header{display:flex;align-items:center;gap:8px;padding:10px 16px;color:#fff;flex-wrap:wrap}
 header b{margin-right:auto;font-size:17px;display:inline-flex;align-items:center;gap:8px}
-header b svg.logo{width:22px;height:30px}
+header b img.logo{width:28px;height:28px;border-radius:6px}
 header a,header button{font:inherit;font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 12px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 header a:hover,header button:hover{border-color:var(--bur2);background:rgba(138,28,60,.22)}
-header a svg.i,header button svg.i{color:var(--bur2)}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;padding:0 14px 14px;flex:1;min-height:0}
+header a svg.i,header button svg.i{color:var(--blue)}
+.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;padding:0 14px 14px;flex:1;min-height:0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 #chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:92%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-break:break-word}
 .me{align-self:flex-end;background:var(--bur);color:#fff;border-bottom-right-radius:4px}
 .bot{align-self:flex-start;background:var(--card2);border-bottom-left-radius:4px}
 .card{align-self:stretch;border-radius:16px;padding:14px;background:var(--card);border:1px solid var(--line)}
-.card.warn{border-color:rgba(208,85,124,.45)}.card.ok{border-color:rgba(47,111,228,.6)}
+.card.warn{border-color:var(--bur)}.card.ok{border-color:var(--blue)}
+.card.guide{border-color:var(--bur);border-left:6px solid var(--bur)}
+.gap{background:var(--field);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin-top:8px}.gap b{color:#fff;display:block}.gap p{margin:2px 0 6px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}.steps span{font-size:13px;border-radius:999px;padding:3px 10px;border:1px solid var(--line2);color:var(--sub)}.steps span.on{background:var(--bur);border-color:var(--bur);color:#fff}.steps span.done{border-color:var(--blue);color:#fff}
 .card h3{margin:0 0 8px;font-size:16px;color:#fff}
 .card p{margin:4px 0;font-size:14px;color:var(--sub)}
 .card label{display:block;font-size:13px;font-weight:600;margin:8px 0 3px;color:var(--ink)}
 .card input,.card textarea,.card select,#box textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;background:var(--field);color:var(--ink)}
 .card textarea{min-height:44px;resize:vertical}
 .pw{display:flex;gap:6px;align-items:stretch}.pw input{flex:1}
-.pw button{flex-shrink:0;width:46px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);color:var(--blue2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.pw button{flex-shrink:0;width:46px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .pw button svg.i{width:20px;height:20px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 button.b{font:inherit;font-size:14px;border-radius:999px;padding:9px 14px;min-height:40px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);cursor:pointer}
 button.b:hover{border-color:var(--blue)}
 button.b.p{background:var(--bur);border-color:var(--bur);color:#fff;font-weight:700}
-button.b.p:hover{background:#a3234a;border-color:var(--bur2)}
+button.b.p:hover{filter:brightness(1.18)}
 button.b:disabled{opacity:.45;cursor:default}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue2);outline-offset:1px}
 #box{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);align-items:stretch}
@@ -65,7 +68,7 @@ iframe{border:0;background:#fff;width:100%;height:100%;border-radius:12px;box-sh
 .pgrid figure{margin:0;background:var(--field);border:2px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px;cursor:pointer}
 .pgrid figure[aria-pressed=true]{border-color:var(--blue)}
 .pgrid img{width:100%;height:96px;object-fit:cover;display:block;background:#0e0e13}
-.pgrid figcaption{padding:4px 6px;color:var(--sub);line-height:1.35}.pgrid .nc{color:#ff8fb0;font-weight:600}
+.pgrid figcaption{padding:4px 6px;color:var(--sub);line-height:1.35}.pgrid .nc{color:#fff;background:var(--bur);border-radius:4px;padding:0 4px;font-weight:600}
 .pad{display:block;width:240px;max-width:100%;aspect-ratio:1;background:#fff;border:1px solid var(--line2);border-radius:12px;touch-action:none;cursor:crosshair}
 .iconOut{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}.iconOut img{width:96px;height:96px;background:#fff;border-radius:20px;border:1px solid var(--line2)}.iconOut img.s{width:40px;height:40px;border-radius:10px}
 .sw{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}.sw button{width:28px;height:28px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line2);cursor:pointer}
@@ -79,7 +82,7 @@ input[type=file]{font-size:14px;width:100%;color:var(--sub)}
 pre.code{background:#08080b;color:#d6e4ff;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:240px;overflow:auto;font-size:12px;white-space:pre-wrap}
 .dots::after{content:"…";animation:d 1s steps(3) infinite}
 @keyframes d{0%{content:"."}50%{content:".."}100%{content:"..."}}
-@media (max-width:860px){body{display:block}.wrap{grid-template-columns:minmax(0,1fr);height:auto}.panel{height:82vh}header{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header::-webkit-scrollbar{display:none}header b{flex-shrink:0;font-size:16px}header a,header button{flex-shrink:0;white-space:nowrap}}
+@media (max-width:860px){body{display:block}.wrap{grid-template-columns:minmax(0,1fr);height:auto}.panel{height:82vh}.panel.pv{height:auto}.panel.pv .stage{height:62vh}header{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header::-webkit-scrollbar{display:none}header b{flex-shrink:0;font-size:16px}header a,header button{flex-shrink:0;white-space:nowrap}}
 .mdt{border-collapse:collapse;margin:6px 0;font-size:14px;background:var(--field);white-space:normal}.mdt td,.mdt th{border:1px solid var(--line2);padding:4px 8px;text-align:left;vertical-align:top}.mdt th{background:#262633;color:#fff}
 .mdt b,.report b{color:#fff}
 header #jump{display:none;background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
@@ -89,7 +92,6 @@ header #jump{display:none;background:var(--blue);color:#fff;border-color:var(--b
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-logo" viewBox="0 0 28 40"><rect x="9" y="1" width="10" height="6" rx="2" fill="#8a1c3c"/><rect x="11" y="7" width="6" height="5" fill="#d0557c"/><rect x="6" y="12" width="16" height="26" rx="3" fill="#0b0b0e" stroke="#8db8ff" stroke-width="1.6"/><path d="M7 24q3.5-2 7 0t7 0v11q0 2-2 2H9q-2 0-2-2z" fill="#2f6fe4"/></symbol>
 <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M18 5l2 2"/></symbol>
 <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
@@ -104,8 +106,8 @@ header #jump{display:none;background:var(--blue);color:#fff;border-color:var(--b
 <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
 </svg>
 <header>
-  <b><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg>MedIT 앱 만들기 챗봇</b>
-  <button type="button" id="jump">미리보기 ↓</button>
+  <b><img class="logo" src="pour_icon.png" width="28" height="28" alt="">MedIT 앱 만들기 챗봇</b>
+  <button type="button" id="jump">대화 ↓</button>
   <button type="button" id="keyBtn"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg>AI·키 바꾸기</button>
   <button type="button" id="dbBtn"><svg class="i" aria-hidden="true"><use href="#i-db"/></svg>DB 붙이기</button>
   <button type="button" id="pubBtn"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>게시하기</button>
@@ -118,6 +120,17 @@ header #jump{display:none;background:var(--blue);color:#fff;border-color:var(--b
   <a href="index.html"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>개발 창구</a>
 </header>
 <div class="wrap">
+  <section class="panel pv" aria-label="미리보기">
+    <div class="pvbar">
+      <b>결과 화면</b>
+      <span class="seg" role="group" aria-label="보기 방식"><button type="button" id="vPhone" aria-pressed="true">휴대폰</button><button type="button" id="vTablet" aria-pressed="false">태블릿</button><button type="button" id="vWide" aria-pressed="false">넓게</button><button type="button" id="vCode" aria-pressed="false">코드</button></span>
+      <button class="b" type="button" id="dlBtn" disabled>HTML 내려받기</button>
+    </div>
+    <p class="tok" style="padding-top:8px;margin:0">미리보기에서는 저장한 기록이 새로고침하면 사라지고, 새 창으로 여는 링크(참고 자료 등)는 막혀요. 내려받거나 게시한 뒤에 확인해 주세요.</p>
+    <div class="pvbar" id="noteBar" hidden><span id="curScr" style="margin-right:auto;font-size:14px;color:var(--sub)">지금 화면: -</span><button class="b" type="button" id="noteBtn">이 화면 수정 메모</button></div>
+    <div class="stage phone" id="stage"><p class="empty" id="empty">기획서를 올리고, 키를 넣고, 하고 싶은 말을 보내면 여기에 앱이 떠요.</p></div>
+    <div class="tok" id="tok"></div>
+  </section>
   <section class="panel" aria-label="대화">
     <div id="chat" aria-live="polite"></div>
     <div class="thumbs" id="capThumbs" style="padding:0 10px"></div>
@@ -127,17 +140,6 @@ header #jump{display:none;background:var(--blue);color:#fff;border-color:var(--b
       <textarea id="ask" placeholder="고칠 점을 적거나, 앱 화면 캡처를 붙여 넣어(Ctrl+V) 주세요" aria-label="요청 입력"></textarea>
       <button class="b p" type="button" id="send">보내기</button>
     </div>
-  </section>
-  <section class="panel pv" aria-label="미리보기">
-    <div class="pvbar">
-      <b>미리보기</b>
-      <span class="seg" role="group" aria-label="보기 방식"><button type="button" id="vPhone" aria-pressed="true">휴대폰</button><button type="button" id="vTablet" aria-pressed="false">태블릿</button><button type="button" id="vWide" aria-pressed="false">넓게</button><button type="button" id="vCode" aria-pressed="false">코드</button></span>
-      <button class="b" type="button" id="dlBtn" disabled>HTML 내려받기</button>
-    </div>
-    <p class="tok" style="padding-top:8px;margin:0">미리보기에서는 저장한 기록이 새로고침하면 사라지고, 새 창으로 여는 링크(참고 자료 등)는 막혀요. 내려받거나 게시한 뒤에 확인해 주세요.</p>
-    <div class="pvbar" id="noteBar" hidden><span id="curScr" style="margin-right:auto;font-size:14px;color:var(--sub)">지금 화면: -</span><button class="b" type="button" id="noteBtn">이 화면 수정 메모</button></div>
-    <div class="stage phone" id="stage"><p class="empty" id="empty">기획서를 넣고 만들기를 누르면 여기에 앱이 떠요.</p></div>
-    <div class="tok" id="tok"></div>
   </section>
 </div>
 <script>
@@ -213,9 +215,9 @@ function card(title, cls){ const c = el('div', 'card' + (cls ? ' ' + cls : ''));
 function btn(label, fn, primary){ const b = el('button', 'b' + (primary ? ' p' : ''), label); b.type = 'button'; b.addEventListener('click', fn); return b; }
 
 function keyCard(){
-  const c = card('1. AI 고르고 내 API 키 넣기');
+  const c = card('2. AI 고르고 내 API 키 넣기');
   const f = el('form'); f.noValidate = true; f.autocomplete = 'off'; c.appendChild(f);
-  f.appendChild(el('p', null, '키는 이 브라우저에만 저장되고 MedIT로 보내지 않아요. 요금은 내 키로 나가니 각 회사 화면에서 월 한도를 꼭 정해 두세요. 공용 컴퓨터에서는 "기억하기"를 켜지 마세요.'));
+  f.appendChild(el('p', null, '키는 이 브라우저 탭 안에만 두고, 탭을 닫으면 지워져요("기억하기"를 켠 경우만 남아요). MedIT로 보내지 않아요. 만들기와 AI 분석 한 번마다 내 키 요금이 나가니 각 회사 화면에서 월 한도를 꼭 정해 두세요. 공용 컴퓨터에서는 "기억하기"를 켜지 마세요.'));
   const pl = el('label', null, 'AI'); pl.htmlFor = 'provIn'; f.appendChild(pl);
   const sel = el('select'); sel.id = 'provIn'; sel.style.cssText = 'width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--field);color:var(--ink)';
   Object.keys(PROVIDERS).forEach(k => { const o = el('option', null, PROVIDERS[k].name); o.value = k; sel.appendChild(o); });
@@ -250,14 +252,15 @@ function keyCard(){
     try { sessionStorage.setItem(keyName(st.provider), v); if (cb.checked) localStorage.setItem(keyName(st.provider), v); else localStorage.removeItem(keyName(st.provider)); } catch(e) {}
     save();
     const P = PROVIDERS[st.provider];
-    const done = msg => { c.replaceChildren(el('h3', null, '1. ' + (key === 'demo' ? '체험 모드' : P.name) + (/실패|맞지 않아요/.test(msg) ? ' 키 확인 필요' : ' 준비 완료')), el('p', null, msg)); const r = el('div', 'row'); r.appendChild(btn('AI·키 바꾸기', () => { c.remove(); keyCard(); })); c.appendChild(r); };
+    const done = msg => { c.replaceChildren(el('h3', null, '2. ' + (key === 'demo' ? '체험 모드' : P.name) + (/실패|맞지 않아요/.test(msg) ? ' 키 확인 필요' : ' 준비 완료')), el('p', null, msg)); const r = el('div', 'row'); r.appendChild(btn('AI·키 바꾸기', () => { c.remove(); keyCard(); })); c.appendChild(r); };
     if (key === 'demo') { done('체험 모드예요. AI를 부르지 않고 예시 앱을 보여 줘요.'); }
     else {
       done('모델을 확인하는 중…');
       try { const list = await listModels(); if (!st.model) st.model = pickModel(list) || P.model; save(); done('키를 넣었어요. 모델: ' + modelOf() + ' (' + list.length + '개 중)'); }
       catch (e) { done(st.model || P.model ? '키를 넣었어요. 모델: ' + modelOf() + ' (목록 확인 실패: ' + e.message + ')' : '키 확인에 실패했어요: ' + e.message + ' 키를 다시 넣어 주세요.'); }
     }
-    if (!st.spec) specCard();
+    if (!$('upIn')) specCard();
+    promptCard();
   }, true));
   row.appendChild(btn('모델 목록 보기', async () => {
     const v = inp.value.trim(); if (!v || v === 'demo') { inp.focus(); return; }
@@ -271,17 +274,19 @@ function keyCard(){
 }
 
 function specCard(){
-  const c = card('2. 1쪽 기획서 (7칸 + 디자인)');
-  c.appendChild(el('p', null, '기획이 먼저예요. 7칸이 다 차야 만들 수 있어요. 디자인 칸은 비워도 돼요. 실제 개인 정보는 넣지 마세요.'));
-  c.appendChild(el('p', null, '기획서를 넣는 방법은 세 가지예요. ① 7칸에 직접 쓰기 ② 이미 쓴 기획서 파일(PDF·워드·txt)을 아래 "자료 올리기"에 올리고 "올린 기획서로 7칸 채우기" ③ 자료만 올리고 "올린 자료로 자동으로 만들기"(기획서와 앱을 한 번에).'));
-  const ins = {};
-  FIELDS.forEach(([k, label, ph]) => {
-    const l = el('label', null, label); l.htmlFor = 'f_' + k; c.appendChild(l);
-    const t = el('textarea'); t.id = 'f_' + k; t.placeholder = ph; t.value = (st.spec && st.spec[k]) || (st.draft && st.draft[k]) || ''; ins[k] = t; c.appendChild(t);
-  });
+  const c = card('1. 기획서 올리기');
+  c.appendChild(el('p', null, '기획서 파일(PDF·워드·txt)이나 리서치 자료를 올려 주세요. 파일이 없으면 아래 "기획서 칸 직접 쓰기"를 열어 7칸을 써도 되고, 3단계에서 하고 싶은 말만 보내도 AI가 기획서를 먼저 써 줘요. 실제 개인 정보는 넣지 마세요.'));
+  const ins = {}; specIns = ins;
   uploadBox(c);
+  const det = el('details'); det.style.marginTop = '10px'; if (st.spec || (st.draft && Object.values(st.draft).some(Boolean))) det.open = true;
+  const ds = el('summary', null, '기획서 칸 직접 쓰기 (7칸 + 디자인)'); ds.style.cssText = 'cursor:pointer;font-size:14px;color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--blue)'; det.appendChild(ds);
+  FIELDS.forEach(([k, label, ph]) => {
+    const l = el('label', null, label); l.htmlFor = 'f_' + k; det.appendChild(l);
+    const t = el('textarea'); t.id = 'f_' + k; t.placeholder = ph; t.value = (st.spec && st.spec[k]) || (st.draft && st.draft[k]) || ''; ins[k] = t; det.appendChild(t);
+  });
+  c.appendChild(det);
   const row = el('div', 'row');
-  row.appendChild(btn('예시로 채우기', () => FIELDS.forEach(([k]) => ins[k].value = EXAMPLE[k])));
+  row.appendChild(btn('예시로 채우기', () => { det.open = true; FIELDS.forEach(([k]) => ins[k].value = EXAMPLE[k]); }));
   row.appendChild(btn('올린 기획서로 7칸 채우기', () => fillSpec(ins)));
   row.appendChild(btn('올린 자료로 자동으로 만들기', () => {
     if (!st.data.length && !media.length && !(st.links || []).length) { say('먼저 자료나 화면을 올려 주세요. 기획서 칸은 비워 둬도 돼요.'); return; }
@@ -301,9 +306,60 @@ function specCard(){
   c.appendChild(row);
 }
 
+let specIns = null, lastPrompt = null, lastGuide = null;
+const AUTO_MAX = 3;
+function draftFromIns(){ const spec = {}; FIELDS.forEach(([k]) => spec[k] = specIns && specIns[k] ? specIns[k].value.trim() : ((st.draft && st.draft[k]) || '')); return spec; }
+function promptCard(){
+  if (lastPrompt && lastPrompt.isConnected) lastPrompt.remove();
+  const c = card('3. 하고 싶은 말 보내기', 'ok'); lastPrompt = c;
+  c.appendChild(el('p', null, '아래 입력창에 만들고 싶은 앱을 한두 줄로 써서 보내세요. 올린 기획서·자료와 함께 AI가 기획서를 정리하고 앱을 만들어 왼쪽 결과 화면에 띄워요. 그다음 AI가 결과를 살펴보고 부족한 점을 안내 카드로 알려 줘요(자동 분석 ' + AUTO_MAX + '번까지).'));
+  const row = el('div', 'row');
+  [['복약 체크', '자기 전 약을 먹었는지 하루 한 번 체크하고 최근 7일을 보여 주는 앱'], ['상호작용 안내', '올린 자료의 약 목록으로 같이 먹으면 주의할 조합을 찾아 보여 주는 앱'], ['설문·기록', '올린 설문 문항으로 응답을 받고 결과를 표로 보여 주는 앱']].forEach(([t, v]) => row.appendChild(btn(t, () => { const a = $('ask'); a.value = v; a.focus(); })));
+  c.appendChild(row);
+  $('ask').placeholder = '만들고 싶은 앱을 말해 주세요 (예: 자기 전 약 먹었는지 체크하는 앱)';
+}
+function steps(){ const n = !(st.data.length || media.length || st.spec) ? 1 : !key ? 2 : !st.html ? 3 : 4; return n; }
+const GAP_SYS = `너는 약학대학 학생이 만든 작은 웹앱을 기획서와 올린 자료에 비추어 살펴보는 코치다. \`\`\`json 코드 블록 하나만 쓴다. 다른 말은 쓰지 않는다.
+형식: {"score":0~100 정수,"summary":"지금 상태 한 문장","gaps":[{"title":"부족한 점 10자 안팎","why":"기획서·자료의 어느 부분과 비교해 왜 부족한지 한 문장","ask":"AI에게 보낼 고칠 요청 한 문장(한 가지만)"}]}
+gaps는 중요한 순서로 최대 3개. 기획서의 핵심 기능·화면·데이터 칸·완료 기준·안 할 것, 올린 자료의 내용이 앱에 빠졌거나 틀린 곳, 휴대폰 화면에서 쓰기 어려운 곳, 건강 정보 앱이라면 "참고용이며 약사·의사와 상의" 안내가 빠진 곳을 본다.
+코드에서 실제로 확인한 것만 쓴다. 고칠 것이 없으면 gaps는 빈 배열. 개인정보·키·비밀번호를 앱에 넣으라는 요청은 쓰지 않는다. 쉬운 한국어로 쓴다.`;
+async function analyze(manual){
+  if (!st.html || busy) return;
+  if (!manual && (st.autoOff || (st.autoN || 0) >= AUTO_MAX)) return;
+  if (lastGuide && lastGuide.isConnected) lastGuide.remove();
+  st.autoN = (st.autoN || 0) + 1; save();
+  const c = card('AI가 결과를 살펴보는 중 (분석 ' + st.autoN + '번째)', 'guide'); lastGuide = c; c.querySelector('h3').classList.add('dots');
+  busy = true; $('send').disabled = true;
+  try {
+    const user = (st.spec ? '기획서:\n| 칸 | 내용 |\n|---|---|\n' + specText() : '기획서 없음') + dataText() + linksText() + '\n\n지금 코드:\n```html\n' + st.html + '\n```';
+    const r = await callAI(user, () => {}, [], GAP_SYS);
+    st.tokens.in += r.usage.input_tokens || 0; st.tokens.out += r.usage.output_tokens || 0; save(); cost();
+    const js = [...r.text.matchAll(/```json\s*\n?([\s\S]*?)```/g)].pop(); let g = null;
+    try { g = JSON.parse(js ? js[1] : r.text); } catch (e) {}
+    c.replaceChildren();
+    if (!g || !Array.isArray(g.gaps)) { c.appendChild(el('h3', null, '분석 결과를 읽지 못했어요')); c.appendChild(el('p', null, '왼쪽 결과 화면을 직접 눌러 보고, 고칠 점을 입력창에 한 가지만 적어 주세요.')); return; }
+    const gaps = g.gaps.slice(0, 3).filter(x => x && x.ask);
+    c.appendChild(el('h3', null, gaps.length ? '부족한 점 ' + gaps.length + '가지를 찾았어요' : '기획서 기준으로 빠진 곳을 찾지 못했어요'));
+    c.appendChild(el('p', null, (typeof g.score === 'number' ? '기획서 반영 ' + Math.max(0, Math.min(100, g.score)) + '점 · ' : '') + String(g.summary || '') + ' (AI 분석 ' + st.autoN + '번째, 참고용)'));
+    gaps.forEach(x => {
+      const b = el('div', 'gap'); b.appendChild(el('b', null, String(x.title || '고칠 점'))); b.appendChild(el('p', null, String(x.why || '')));
+      const r2 = el('div', 'row'); r2.style.marginTop = '4px';
+      r2.appendChild(btn('이걸로 고치기', () => { c.remove(); say(String(x.title || '고칠 점') + ' 고쳐 줘', 'me'); run('fix', String(x.ask)); }, true));
+      r2.appendChild(btn('요청 다듬어 보내기', () => { const a = $('ask'); a.value = String(x.ask); a.focus(); }));
+      b.appendChild(r2); c.appendChild(b);
+    });
+    const row = el('div', 'row');
+    if ((st.autoN || 0) >= AUTO_MAX && !st.autoOff) c.appendChild(el('p', null, '자동 분석 ' + AUTO_MAX + '번을 다 썼어요. 더 살펴보려면 "한 번 더 분석"을 눌러 주세요. 누를 때마다 내 키 요금이 나가요.'));
+    row.appendChild(btn('한 번 더 분석', () => analyze(true)));
+    row.appendChild(btn(st.autoOff ? '자동 분석 켜기' : '자동 분석 끄기', () => { st.autoOff = !st.autoOff; if (!st.autoOff) st.autoN = 0; save(); c.remove(); say(st.autoOff ? '자동 분석을 껐어요. 필요할 때 "한 번 더 분석"을 눌러 주세요.' : '자동 분석을 다시 켰어요.'); }));
+    c.appendChild(row);
+  } catch (e) { c.replaceChildren(el('h3', null, '분석하지 못했어요'), el('p', null, String(e.message || e))); }
+  finally { busy = false; $('send').disabled = false; scroll(); }
+}
+
 function uploadBox(c){
   const box = el('div'); box.style.cssText = 'margin-top:12px;padding:12px;border-radius:12px;background:var(--field);border:1px dashed var(--line2)';
-  box.appendChild(el('h3', null, '자료 올리기 (선택)'));
+  box.appendChild(el('h3', null, '기획서·자료 올리기'));
   box.appendChild(el('p', null, '기획서(PDF·워드 docx·txt·md, 한글 파일은 PDF로 저장), 리서치 결과, 데이터(csv·tsv·json), 따라 하고 싶은 앱의 스크린샷이나 화면 녹화(mp4·webm)를 올리면 그걸로 앱을 만들어요. 파일은 이 브라우저 안에서만 읽고, 내가 고른 AI 회사로만 보내요. MedIT 서버로는 가지 않아요.'));
   box.appendChild(el('p', null, '환자 정보, 이름·연락처·주민번호 같은 개인정보가 든 자료는 올리지 마세요. 엑셀은 CSV로 저장해서 올려 주세요. 다른 앱 화면은 배치와 흐름을 비슷하게 따라 하고, 그 앱의 이름·로고·아이콘·그림·문구·브랜드 색은 새로 만들어요.'));
   const fi = el('input'); fi.type = 'file'; fi.id = 'upIn'; fi.multiple = true; fi.accept = '.pdf,.docx,.txt,.md,.csv,.tsv,.json,image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime';
@@ -456,7 +512,7 @@ function buildUser(mode, ask){
   if (mode === 'auto') {
     const d = st.draft || {};
     const given = FIELDS.filter(([k]) => d[k]).map(([k, label]) => `| ${label} | ${String(d[k]).replace(/\|/g, '/')} |`).join('\n');
-    return `아래 자료로 앱을 자동으로 만들어 줘. 순서: (1) 1쪽 기획서 7칸을 \`\`\`json 코드 블록 하나로 써 줘. 키는 who, problem, features, data, screens, done, not, design 이고 값은 한국어 문장. 자료에서 알 수 없는 칸은 합리적으로 정하고 끝에 "(추정)"을 붙여. design은 자료에 색·글꼴·분위기가 있을 때만 쓰고 없으면 빈 문자열. (2) 그 기획서로 완성본을 \`\`\`html 코드 블록 하나로 줘. (3) 완료 기준 확인표.` + (given ? `\n\n학생이 이미 채운 칸(이 내용을 따라):\n| 칸 | 내용 |\n|---|---|\n${given}` : '') + dataText() + linksText() + mediaText();
+    return `아래 자료로 앱을 자동으로 만들어 줘. 순서: (1) 1쪽 기획서 7칸을 \`\`\`json 코드 블록 하나로 써 줘. 키는 who, problem, features, data, screens, done, not, design 이고 값은 한국어 문장. 자료에서 알 수 없는 칸은 합리적으로 정하고 끝에 "(추정)"을 붙여. design은 자료에 색·글꼴·분위기가 있을 때만 쓰고 없으면 빈 문자열. (2) 그 기획서로 완성본을 \`\`\`html 코드 블록 하나로 줘. (3) 완료 기준 확인표.` + (ask ? `\n\n학생이 하고 싶은 말(가장 중요): ${ask}` : '') + (given ? `\n\n학생이 이미 채운 칸(이 내용을 따라):\n| 칸 | 내용 |\n|---|---|\n${given}` : '') + dataText() + linksText() + mediaText();
   }
   const spec = '1쪽 기획서\n| 칸 | 내용 |\n|---|---|\n' + specText();
   if (mode === 'notes') {
@@ -533,7 +589,7 @@ function pickModel(list, p){
 
 async function callAI(user, onText, imgs, sys, opts){
   imgs = imgs || []; const SYS = sys || SYSTEM; opts = opts || {}; let web = !!opts.web && (st.provider === 'claude' || st.provider === 'gemini'), webSkipped = false;
-  if (key === 'demo') return demo(user, onText);
+  if (key === 'demo') return demo(user, onText, SYS);
   const p = st.provider, P = PROVIDERS[p], model = modelOf();
   if (!model) throw new Error('모델이 비어 있어요. "AI·키 바꾸기"에서 모델 목록을 불러와 주세요.');
   let text = '', stop = '', usage = {input_tokens: 0, output_tokens: 0};
@@ -579,7 +635,8 @@ async function callAI(user, onText, imgs, sys, opts){
   return {text, stop, usage, webSkipped};
 }
 
-function demo(user, onText){
+function demo(user, onText, sys){
+  if (sys === GAP_SYS) { const t = '```json\n' + JSON.stringify({score: 72, summary: '체크와 7일 보기는 되지만 안내가 부족해요(체험 모드 예시).', gaps: [{title: '두 번 먹음 경고', why: '기획서 문제 칸의 "두 번 먹을까 걱정"을 막는 안내가 없어요.', ask: '오늘 이미 체크했으면 버튼을 누를 때 "오늘은 이미 먹었어요" 안내를 보여 줘'}, {title: '참고용 안내 위치', why: '건강 앱 안내 문구가 화면 맨 아래에 작게만 있어요.', ask: '"참고용이며 약사·의사와 상의하세요" 안내를 첫 화면 위쪽에 잘 보이게 옮겨 줘'}]}) + '\n```'; return new Promise(r => setTimeout(() => { onText(t); r({text: t, stop: 'end_turn', usage: {input_tokens: 0, output_tokens: 0}}); }, 200)); }
   const fix = !user.startsWith('다음 기획서로') && !user.startsWith('아래 자료로');
   const auto = user.startsWith('아래 자료로');
   const n = st.log.length + 1;
@@ -1045,7 +1102,7 @@ function showPreview(){
   const stage = $('stage'); stage.replaceChildren();
   stage.className = 'stage ' + view;
   frame = null; $('noteBar').hidden = !st.html || view === 'code';
-  if (!st.html) { stage.appendChild(el('p', 'empty', '기획서를 넣고 만들기를 누르면 여기에 앱이 떠요.')); $('dlBtn').disabled = true; return; }
+  if (!st.html) { stage.appendChild(el('p', 'empty', '기획서를 올리고, 키를 넣고, 하고 싶은 말을 보내면 여기에 앱이 떠요.')); $('dlBtn').disabled = true; return; }
   $('dlBtn').disabled = false;
   if (view === 'code') { stage.appendChild(el('pre', 'code', st.html)); return; }
   const f = document.createElement('iframe');
@@ -1193,7 +1250,7 @@ function nextCard(){
   row.appendChild(btn('반응형으로 바꾸기', () => { if (!st.html) return; say('휴대폰·태블릿·PC 모두 맞게 반응형으로 바꿔 줘', 'me'); run('fix', RESPONSIVE_ASK); }));
   row.appendChild(btn('HTML로 게시하기', publishCard, true));
   c.appendChild(row);
-  const more = el('details'); more.style.marginTop = '8px'; const sm = el('summary', null, '다른 일 더 보기 (참조 링크·사진·아이콘·DB·APK 등)'); sm.style.cssText = 'cursor:pointer;font-size:14px;color:var(--blue2);font-weight:600'; more.appendChild(sm);
+  const more = el('details'); more.style.marginTop = '8px'; const sm = el('summary', null, '다른 일 더 보기 (참조 링크·사진·아이콘·DB·APK 등)'); sm.style.cssText = 'cursor:pointer;font-size:14px;color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--blue)'; more.appendChild(sm);
   const row2 = el('div', 'row'); more.appendChild(row2); c.appendChild(more);
   row2.appendChild(btn('참조 링크 넣기', linksCard));
   row2.appendChild(btn('사진 넣기', photoCard));
@@ -1548,7 +1605,7 @@ async function run(mode, ask, ins){
     st.log.push({at: new Date().toLocaleString('ko-KR'), ai: key === 'demo' ? '체험 모드' : PROVIDERS[st.provider].name + ' · ' + modelOf(), ask: mode === 'capture' ? '캡처로 고치기: ' + (ask || '표시한 곳') : mode === 'place' ? '자동 배치: ' + ask.split('\n')[0].slice(0, 60) : mode === 'new' ? '기획서로 새로 만들기' : mode === 'auto' ? '올린 자료로 자동 만들기' + (st.data.length ? ' (자료 ' + st.data.length + '개' : ' (') + (media.length ? ', 화면 ' + media.length + '장)' : ')') : mode === 'notes' ? '화면별 수정 메모 반영' : mode === 'db' ? 'DB(Firestore) 붙이기' : mode === 'links' ? '참조 링크 반영' : ask, result: html ? first : '코드 없음(질문)', check: after.slice(0, 600)});
     save(); cost();
     if (mode === 'capture') { capImgs = []; drawCaps(); }
-    if (html) { rateRow(bubble, st.log.length - 1); nextCard(); if (mode === 'capture' || mode === 'place' || mode === 'auto') setTimeout(() => copyCheck(), 0); }
+    if (html) { if (lastPrompt && lastPrompt.isConnected) lastPrompt.remove(); $('ask').placeholder = '고칠 점을 적거나, 앱 화면 캡처를 붙여 넣어(Ctrl+V) 주세요'; rateRow(bubble, st.log.length - 1); nextCard(); if (mode === 'capture' || mode === 'place' || mode === 'auto') setTimeout(() => copyCheck(), 0); setTimeout(() => analyze(), 0); }
   } catch (e) {
     bubble.classList.remove('dots');
     bubble.textContent = String(e && e.message || e).includes('Failed to fetch') ? 'AI에 연결하지 못했어요. 인터넷과 학교망 차단 여부를 확인해 주세요. 이 회사가 브라우저 직접 호출을 막았을 수도 있어요. 그때는 다른 AI를 골라 주세요.' : String(e.message || e);
@@ -1557,8 +1614,11 @@ async function run(mode, ask, ins){
 
 $('send').addEventListener('click', () => {
   const a = $('ask'); const v = a.value.trim(); if (!v && !capImgs.length) { a.focus(); return; }
-  if (!st.spec) { say('먼저 기획서를 채워 주세요.'); return; }
-  if (!st.html) { say('먼저 기획서로 앱을 만들어 주세요.'); return; }
+  if (!st.html) {
+    if (!v) { a.focus(); return; }
+    if (!key) { say('먼저 2단계에서 API 키를 넣어 주세요.'); if (!$('keyIn')) keyCard(); return; }
+    st.draft = draftFromIns(); save(); say(v, 'me'); a.value = ''; run('auto', v, specIns); return;
+  }
   say((capImgs.length ? '[캡처 ' + capImgs.length + '장] ' : '') + (v || '표시한 곳 고쳐 줘'), 'me'); a.value = ''; run(capImgs.length ? 'capture' : 'fix', v);
 });
 $('capIn').addEventListener('change', async e => { const f = [...e.target.files]; e.target.value = ''; await addCaps(f); });
@@ -1569,9 +1629,9 @@ $('iconBtn').addEventListener('click', iconCard);
 $('photoBtn').addEventListener('click', photoCard);
 $('pubBtn').addEventListener('click', publishCard);
 $('dbBtn').addEventListener('click', dbCard);
-(function(){ const j = $('jump'), pv = document.querySelector('.panel.pv'), cp = document.querySelector('.panel');
-  const upd = () => { const r = pv.getBoundingClientRect(); j.textContent = r.top > innerHeight * 0.5 ? '미리보기 ↓' : '대화로 ↑'; };
-  j.addEventListener('click', () => { const t = j.textContent.startsWith('미리보기') ? pv : cp; scrollTo({top: t.getBoundingClientRect().top + scrollY - j.parentNode.offsetHeight - 6, behavior: 'smooth'}); });
+(function(){ const j = $('jump'), pv = document.querySelector('.panel.pv'), cp = document.querySelector('.panel:not(.pv)');
+  const upd = () => { const r = cp.getBoundingClientRect(); j.textContent = r.top > innerHeight * 0.5 ? '대화 ↓' : '결과 화면 ↑'; };
+  j.addEventListener('click', () => { const t = j.textContent.startsWith('대화') ? cp : pv; scrollTo({top: t.getBoundingClientRect().top + scrollY - j.parentNode.offsetHeight - 6, behavior: 'smooth'}); });
   addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd(); })();
 $('keyBtn').addEventListener('click', () => keyCard());
 $('evalBtn').addEventListener('click', evalCard);
@@ -1586,7 +1646,7 @@ $('logBtn').addEventListener('click', async () => {
   catch (e) { const c = card('수정 기록 (직접 복사하세요)'); const p = el('pre', 'code', txt); c.appendChild(p); }
 });
 $('resetBtn').addEventListener('click', () => {
-  st = {spec: null, html: '', log: [], tokens: {in: 0, out: 0}, provider: st.provider, model: st.model, data: []}; media = []; notes = []; icon.svg = ''; icon.png = ''; icon.sketch = null; save(); chat.replaceChildren(); showPreview(); cost(); start();
+  st = {spec: null, html: '', log: [], tokens: {in: 0, out: 0}, provider: st.provider, model: st.model, data: [], autoN: 0}; media = []; notes = []; icon.svg = ''; icon.png = ''; icon.sketch = null; save(); chat.replaceChildren(); showPreview(); cost(); start();
 });
 const VIEWS = {vPhone: 'phone', vTablet: 'tablet', vWide: 'wide', vCode: 'code'};
 Object.keys(VIEWS).forEach(id => $(id).addEventListener('click', () => {
@@ -1597,10 +1657,10 @@ Object.keys(VIEWS).forEach(id => $(id).addEventListener('click', () => {
 
 function start(){
   const c = card('MedIT 앱 만들기 챗봇', 'warn');
-  c.appendChild(el('p', null, '기획서 → 만들기 → 미리보기에서 직접 눌러 보기 → 한 가지씩 고치기 순서로 가요.'));
+  c.appendChild(el('p', null, '① 기획서 올리기 → ② 내 AI 키 넣기 → ③ 하고 싶은 말 보내기. 그러면 왼쪽에 결과 화면이 뜨고, AI가 살펴본 부족한 점이 안내 카드로 와요. 카드를 눌러 한 가지씩 고쳐요.'));
   c.appendChild(el('p', null, '비밀번호·토큰·실제 환자 정보는 입력하지 마세요. 만든 코드는 키와 분리된 미리보기 창에서만 실행돼요.'));
-  if (!key) keyCard(); else if (!st.spec) specCard();
-  else { say('이어서 해요. 고칠 점이나 다음에 할 일을 한 가지만 적어 주세요.'); if (st.html) nextCard(); else specCard(); }
+  if (st.html) { say('이어서 해요. 고칠 점이나 다음에 할 일을 한 가지만 적어 주세요.'); if (!key) keyCard(); nextCard(); return; }
+  specCard(); if (!key) keyCard(); else promptCard();
 }
 
 load(); showPreview(); cost(); start();
