@@ -231,6 +231,52 @@ function sse(chunks){ const enc = new TextEncoder(); let i = 0; return {ok: true
     assert.ok(B(d, '빌드 끝났는지 보기'), '빌드 상태 단추 없음');
     assert.deepStrictEqual(errors, []);
   });
+  await check('APK 빌드 확인: 방금 보낸 버전만 준비됨으로, 권한 없으면 Actions 안내', async () => {
+    let n = 0, runsMode = 'old';
+    const fetchImpl = async (u, o) => {
+      if (o && o.method === 'PUT') { n++; return {ok: true, status: 201, json: async () => ({commit: {sha: 'sha' + n}})}; }
+      if (String(u).includes('/contents/')) return {ok: false, status: 404, json: async () => ({})};
+      if (String(u).includes('/actions/workflows/medit-android.yml/runs')) {
+        assert.ok(/branch=main/.test(String(u)), '브랜치로 걸러 묻지 않음');
+        if (runsMode === 'noperm') return {ok: false, status: 403, json: async () => ({})};
+        const runs = [{head_sha: 'oldsha', status: 'completed', conclusion: 'success', html_url: 'x'}];
+        if (runsMode === 'new') runs.unshift({head_sha: 'sha3', status: 'completed', conclusion: 'success', html_url: 'y'});
+        return {ok: true, status: 200, json: async () => ({workflow_runs: runs})};
+      }
+      throw new Error('no network');
+    };
+    const {w, d, errors} = make(fetchImpl);
+    d.getElementById('keyIn').value = 'demo'; B(d, '키 저장').click(); await sleep(30);
+    B(d, '예시로 채우기').click(); B(d, '이 기획서로 만들기').click(); await sleep(800);
+    B(d, '안드로이드 APK 만들기').click(); await sleep(30);
+    assert.ok(d.body.textContent.includes('Actions: Read-only'), '토큰 안내에 Actions 읽기 권한 없음');
+    const set = (id, v) => { d.getElementById(id).value = v; };
+    set('and_owner', 'stu'); set('and_repo', 'app'); set('and_tok', 'github_pat_test'); set('and_appName', '약 체크');
+    B(d, '빌드 환경 자동으로 보내기').click(); await sleep(300);
+    const status = () => B(d, '빌드 끝났는지 보기').parentNode.nextElementSibling;
+    B(d, '빌드 끝났는지 보기').click(); await sleep(50);
+    assert.ok(/아직 시작되지 않았어요/.test(status().textContent), '예전 빌드를 준비됨으로 봄: ' + status().textContent);
+    runsMode = 'new'; B(d, '빌드 끝났는지 보기').click(); await sleep(50);
+    assert.ok(/APK가 준비됐어요/.test(status().textContent), '방금 보낸 버전 빌드를 못 찾음');
+    runsMode = 'noperm'; B(d, '빌드 끝났는지 보기').click(); await sleep(50);
+    assert.ok(/Actions: Read-only/.test(status().textContent), '권한 없을 때 Actions 안내 없음');
+    assert.deepStrictEqual(errors, []);
+  });
+  await check('AI 분석: 끄고 켜도 단추가 남고, 다음 할 일에서 다시 부를 수 있음', async () => {
+    const {w, d, errors} = make(async () => { throw new Error('x'); });
+    d.getElementById('keyIn').value = 'demo'; B(d, '키 저장').click(); await sleep(30);
+    d.getElementById('ask').value = '약 체크 앱'; d.getElementById('send').click(); await sleep(1200);
+    B(d, '자동 분석 끄기').click(); await sleep(20);
+    assert.ok(d.querySelector('.card.guide'), '끄기를 누르면 안내 카드가 사라짐');
+    assert.ok(B(d, '자동 분석 켜기') && B(d, '한 번 더 분석'), '켜기·한 번 더 분석 단추가 사라짐');
+    B(d, '자동 분석 켜기').click(); await sleep(20); assert.ok(B(d, '자동 분석 끄기'), '다시 켜기 안 됨');
+    B(d, '이걸로 고치기').click(); await sleep(1500); B(d, '이걸로 고치기').click(); await sleep(1500); B(d, '이걸로 고치기').click(); await sleep(1500);
+    let st = JSON.parse(w.localStorage.getItem('medit-builder-v1')); assert.strictEqual(st.autoN, 3);
+    assert.ok(B(d, 'AI로 부족한 점 찾기'), '자동 분석을 다 쓴 뒤 다시 부를 단추 없음');
+    B(d, 'AI로 부족한 점 찾기').click(); await sleep(500);
+    assert.ok(d.querySelector('.card.guide .gap'), 'AI로 부족한 점 찾기가 안 됨');
+    assert.deepStrictEqual(errors, []);
+  });
   let fail = 0; for (const [s, n] of results) { console.log(s, n); if (s !== 'ok') fail++; }
   process.exit(fail ? 1 : 0);
 })();
