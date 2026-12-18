@@ -433,12 +433,12 @@ const Q=[
 let mode='pre';
 function renderQuiz(){const f=$('quizForm');f.innerHTML='';Q.forEach((q,i)=>{const fs=document.createElement('fieldset');const lg=document.createElement('legend');lg.textContent=`${i+1}. ${q[0]}`;fs.appendChild(lg);
  q[1].forEach((o,j)=>{const l=document.createElement('label');const r=document.createElement('input');r.type='radio';r.name='q'+i;r.value=j;l.append(r,document.createTextNode(o));fs.appendChild(l)});f.appendChild(fs)});showScore()}
-function showScore(){const p=st.quiz.pre,q=st.quiz.post;let t='';if(p!==undefined)t+=`사전 ${p}/${Q.length}`;if(q!==undefined)t+=(t?' · ':'')+`사후 ${q}/${Q.length}`;if(p!==undefined&&q!==undefined)t+=` (변화 ${q-p>=0?'+':''}${q-p})`;$('quizResult').textContent=t}
+function showScore(){const p=st.quiz.pre,q=st.quiz.post,pn=st.quiz.preN||6,qn=st.quiz.postN||6;let t='';if(p!==undefined)t+=`사전 ${p}/${pn}`;if(q!==undefined)t+=(t?' · ':'')+`사후 ${q}/${qn}`;if(p!==undefined&&q!==undefined)t+=pn===qn?` (변화 ${q-p>=0?'+':''}${q-p})`:' (문항 수가 달라 변화는 비교하지 않아요)';$('quizResult').textContent=t}
 const setMode=m=>{mode=m;$('modePre').setAttribute('aria-pressed',m==='pre');$('modePost').setAttribute('aria-pressed',m==='post');renderQuiz()};
 $('modePre').addEventListener('click',()=>setMode('pre'));$('modePost').addEventListener('click',()=>setMode('post'));
 $('grade').addEventListener('click',()=>{let s=0,miss=0;Q.forEach((q,i)=>{const r=document.querySelector(`input[name=q${i}]:checked`);if(!r){miss++;return}
  const fs=r.closest('fieldset');fs.querySelectorAll('label').forEach((l,j)=>{l.classList.toggle('ok',j===q[2]);l.classList.toggle('bad',j===+r.value&&j!==q[2])});if(+r.value===q[2])s++});
- if(miss){toast(`${miss}문항이 비어 있어요`);return}st.quiz[mode]=s;save();showScore()});
+ if(miss){toast(`${miss}문항이 비어 있어요`);return}st.quiz[mode]=s;st.quiz[mode+'N']=Q.length;save();showScore()});
 renderQuiz();
 
 const R=[['명세','앱 이름만 있음','사용자·문제·하지 말 것·완료 기준 3개가 다 있음'],['수정 루프','1번, 기록 없음','3번 이상, 회차마다 한 가지씩 기록'],['검수','확인 안 함','출처 대조, 이상한 값, 휴대폰 화면까지 확인'],['안전','교육용 표시 없음','교육용 표시, 개인정보 없음, 판단 문구 없음'],['기능 확장','없음','DB 저장과 음성 알림이 모두 동작']];
@@ -459,7 +459,7 @@ ${v('f_done')}
 루프 기록:
 ${st.log.map((r,i)=>`${i+1}. ${r.fix} → ${r.res}`).join('\n')||'없음'}
 검수 체크: ${chks.filter(c=>c.checked).length}/${chks.length}
-진단: 사전 ${st.quiz.pre??'-'}/${Q.length}, 사후 ${st.quiz.post??'-'}/${Q.length}
+진단: 사전 ${st.quiz.pre??'-'}/${st.quiz.preN||6}, 사후 ${st.quiz.post??'-'}/${st.quiz.postN||6}
 루브릭: ${R.map((r,i)=>`${r[0]} ${st.rubric[i]||'-'}`).join(', ')}`;copy(t)});
 })();
 </script>
