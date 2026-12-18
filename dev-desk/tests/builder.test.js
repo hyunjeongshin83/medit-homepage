@@ -152,6 +152,26 @@ function sse(chunks){ const enc = new TextEncoder(); let i = 0; return {ok: true
     assert.ok(!d.querySelector('iframe[aria-hidden]'), '숨은 테스트 창이 남음');
     assert.deepStrictEqual(errors, []);
   });
+  await check('구현 점검 100점까지 자동으로 고치기(체험)', async () => {
+    const {w, d, errors} = make(async () => { throw new Error('x'); });
+    w.MEDIT_TEST_MS = 300;
+    d.getElementById('keyIn').value = 'demo'; B(d, '키 저장').click(); await sleep(30);
+    B(d, '예시로 채우기').click(); B(d, '이 기획서로 만들기').click(); await sleep(800);
+    d.getElementById('checkBtn').click(); B(d, '구현 점검 시작').click(); await sleep(3000);
+    let rep = [...d.querySelectorAll('.report')].pop().textContent;
+    assert.ok(rep.includes('93점'), '처음 점수가 93점이 아님: ' + rep.slice(0, 80));
+    const fx = B(d, '100점까지 자동으로 고치기'); assert.ok(fx, '100점 고치기 단추 없음');
+    assert.ok([...d.querySelectorAll('.card li')].some(li => li.textContent.includes('데이터 칸')), '부족한 점 목록 없음');
+    fx.click(); await sleep(5000);
+    rep = [...d.querySelectorAll('.report')].pop().textContent;
+    assert.ok(rep.includes('100점'), '100점이 안 됨: ' + rep.slice(0, 120));
+    assert.ok(d.querySelector('.pv iframe, iframe').srcdoc.includes('id="med"'), '고친 앱에 약 이름 칸 없음');
+    assert.ok([...d.querySelectorAll('.msg.bot')].some(m => m.textContent.includes('100점이 됐어요')), '100점 안내 없음');
+    const st = JSON.parse(w.localStorage.getItem('medit-builder-v1'));
+    assert.strictEqual(st.checks.length, 2, '다시 점검 기록 수가 다름');
+    assert.ok(!d.querySelector('iframe[aria-hidden]'), '숨은 테스트 창이 남음');
+    assert.deepStrictEqual(errors, []);
+  });
   await check('자동 클릭 테스트 동작', async () => {
     const lit = html.match(/const HARNESS = ('[\s\S]*?<\\\/script>');/); assert.ok(lit, 'HARNESS 없음');
     const H = eval(lit[1]);
@@ -161,7 +181,8 @@ function sse(chunks){ const enc = new TextEncoder(); let i = 0; return {ok: true
     assert.strictEqual((await run([{do: 'click', text: '오늘 먹음'}, {do: 'expect', sel: '#w .d:last-child', text: '✓'}])).ok, true, '클릭 후 확인 실패');
     assert.strictEqual((await run([{do: 'click', sel: '#없음'}])).ok, false, '없는 버튼을 통과로 봄');
     assert.strictEqual((await run([{do: 'expect', text: '없는 글'}])).ok, false, '없는 글을 통과로 봄');
-    assert.strictEqual((await run([{do: 'reload'}])).ok, null, '새로고침을 직접 확인으로 안 봄');
+    const rl = await run([{do: 'click', text: '오늘 먹음'}, {do: 'reload'}, {do: 'expect', text: '없는 글'}]);
+    assert.ok(rl.reload === true && rl.at === 2 && rl.store && rl.store.localStorage, '새로고침 때 저장 내용을 넘기지 않음');
     const app2 = '<!DOCTYPE html><html><body><p id="m" hidden>저장 완료</p><button id="s">저장</button><script>var msg="저장 완료";<\/script>' + H + '</body></html>';
     const dom2 = new JSDOM(app2, {runScripts: 'dangerously'}); const r2 = new Promise(ok => dom2.window.addEventListener('message', e => { if (e.data && e.data.medit === 'testResult') ok(e.data); })); await sleep(20);
     dom2.window.postMessage({medit: 'test', id: 'y', steps: [{do: 'expect', text: '저장 완료'}]}, '*');
@@ -200,8 +221,14 @@ function sse(chunks){ const enc = new TextEncoder(); let i = 0; return {ok: true
     st = JSON.parse(w.localStorage.getItem('medit-builder-v1'));
     assert.ok(st.log.length >= 2 && /오늘은 이미 먹었어요/.test(st.log[st.log.length - 1].ask), '안내 카드로 고치기 안 됨');
     assert.strictEqual(st.autoN, 2, '고친 뒤 다시 분석 안 함');
-    B(d, '이걸로 고치기').click(); await sleep(1500); B(d, '이걸로 고치기').click(); await sleep(1500);
-    st = JSON.parse(w.localStorage.getItem('medit-builder-v1')); assert.strictEqual(st.autoN, 3, '자동 분석이 3번에서 안 멈춤');
+    B(d, '이걸로 고치기').click(); await sleep(1500);
+    st = JSON.parse(w.localStorage.getItem('medit-builder-v1')); assert.strictEqual(st.autoN, 3, '세 번째 분석 안 함');
+    const g3 = d.querySelector('.card.guide'); assert.ok(g3 && /찾지 못했어요/.test(g3.textContent) && /100점/.test(g3.textContent), '다 고친 뒤 빠진 곳 없음 안내가 없음');
+    assert.strictEqual(st.gapN, 0, '부족한 점 수가 저장 안 됨');
+    const nx = [...d.querySelectorAll('.card.ok')].pop().textContent; assert.ok(/✓ 부족한 점 고치기/.test(nx) && /지금 할 일: 구현 점검 100점/.test(nx), '다음 단계가 구현 점검으로 안 넘어감: ' + nx.slice(0, 120));
+    B(d, '구현 점검').click(); await sleep(30); assert.ok(B(d, '구현 점검 시작'), '지금 할 일 단추로 구현 점검이 안 열림');
+    B(d, '이 단계 건너뛰기').click(); await sleep(30);
+    assert.ok(/지금 할 일: 반응형/.test([...d.querySelectorAll('.card.ok')].pop().textContent), '건너뛰기 뒤 다음 단계로 안 넘어감');
     assert.ok(d.querySelector('.card.guide') === null || !/분석 4번째/.test(d.querySelector('.card.guide').textContent), '4번째 자동 분석이 돔');
     assert.deepStrictEqual(errors, []);
   });
@@ -270,11 +297,11 @@ function sse(chunks){ const enc = new TextEncoder(); let i = 0; return {ok: true
     assert.ok(d.querySelector('.card.guide'), '끄기를 누르면 안내 카드가 사라짐');
     assert.ok(B(d, '자동 분석 켜기') && B(d, '한 번 더 분석'), '켜기·한 번 더 분석 단추가 사라짐');
     B(d, '자동 분석 켜기').click(); await sleep(20); assert.ok(B(d, '자동 분석 끄기'), '다시 켜기 안 됨');
-    B(d, '이걸로 고치기').click(); await sleep(1500); B(d, '이걸로 고치기').click(); await sleep(1500); B(d, '이걸로 고치기').click(); await sleep(1500);
-    let st = JSON.parse(w.localStorage.getItem('medit-builder-v1')); assert.strictEqual(st.autoN, 3);
+    B(d, '이걸로 고치기').click(); await sleep(1500); B(d, '이걸로 고치기').click(); await sleep(1500);
+    let st = JSON.parse(w.localStorage.getItem('medit-builder-v1')); assert.strictEqual(st.autoN, 2, '다시 켠 뒤 다시 세지 않음');
     assert.ok(B(d, 'AI로 부족한 점 찾기'), '자동 분석을 다 쓴 뒤 다시 부를 단추 없음');
     B(d, 'AI로 부족한 점 찾기').click(); await sleep(500);
-    assert.ok(d.querySelector('.card.guide .gap'), 'AI로 부족한 점 찾기가 안 됨');
+    assert.ok(/분석 3번째/.test(d.querySelector('.card.guide').textContent), 'AI로 부족한 점 찾기가 안 됨');
     assert.deepStrictEqual(errors, []);
   });
   let fail = 0; for (const [s, n] of results) { console.log(s, n); if (s !== 'ok') fail++; }
