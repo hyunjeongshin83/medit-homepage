@@ -81,16 +81,17 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 <div class="scroll"><table>
 <thead><tr><th>시간</th><th>단계</th><th>하는 일</th><th>결과물</th></tr></thead>
 <tbody>
-<tr><td>0:00–0:20</td><td>열기</td><td>사전 진단, 안전 규칙, 오늘 결과물 4가지, 클릭 강의 1~2부(기획이 먼저, 명령 → LLM → 코드)</td><td>사전 점수</td></tr>
-<tr><td>0:20–0:50</td><td>기획</td><td>1쪽 기획서(7칸) 쓰기 → AI 프로젝트 지식 파일에 올려 두기 → 강의 규칙 심기</td><td>기획서</td></tr>
-<tr><td>0:50–1:25</td><td>방법 1 · 채팅으로 만들기</td><td>저장 없이 먼저 완성: 요청문 → 미리보기 → 수정 1회</td><td>버전 1</td></tr>
-<tr><td>1:25–1:35</td><td>휴식</td><td></td><td></td></tr>
-<tr><td>1:35–2:05</td><td>방법 2 · 데이터</td><td>DB가 필요한지 판단 → 필요할 때만 브라우저 저장. 표·컬럼·조회 원리, 구글 시트·Firebase·Supabase·AWS는 설명(클릭 강의 3부)</td><td>기록이 남는 앱(필요한 앱만)</td></tr>
-<tr><td>2:05–2:35</td><td>방법 3 · 기능과 연결</td><td>함수 호출, 공개 API 1개(선택), 커넥터·에이전트 시연, 음성 알림(직접 개발 무료 vs 유료 음성)</td><td>기능 1개 추가</td></tr>
-<tr><td>2:35–2:55</td><td>방법 4 · 설치와 게시</td><td>배치파일 원리, 서버·세션·토큰·URL·버킷, GitHub Pages·Firebase 게시 순서(클릭 강의 6~7부)</td><td>게시 계획 1줄</td></tr>
-<tr><td>2:55–3:05</td><td>휴식</td><td></td><td></td></tr>
-<tr><td>3:05–3:40</td><td>검수·수정 루프</td><td>기획서의 완료 기준으로 검수, 교차 검수, 휴대폰 화면, 이상한 값</td><td>수정 기록 3회, 체크리스트</td></tr>
-<tr><td>3:40–4:00</td><td>공유·회고</td><td>사후 진단, 루브릭, 제출 기록 복사</td><td>제출물 4가지</td></tr>
+<tr><td>0:00–0:10</td><td>열기</td><td>사전 진단, 안전 규칙, 오늘 결과물 4가지 (클릭 강의 1~3장)</td><td>사전 점수</td></tr>
+<tr><td>0:10–0:35</td><td>기획</td><td>클릭 강의 4~6장 → 1쪽 기획서(7칸, 디자인 칸은 선택) 쓰기 → AI 프로젝트 지식 파일에 올려 두기 → 강의 규칙 심기</td><td>기획서</td></tr>
+<tr><td>0:35–1:15</td><td>원리 · Claude와 하네스</td><td>클릭 강의 7~17장: 명령 → LLM → 코드, 다음 토큰 예측, 컨텍스트 창, Claude 운영 손잡이 5개, 하네스, 에이전트 루프, 도구 호출, 안전장치, 앱 만들기 챗봇의 알고리즘, 검수 4단계</td><td>내 운영 설정(지침·지식·모델) 1줄</td></tr>
+<tr><td>1:15–1:25</td><td>휴식</td><td></td><td></td></tr>
+<tr><td>1:25–1:55</td><td>방법 1 · 채팅으로 만들기</td><td>저장 없이 먼저 완성: 요청문 → 미리보기 → 수정 1회 → 앱 만들기 챗봇의 구현 점검 1회</td><td>버전 1, 구현 점수</td></tr>
+<tr><td>1:55–2:20</td><td>방법 2 · 데이터</td><td>DB가 필요한지 판단 → 필요할 때만 브라우저 저장. 표·컬럼·조회 원리, 구글 시트·Firebase·Supabase·AWS는 설명(클릭 강의 18~22장)</td><td>기록이 남는 앱(필요한 앱만)</td></tr>
+<tr><td>2:20–2:45</td><td>방법 3 · 기능과 연결</td><td>함수 호출, 공개 API 1개(선택), 커넥터·에이전트 시연, 음성 알림(직접 개발 무료 vs 유료 음성) (클릭 강의 23~27장)</td><td>기능 1개 추가</td></tr>
+<tr><td>2:45–2:55</td><td>휴식</td><td></td><td></td></tr>
+<tr><td>2:55–3:15</td><td>방법 4 · 설치와 게시</td><td>배치파일 원리, 서버·세션·토큰·URL·버킷, GitHub Pages·Firebase 게시 순서(클릭 강의 28~37장)</td><td>게시 계획 1줄</td></tr>
+<tr><td>3:15–3:45</td><td>검수·수정 루프</td><td>완료 기준으로 검수, 구현 점검을 다른 AI로 다시 돌려 비교, 만족도 점수, 휴대폰 화면, 이상한 값</td><td>수정 기록 3회, 체크리스트</td></tr>
+<tr><td>3:45–4:00</td><td>공유·회고</td><td>사후 진단, 루브릭, 제출 기록 복사 (클릭 강의 38~39장)</td><td>제출물 4가지</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -119,6 +120,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 <tr><td>한 번에 하나</td><td>색, 글자, 표 다 바꿔 주세요</td><td>제목 색만 바꿔 주세요</td></tr>
 <tr><td>지킬 것 덧붙이기</td><td>(없음)</td><td>다른 곳은 그대로 두고 전체 코드를 주세요</td></tr>
 </tbody></table></div>
+<div class="callout" style="margin-top:20px;padding:14px 16px;border-radius:14px;background:rgba(127,127,127,.08)"><b>Claude와 하네스, 더 깊이:</b> AI는 다음 토큰을 확률로 하나씩 이어 쓰고, 컨텍스트 창(책상)에 올린 것만 봐요. 파일을 읽고 코드를 실행하는 일은 모델을 감싼 <b>하네스</b>가 "모델 → 도구 실행 → 결과 → 다시 모델" 루프로 대신 해요. 자세한 설명은 <a href="c04-lecture.html#9">클릭 강의 9~17장</a>에 있어요.</div>
 <h3 style="margin-top:28px">짧은 시범 (10~14초, 소리 없음)</h3>
 <div class="two">
 <figure style="margin:0"><video src="c04-clip1.mp4" poster="img/c04-clip1.png" muted loop playsinline controls preload="none"></video><figcaption class="mute">① 명세를 명령으로 보내기</figcaption></figure>
@@ -324,7 +326,7 @@ pause</pre></div>
 
 <section class="band" id="quiz"><div class="wrap">
 <h2>사전·사후 진단</h2>
-<p class="lead">같은 6문항을 수업 처음과 끝에 풀어요. 점수는 이 브라우저에만 남아요.</p>
+<p class="lead">같은 8문항을 수업 처음과 끝에 풀어요. 점수는 이 브라우저에만 남아요.</p>
 <div class="row"><button class="btn ghost" type="button" id="modePre" aria-pressed="true">사전</button><button class="btn ghost" type="button" id="modePost" aria-pressed="false">사후</button></div>
 <form id="quizForm"></form>
 <div class="row"><button class="btn" type="button" id="grade">채점하기</button></div>
@@ -425,11 +427,13 @@ const Q=[
 ['명세서의 "하지 말 것"에 꼭 넣을 것은?',['진단·처방 판단, 개인정보 저장','배경 색상','글꼴 이름'],0],
 ['고친 뒤 앱이 망가졌을 때 먼저 할 일은?',['처음부터 새로 만든다','바로 앞 버전으로 되돌린다','여러 곳을 한꺼번에 더 고친다'],1],
 ['한 파일짜리 웹앱(HTML)의 장점이 아닌 것은?',['설치 없이 브라우저에서 열린다','휴대폰에서도 볼 수 있다','환자 정보를 서버에 안전하게 저장해 준다'],2],
-['API 키를 다루는 올바른 방법은?',['코드에 넣어 함께 공유한다','AI 질문에 붙여 넣는다','코드와 질문에 넣지 않고 따로 보관한다'],2]];
+['API 키를 다루는 올바른 방법은?',['코드에 넣어 함께 공유한다','AI 질문에 붙여 넣는다','코드와 질문에 넣지 않고 따로 보관한다'],2],
+['새 대화를 열었더니 AI가 어제 만든 기획서를 모른다. 왜일까?',['AI가 일부러 잊었다','AI는 컨텍스트 창(책상)에 올린 것만 보기 때문에, 기획서를 다시 올리거나 지식 파일로 두어야 한다','인터넷이 끊겼다'],1],
+['하네스가 하는 일이 아닌 것은?',['모델이 고른 도구를 실제로 실행하고 결과를 돌려준다','위험한 일 전에 사람에게 허락을 묻는다','모델 대신 다음 토큰의 확률을 계산한다'],2]];
 let mode='pre';
 function renderQuiz(){const f=$('quizForm');f.innerHTML='';Q.forEach((q,i)=>{const fs=document.createElement('fieldset');const lg=document.createElement('legend');lg.textContent=`${i+1}. ${q[0]}`;fs.appendChild(lg);
  q[1].forEach((o,j)=>{const l=document.createElement('label');const r=document.createElement('input');r.type='radio';r.name='q'+i;r.value=j;l.append(r,document.createTextNode(o));fs.appendChild(l)});f.appendChild(fs)});showScore()}
-function showScore(){const p=st.quiz.pre,q=st.quiz.post;let t='';if(p!==undefined)t+=`사전 ${p}/6`;if(q!==undefined)t+=(t?' · ':'')+`사후 ${q}/6`;if(p!==undefined&&q!==undefined)t+=` (변화 ${q-p>=0?'+':''}${q-p})`;$('quizResult').textContent=t}
+function showScore(){const p=st.quiz.pre,q=st.quiz.post;let t='';if(p!==undefined)t+=`사전 ${p}/${Q.length}`;if(q!==undefined)t+=(t?' · ':'')+`사후 ${q}/${Q.length}`;if(p!==undefined&&q!==undefined)t+=` (변화 ${q-p>=0?'+':''}${q-p})`;$('quizResult').textContent=t}
 const setMode=m=>{mode=m;$('modePre').setAttribute('aria-pressed',m==='pre');$('modePost').setAttribute('aria-pressed',m==='post');renderQuiz()};
 $('modePre').addEventListener('click',()=>setMode('pre'));$('modePost').addEventListener('click',()=>setMode('post'));
 $('grade').addEventListener('click',()=>{let s=0,miss=0;Q.forEach((q,i)=>{const r=document.querySelector(`input[name=q${i}]:checked`);if(!r){miss++;return}
@@ -455,7 +459,7 @@ ${v('f_done')}
 루프 기록:
 ${st.log.map((r,i)=>`${i+1}. ${r.fix} → ${r.res}`).join('\n')||'없음'}
 검수 체크: ${chks.filter(c=>c.checked).length}/${chks.length}
-진단: 사전 ${st.quiz.pre??'-'}/6, 사후 ${st.quiz.post??'-'}/6
+진단: 사전 ${st.quiz.pre??'-'}/${Q.length}, 사후 ${st.quiz.post??'-'}/${Q.length}
 루브릭: ${R.map((r,i)=>`${r[0]} ${st.rubric[i]||'-'}`).join(', ')}`;copy(t)});
 })();
 </script>
