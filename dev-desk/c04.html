@@ -9,30 +9,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0f17;--bg2:#121826;--line:#232b3b;--ink:#eef3f7;--mute:#9aa6b8;--mint:#19d3b0;--warn:#ffb86b;--bad:#ff8a8a}
+:root{color-scheme:dark;--bg:#0b0b0e;--bg2:#141419;--line:#2c2c38;--ink:#eef0f5;--mute:#a9aebb;--bur:#8a1c3c;--blue:#3370e8;--lblue:#8fb3ff;--warn:#ffffff;--bad:#ffb3c0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
-a{color:var(--mint)}
+a{color:var(--lblue)}
 img{max-width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
 .band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
 .alt{background:var(--bg2)}
 .wrap{max-width:1100px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:rgba(11,15,23,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,11,14,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.brand{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.brand{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}.brand img{width:28px;height:28px;border:0;border-radius:6px;background:#000;display:inline-block}
 .links{display:flex;gap:16px;overflow-x:auto;flex:1}.links{min-width:0;scrollbar-width:thin}.links a{flex:none}@media(max-width:700px){nav .wrap{gap:8px 14px}.links{order:3;flex:1 1 100%}}
 .links a{color:var(--mute);text-decoration:none;white-space:nowrap;font-size:15px;padding:8px 0}
 .links a:hover,.links a:focus-visible{color:var(--ink)}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 14px}
 h2{font-size:clamp(24px,3.2vw,34px);line-height:1.2;margin:0 0 10px}
-h3{font-size:19px;margin:0 0 6px;color:var(--mint)}
+h3{font-size:19px;margin:0 0 6px;color:var(--lblue)}
 .lead{font-size:18px;color:var(--mute);max-width:40em;margin:0 0 22px}
 .mute{color:var(--mute)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--mint);color:#04211b;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--bur);color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start;margin-top:20px}
 .scroll{overflow-x:auto}
@@ -40,31 +40,31 @@ table{border-collapse:collapse;width:100%;margin-top:16px}
 th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mute);font-weight:600;font-size:14px}
 label{display:block;font-weight:600;margin:14px 0 6px}
-input[type=text],textarea,select{width:100%;background:#0a0d14;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px}
+input[type=text],textarea,select{width:100%;background:#0f0f14;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px}
 textarea{min-height:90px;resize:vertical}
 textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:200px}
 .step{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:22px}
 .alt .step{background:var(--bg)}
-.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mint);color:#04211b;font-weight:700;margin-right:10px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bur);color:#fff;font-weight:700;margin-right:10px}
 .frame{border:1px solid var(--line);border-radius:14px;background:#fff;width:100%;height:520px;display:block;margin:12px auto 0}
 .frame.phone{width:390px;max-width:100%}
-.warn{background:#2a1d0e;border:1px solid #5b3b14;border-radius:14px;padding:18px 22px}
+.warn{background:#2a1019;border:1px solid #6a1730;border-radius:14px;padding:18px 22px}
 .warn h2{color:var(--warn)}
-.ok{color:var(--mint)}.bad{color:var(--bad)}
+.ok{color:var(--lblue)}.bad{color:var(--bad)}
 fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
 legend{font-weight:600;padding:0 6px}
 fieldset label{font-weight:400;margin:6px 0;display:flex;gap:8px;align-items:flex-start;cursor:pointer}
-input[type=radio],input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--mint);flex:none}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--blue);flex:none}
 .score{font-size:22px;font-weight:700}
 video{width:100%;border-radius:14px;background:#000;display:block}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--mint);color:#04211b;font-weight:700;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--bur);color:#fff;font-weight:700;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-<a class="brand" href="index.html">MedIT 개발 창구</a>
+<a class="brand" href="index.html"><img src="pour_icon.png" width="28" height="28" alt="">MedIT 개발 창구</a>
 <div class="links"><a href="c04-lecture.html">클릭 강의</a><a href="#plan">시간표</a><a href="#loop">루프</a><a href="#principle">원리</a><a href="#agent">규칙 심기</a><a href="#methods">개발 방법</a><a href="#tools">도구</a><a href="#kit">실습 키트</a><a href="#quiz">진단</a><a href="#rubric">루브릭</a><a href="#rules">안전 규칙</a></div>
 </div></nav>
 
@@ -197,7 +197,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 <textarea id="pInstall" class="code" readonly>윈도우에서 winget으로 Node.js LTS, Git, VS Code를 설치하는 install.bat 파일을 만들어 주세요. 줄마다 한국어 설명(REM)을 달고, 마지막에 설치가 됐는지 확인하는 명령을 넣어 주세요. 인터넷 주소에서 파일을 받아 바로 실행하는 명령은 쓰지 마세요.</textarea>
 <div class="row"><button class="btn" type="button" data-copy="pInstall">요청문 복사</button></div>
 <p class="mute" style="margin-top:14px">이런 모양이 나오면 정상이에요.</p>
-<pre class="code" style="background:#0a0d14;border-radius:10px;padding:14px;overflow-x:auto;font-size:13px">@echo off
+<pre class="code" style="background:#0f0f14;border-radius:10px;padding:14px;overflow-x:auto;font-size:13px">@echo off
 REM 1) Node.js(웹앱 실행 도구) 설치
 winget install -e --id OpenJS.NodeJS.LTS
 REM 2) Git(버전 기록 도구) 설치
