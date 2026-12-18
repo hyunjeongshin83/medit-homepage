@@ -1345,7 +1345,7 @@ async function ghPut(v, tok, path, text, message){
   const hint = s => ({401: '토큰이 맞지 않거나 만료됐어요.', 403: '토큰 권한이 부족해요. Contents와 Workflows를 Read and write로 했는지 확인해 주세요.', 404: '저장소나 브랜치를 찾지 못했어요. 토큰 권한에 Workflows: Read and write가 있는지도 확인해 주세요.', 409: '저장소가 바뀌었어요. 다시 눌러 주세요.', 422: '브랜치 이름이나 파일 경로를 확인해 주세요.'}[s] || ('GitHub 오류 ' + s));
   let sha; const g = await fetch(base + '?ref=' + encodeURIComponent(v.branch), {headers: h});
   if (g.ok) { const j = await g.json(); sha = j.sha; } else if (g.status !== 404) throw new Error(hint(g.status));
-  const body = {message: message.slice(0, 120), content: b64(text), branch: v.branch}; if (sha) body.sha = sha;
+  const body = {message: message.slice(0, 120), content: (text && text.b64) ? text.b64 : b64(text), branch: v.branch}; if (sha) body.sha = sha;
   const r = await fetch(base, {method: 'PUT', headers: Object.assign({'content-type': 'application/json'}, h), body: JSON.stringify(body)});
   if (!r.ok) throw new Error(hint(r.status)); return r.json();
 }
@@ -1353,9 +1353,12 @@ const APK_WORKFLOW = `name: MedIT Android APK
 on:
   workflow_dispatch:
   push:
-    paths: ['index.html', 'medit-android.json', '.github/workflows/medit-android.yml']
+    paths: ['index.html', 'medit-android.json', 'medit-icon.png', '.github/workflows/medit-android.yml']
 permissions:
   contents: read
+concurrency:
+  group: medit-android-apk
+  cancel-in-progress: false
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -1369,26 +1372,69 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
+      # 빌드 컴퓨터에 안드로이드 SDK가 이미 깔려 있어요(ANDROID_HOME). 예전 setup-android는 없어진 'tools' 패키지 때문에 실패해요.
+      - name: Check Android SDK
+        run: echo "sdk.dir=$ANDROID_HOME" && test -d "$ANDROID_HOME"
+      # 같은 키로 서명해야 새 APK가 깔린 앱 위에 업데이트돼요(기록 유지). 1주일 넘게 빌드가 없으면 키가 지워져 다시 깔아야 할 수 있어요.
+      - name: Keep the same signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: medit-debug-keystore-v1
+      - name: Debug signing key
+        run: |
+          mkdir -p "$HOME/.android"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
+          keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android | grep SHA256: | head -1
       - name: Make Capacitor project
         run: |
           mkdir -p build/www
           cp index.html build/www/
           if [ -d img ]; then cp -r img build/www/; fi
           cd build
-          node -e "const fs=require('fs');let c={};try{c=JSON.parse(fs.readFileSync('../medit-android.json','utf8'))}catch(e){};const id=String(c.appId||'com.medit.app').replace(/[^a-zA-Z0-9_.]/g,'')||'com.medit.app';const name=String(c.appName||'My App').slice(0,30);fs.writeFileSync('capacitor.config.json',JSON.stringify({appId:id,appName:name,webDir:'www'}));fs.writeFileSync('package.json',JSON.stringify({name:'medit-app',version:'1.0.0',private:true}))"
+          node -e "const fs=require('fs');let c={};try{c=JSON.parse(fs.readFileSync('../medit-android.json','utf8'))}catch(e){};const id=String(c.appId||'com.medit.app').replace(/[^a-zA-Z0-9_.]/g,'')||'com.medit.app';const name=String(c.appName||'My App').slice(0,30);fs.writeFileSync('capacitor.config.json',JSON.stringify({appId:id,appName:name,webDir:'www',android:{backgroundColor:'#ffffff'}}));fs.writeFileSync('package.json',JSON.stringify({name:'medit-app',version:'1.0.0',private:true}))"
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap add android
+          if [ -f ../medit-icon.png ]; then
+            mkdir -p assets && cp ../medit-icon.png assets/icon-only.png
+            npx --yes @capacitor/assets@3 generate --android --iconBackgroundColor '#ffffff' --splashBackgroundColor '#ffffff' || echo "::warning::아이콘을 넣지 못해 기본 아이콘으로 만들어요"
+          fi
+          sed -i "s/versionCode [0-9]*/versionCode $GITHUB_RUN_NUMBER/; s/versionName \\"[^\\"]*\\"/versionName \\"1.0.$GITHUB_RUN_NUMBER\\"/" android/app/build.gradle
           npx cap sync android
       - name: Build debug APK
         run: |
           cd build/android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../app.apk
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
-          path: build/android/app/build/outputs/apk/debug/app-debug.apk
+          path: app.apk
+          retention-days: 30
+  # 휴대폰에서 바로 받을 수 있게 고정 주소(Release apk-latest)에 올려요.
+  # 받는 주소: https://github.com/아이디/저장소/releases/download/apk-latest/app.apk
+  publish:
+    needs: apk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-debug-apk
+      - name: Upload to apk-latest release
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          gh release view apk-latest -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create apk-latest -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "앱 최신 APK" --notes "MedIT 앱 만들기 챗봇이 만든 시험용(디버그) APK예요. 휴대폰에서 app.apk를 눌러 받아 설치해요."
+          gh release upload apk-latest app.apk -R "$GITHUB_REPOSITORY" --clobber
+          gh release edit apk-latest -R "$GITHUB_REPOSITORY" --notes "MedIT 앱 만들기 챗봇이 만든 시험용(디버그) APK예요. 빌드 $GITHUB_RUN_NUMBER · 커밋 \${GITHUB_SHA:0:7}. 휴대폰에서 app.apk를 눌러 받아 설치해요."
+          echo "### APK 받기" >> "$GITHUB_STEP_SUMMARY"
+          echo "https://github.com/$GITHUB_REPOSITORY/releases/download/apk-latest/app.apk" >> "$GITHUB_STEP_SUMMARY"
 `;
 
 function androidCard(){
@@ -1418,17 +1464,37 @@ function androidCard(){
     try {
       await ghPut(v, tok, 'index.html', st.html, 'MedIT 챗봇: 앱 파일');
       await ghPut(v, tok, 'medit-android.json', JSON.stringify({appName: v.appName, appId: v.appId}, null, 2) + '\n', 'MedIT 챗봇: 안드로이드 앱 이름·ID');
+      if (hasIcon()) { out.textContent = '보내는 중… (아이콘)'; await ghPut(v, tok, 'medit-icon.png', {b64: await iconPng(1024)}, 'MedIT 챗봇: 앱 아이콘'); }
       await ghPut(v, tok, '.github/workflows/medit-android.yml', APK_WORKFLOW, 'MedIT 챗봇: 안드로이드 APK 빌드 설정');
-      out.replaceChildren(document.createTextNode('보냈어요. 빌드가 자동으로 시작돼요(5~10분쯤). '));
+      const apkUrl = `https://github.com/${v.owner}/${v.repo}/releases/download/apk-latest/app.apk`;
+      st.apkUrl = apkUrl; save();
+      out.replaceChildren(document.createTextNode('보냈어요. 빌드가 자동으로 시작돼요(5~10분쯤). ' + (hasIcon() ? '만든 아이콘도 넣었어요. ' : '아이콘을 먼저 만들면 홈 화면 아이콘으로 들어가요. ') + '다 되면 아래 주소에서 휴대폰으로 바로 받아요. '));
       const a = el('a', null, 'Actions 화면 열기'); a.href = `https://github.com/${v.owner}/${v.repo}/actions`; a.target = '_blank'; a.rel = 'noopener'; out.appendChild(a);
+      out.appendChild(document.createTextNode(' · '));
+      const d = el('a', null, 'APK 받는 주소'); d.href = apkUrl; d.target = '_blank'; d.rel = 'noopener'; out.appendChild(d);
+      out.appendChild(btn('빌드 끝났는지 보기', () => apkStatus(v, tok, out2)));
       st.log.push({at: new Date().toLocaleString('ko-KR'), ai: '-', ask: '안드로이드 빌드 환경 보내기', result: v.owner + '/' + v.repo, check: ''}); save();
     } catch (err) { out.textContent = String(err.message || err).includes('Failed to fetch') ? 'GitHub에 연결하지 못했어요. 학교망 차단 여부를 확인해 주세요.' : String(err.message || err); }
     finally { b.disabled = false; }
   }, true));
   r.appendChild(btn('설정 파일만 내려받기', () => download('medit-android.yml', 'data:text/yaml;charset=utf-8,' + encodeURIComponent(APK_WORKFLOW))));
-  c.appendChild(r); c.appendChild(out);
+  const out2 = el('p'); c.appendChild(r); c.appendChild(out); c.appendChild(out2);
   c.appendChild(el('h3', null, 'APK 받아서 설치하기'));
-  ['Actions 화면에서 "MedIT Android APK" 실행이 초록 체크가 될 때까지 기다려요. 빨간 X면 그 실행을 눌러 오류 줄을 복사해 이 채팅에 붙여 넣으세요.', '실행을 눌러 아래 Artifacts의 app-debug-apk를 받아 압축을 풀어요.', '휴대폰으로 app-debug.apk를 옮겨 열고, "출처를 알 수 없는 앱 설치"를 이번만 허용해 설치해요.', '이건 시험용(디버그) APK예요. Play 스토어에 내려면 서명한 AAB와 Google Play 개발자 계정(등록비 있음)이 필요하고, 그건 내 계정으로 내가 직접 해요.'].forEach((x, i) => c.appendChild(el('p', null, (i + 1) + '. ' + x)));
+  ['"빌드 끝났는지 보기"를 누르거나 Actions 화면에서 "MedIT Android APK"가 초록 체크가 될 때까지 기다려요(5~10분). 빨간 X면 그 실행을 눌러 오류 줄을 복사해 이 채팅에 붙여 넣으세요.', '휴대폰에서 "APK 받는 주소"를 열면 app.apk가 바로 받아져요. 공개 저장소면 로그인 없이 받을 수 있어요. 비공개 저장소는 GitHub에 로그인해야 받아요.', '받은 app.apk를 열고, "출처를 알 수 없는 앱 설치"를 이번만 허용해 설치해요. 다음 빌드부터는 같은 주소에서 받아 덮어 깔면 기록이 그대로 남아요(1주일 넘게 빌드가 없으면 지우고 다시 깔아야 할 수 있어요).', '이건 시험용(디버그) APK예요. Play 스토어에 내려면 서명한 AAB와 Google Play 개발자 계정이 따로 필요해요.'].forEach((x, i) => c.appendChild(el('p', null, (i + 1) + '. ' + x)));
+}
+
+async function apkStatus(v, tok, out){
+  out.textContent = '빌드 상태를 보는 중…';
+  try {
+    const h = {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'};
+    const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(v.owner)}/${encodeURIComponent(v.repo)}/actions/workflows/medit-android.yml/runs?per_page=1`, {headers: h});
+    if (!r.ok) { out.textContent = r.status === 404 ? '아직 빌드 기록이 없어요. 1~2분 뒤에 다시 눌러 주세요.' : '빌드 상태를 읽지 못했어요(' + r.status + '). Actions 화면에서 확인해 주세요.'; return; }
+    const run = ((await r.json()).workflow_runs || [])[0];
+    if (!run) { out.textContent = '아직 빌드가 시작되지 않았어요. 1~2분 뒤에 다시 눌러 주세요.'; return; }
+    if (run.status !== 'completed') { out.textContent = '빌드 중이에요(' + run.status + '). 5~10분 걸려요. 잠시 뒤 다시 눌러 주세요.'; return; }
+    if (run.conclusion !== 'success') { out.replaceChildren(document.createTextNode('빌드가 실패했어요. 실행 화면의 빨간 줄을 복사해 이 채팅에 붙여 주세요. ')); const a = el('a', null, '실행 화면 열기'); a.href = run.html_url; a.target = '_blank'; a.rel = 'noopener'; out.appendChild(a); return; }
+    out.replaceChildren(document.createTextNode('APK가 준비됐어요. 휴대폰에서 눌러 받으세요: ')); const a = el('a', null, 'app.apk 받기'); a.href = `https://github.com/${v.owner}/${v.repo}/releases/download/apk-latest/app.apk`; a.target = '_blank'; a.rel = 'noopener'; out.appendChild(a);
+  } catch (e) { out.textContent = 'GitHub에 연결하지 못했어요. 학교망 차단 여부를 확인해 주세요.'; }
 }
 
 async function ghCommit(v, tok){
