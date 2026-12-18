@@ -1664,6 +1664,7 @@ function start(){
   c.appendChild(el('p', null, '비밀번호·토큰·실제 환자 정보는 입력하지 마세요. 만든 코드는 키와 분리된 미리보기 창에서만 실행돼요.'));
   if (st.html) { say('이어서 해요. 고칠 점이나 다음에 할 일을 한 가지만 적어 주세요.'); if (!key) keyCard(); nextCard(); return; }
   specCard(); if (!key) keyCard(); else promptCard();
+  $('ask').placeholder = '만들고 싶은 앱을 말해 주세요 (예: 자기 전 약 먹었는지 체크하는 앱)';
 }
 
 load(); showPreview(); cost(); start();
