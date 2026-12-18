@@ -987,7 +987,7 @@ firebase deploy         # 주소가 출력됨</pre>
     });
   });
   document.addEventListener('keydown', function(ev){
-    if (ev.target.closest && ev.target.closest('input,textarea,select')) return;
+    if (ev.target.closest && ev.target.closest('input,textarea,select,details')) return;
     if (ev.key === 'ArrowRight' || ev.key === ' ' || ev.key === 'PageDown') { ev.preventDefault(); show(st.i + 1); }
     else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); show(st.i - 1); }
     else if (ev.key === 'Home') show(0);
