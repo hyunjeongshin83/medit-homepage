@@ -60,6 +60,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 iframe{border:0;background:#fff;width:100%;height:100%;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 .stage.phone iframe{width:390px;max-width:100%;height:760px;border:12px solid #000;border-radius:40px;box-shadow:0 0 0 1px var(--line2),0 10px 30px rgba(0,0,0,.6)}
 .stage.tablet iframe{width:768px;max-width:100%;height:1000px;border:14px solid #000;border-radius:28px;box-shadow:0 0 0 1px var(--line2),0 10px 30px rgba(0,0,0,.6)}
+.fit{position:relative;flex:none}
+.fit iframe{position:absolute;left:0;top:0;transform-origin:0 0}
+.fitcap{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font-size:12px;color:var(--mute,#9aa)}
 .stage.code{display:block}
 .stage.code pre{margin:0;height:100%;min-height:400px;max-height:none}
 .gh input{font-size:15px}
@@ -1113,7 +1116,19 @@ function showPreview(){
   const f = document.createElement('iframe');
   f.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals');
   f.title = '만든 앱 미리보기'; f.srcdoc = withProbe(st.html);
-  stage.appendChild(f); frame = f;
+  // 태블릿·넓게·휴대폰을 실제 폭(768·1280·390px)으로 그린 뒤 칸에 맞게 줄여 보여 줘요. 그래야 앱이 그 폭의 화면으로 알아요.
+  const W = {phone: 390, tablet: 768, wide: 1280}[view], H = {phone: 760, tablet: 1000, wide: 800}[view], B = {phone: 12, tablet: 14, wide: 0}[view];
+  const wrap = el('div', 'fit'); const cap = el('div', 'fitcap'); wrap.appendChild(f); wrap.appendChild(cap); stage.appendChild(wrap); frame = f;
+  f.style.width = (W + 2 * B) + 'px'; f.style.height = (H + 2 * B) + 'px'; f.style.maxWidth = 'none'; f.style.boxSizing = 'border-box';
+  const fit = () => {
+    if (!wrap.isConnected) { ro && ro.disconnect(); return; }
+    const avail = Math.max(200, stage.clientWidth - 24), sc = Math.min(1, avail / (W + 2 * B));
+    f.style.transform = sc < 1 ? 'scale(' + sc + ')' : '';
+    wrap.style.width = Math.round((W + 2 * B) * sc) + 'px'; wrap.style.height = Math.round((H + 2 * B) * sc) + 'px';
+    cap.textContent = sc < 1 ? '실제 ' + W + 'px 화면을 ' + Math.round(sc * 100) + '%로 줄여서 보여 줘요' : '';
+  };
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(fit) : null; if (ro) ro.observe(stage);
+  fit();
 }
 
 function cost(){
