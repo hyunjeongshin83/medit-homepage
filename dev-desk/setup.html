@@ -126,6 +126,7 @@ fieldset.q{margin:0}legend{padding:0 6px}
 <label class="q">7. 무엇을 만드는지 한 줄<input name="한 줄 설명" required placeholder="예: 다제약물 복용 환자용 복약 시간표 화면"></label>
 <fieldset class="q"><legend>8. 마친 카드 (해당하는 것 모두)</legend><label class="opt"><input type="checkbox" name="마친 카드" value="3. MedIT 계정 초대함"> 3. MedIT 계정 초대함</label><label class="opt"><input type="checkbox" name="마친 카드" value="4. main 브랜치 규칙 켬"> 4. main 브랜치 규칙 켬</label><label class="opt"><input type="checkbox" name="마친 카드" value="4. 비공개라 브랜치 규칙 못 켬"> 4. 비공개라 브랜치 규칙 못 켬</label><label class="opt"><input type="checkbox" name="마친 카드" value="5. build.yml 넣고 초록 체크 확인"> 5. build.yml 넣고 초록 체크 확인</label><label class="opt"><input type="checkbox" name="마친 카드" value="6. 질문·검토 양식 넣음"> 6. 질문·검토 양식 넣음</label></fieldset>
 <label class="q">9. 하고 싶은 말 (선택)<textarea name="하고 싶은 말" rows="2"></textarea></label>
+<fieldset class="q"><legend>10. 개인정보 수집·이용 동의</legend><p class="note" style="margin:0 0 6px">적어 주신 이름·메일·GitHub 아이디 같은 답은 MedIT 개발 창구 등록과 답변 안내, 동아리 활동 기록에만 써요. 다른 곳에 주지 않아요. 동의하지 않아도 메일로 따로 문의할 수 있어요.</p><label class="opt"><input type="checkbox" name="개인정보 동의" value="동의함" required> 위 내용에 동의해요</label></fieldset>
 <p class="note" id="msg" role="status"></p>
 <div class="cta"><button class="btn" type="submit">등록 보내기 (메일)</button><button class="btn ghost" type="button" id="cp">답 복사하기</button></div>
 <p class="note">메일 앱이 열리지 않으면 <b>답 복사하기</b>를 누른 뒤 hyunjeong.shin@sookmyung.ac.kr로 붙여 넣어 보내 주세요.</p>
@@ -145,9 +146,10 @@ f.addEventListener("submit", e => {
   if (!f.reportValidity()) return;
   const name = new FormData(f).get("이름");
   location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("[바이브코딩 동아리] GitHub 세팅 등록 - " + name) + "&body=" + encodeURIComponent(answers());
-  msg.textContent = "메일 앱이 열렸어요. 보내기를 눌러 주세요.";
+  msg.textContent = "메일 앱이 열리면 보내기를 눌러 주세요. 열리지 않으면 아래 \"답 복사하기\"를 눌러 메일에 붙여 넣어 주세요.";
 });
 document.getElementById("cp").addEventListener("click", async () => {
+  if (!f.reportValidity()) return;
   try { await navigator.clipboard.writeText(answers()); msg.textContent = "답을 복사했어요. 메일에 붙여 넣어 보내 주세요."; }
   catch { msg.textContent = "복사가 안 됐어요. 화면의 답을 직접 메일에 적어 주세요."; }
 });

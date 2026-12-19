@@ -124,6 +124,7 @@ fieldset.q{margin:0}legend{padding:0 6px}
 <fieldset class="q"><legend>9. 쓰고 있는 AI 유료 구독</legend><label class="opt"><input type="checkbox" name="유료 구독" value="없어요"> 없어요</label><label class="opt"><input type="checkbox" name="유료 구독" value="ChatGPT"> ChatGPT</label><label class="opt"><input type="checkbox" name="유료 구독" value="Claude"> Claude</label><label class="opt"><input type="checkbox" name="유료 구독" value="GitHub Copilot"> GitHub Copilot</label><label class="opt"><input type="checkbox" name="유료 구독" value="기타"> 기타</label></fieldset>
 <label class="q">10. GitHub 아이디 (있으면)<input name="GitHub 아이디" placeholder="예: my-github-id"></label>
 <label class="q">11. MedIT에 바라는 지원<textarea name="바라는 지원" rows="2"></textarea></label>
+<fieldset class="q"><legend>12. 개인정보 수집·이용 동의</legend><p class="note" style="margin:0 0 6px">적어 주신 이름·메일·GitHub 아이디 같은 답은 MedIT 개발 창구 등록과 답변 안내, 동아리 활동 기록에만 써요. 다른 곳에 주지 않아요. 동의하지 않아도 메일로 따로 문의할 수 있어요.</p><label class="opt"><input type="checkbox" name="개인정보 동의" value="동의함" required> 위 내용에 동의해요</label></fieldset>
 <p class="note" id="msg" role="status"></p>
 <div class="cta"><button class="btn" type="submit">설문 보내기 (메일)</button><button class="btn ghost" type="button" id="cp">답 복사하기</button></div>
 <p class="note">메일 앱이 열리지 않으면 <b>답 복사하기</b>를 누른 뒤 hyunjeong.shin@sookmyung.ac.kr로 붙여 넣어 보내 주세요.</p>
@@ -147,9 +148,10 @@ f.addEventListener("submit", e => {
   if (!f.reportValidity()) return;
   const name = new FormData(f).get("이름");
   location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("[바이브코딩 동아리] 첫 모임 전 설문 - " + name) + "&body=" + encodeURIComponent(answers());
-  msg.textContent = "메일 앱이 열렸어요. 보내기를 눌러 주세요.";
+  msg.textContent = "메일 앱이 열리면 보내기를 눌러 주세요. 열리지 않으면 아래 \"답 복사하기\"를 눌러 메일에 붙여 넣어 주세요.";
 });
 document.getElementById("cp").addEventListener("click", async () => {
+  if (!f.reportValidity()) return;
   try { await navigator.clipboard.writeText(answers()); msg.textContent = "답을 복사했어요. 메일에 붙여 넣어 보내 주세요."; }
   catch { msg.textContent = "복사가 안 됐어요. 화면의 답을 직접 메일에 적어 주세요."; }
 });
