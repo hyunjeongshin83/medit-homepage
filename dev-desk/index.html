@@ -24,6 +24,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .brand img{width:28px;height:28px}
 .links{display:flex;gap:16px;overflow-x:auto;flex:1}.links{min-width:0;scrollbar-width:thin}.links a{flex:none}@media(max-width:700px){nav .wrap{gap:8px 14px}.links{order:3;flex:1 1 100%}}
 .links a{color:var(--mute);text-decoration:none;white-space:nowrap;font-size:15px;padding:8px 0}
+.links a{display:inline-flex;align-items:center;min-height:44px}.links.has-more{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.links-more{display:none}@media(min-width:701px){.links-more{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}.links-more[hidden]{display:none}}
 .links a:hover,.links a:focus-visible{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--mint);color:#04211b;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -382,5 +383,6 @@ if (REPO_URL) {
 }
 </script>
 <script src="qbot.js" defer></script>
+<script>/* PC에서 옆으로 숨은 메뉴를 보이게: 오른쪽 흐림 + › 단추 + 마우스 휠로 옆 이동 (Claude QA 2026-12-20) */(function(){var l=document.querySelector('.links');if(!l)return;var b=document.createElement('button');b.type='button';b.className='links-more';b.setAttribute('aria-label','메뉴 더 보기');b.textContent='›';l.after(b);function u(){var o=l.scrollWidth-l.clientWidth>4,m=o&&l.scrollWidth-l.clientWidth-l.scrollLeft>4;b.hidden=!o;b.textContent=m?'›':'‹';l.classList.toggle('has-more',m)}b.onclick=function(){if(l.scrollWidth-l.clientWidth-l.scrollLeft>4)l.scrollBy({left:Math.max(120,l.clientWidth*0.7),behavior:'smooth'});else l.scrollTo({left:0,behavior:'smooth'})};l.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);l.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&l.scrollWidth>l.clientWidth){var s0=l.scrollLeft;l.scrollLeft+=e.deltaY;if(l.scrollLeft!==s0)e.preventDefault()}},{passive:false});u()})();</script>
 </body>
 </html>
