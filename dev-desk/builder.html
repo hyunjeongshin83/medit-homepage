@@ -91,6 +91,9 @@ pre.code{background:#08080b;color:#d6e4ff;border:1px solid var(--line);border-ra
 header #jump{display:none;background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
 @media (max-width:860px){header{position:sticky;top:0;z-index:20;background:var(--bg)}header #jump{display:inline-block}}
 @media (prefers-reduced-motion:reduce){.dots::after{animation:none}}
+
+/* Claude QA 2026-12-20: 휴대폰에서 입력칸 16px(아이폰 확대 막기) · 위 단추 눌림 높이 44px */
+@media (max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([readonly]),select,textarea:not([readonly]){font-size:16px}header a,header button{min-height:44px}}
 </style>
 </head>
 <body>

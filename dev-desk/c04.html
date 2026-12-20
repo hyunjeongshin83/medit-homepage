@@ -62,6 +62,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--bur);color:#fff;font-weight:700;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 #mqb-btn{background:#8a1c3c!important;color:#fff!important}#mqb .u{background:#8a1c3c!important;color:#fff!important}#mqb a{color:#8fb3ff!important}
+
+/* Claude QA 2026-12-20: 휴대폰에서 입력칸 16px(아이폰 확대 막기) */
+@media (max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([readonly]),select,textarea:not([readonly]){font-size:16px}}
 </style>
 </head>
 <body>
