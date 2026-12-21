@@ -159,6 +159,6 @@ document.getElementById("cp").addEventListener("click", async () => {
   catch { msg.textContent = "복사가 안 됐어요. 화면의 답을 직접 메일에 적어 주세요."; }
 });
 }
-</script><script src="qbot.js?v=20261221" defer></script>
+</script><script src="qbot.js?v=20261221b" defer></script>
 <script>/* PC에서 옆으로 숨은 메뉴를 보이게: 오른쪽 흐림 + › 단추 + 마우스 휠로 옆 이동 (Claude QA 2026-12-20) */(function(){var l=document.querySelector('.links');if(!l)return;var b=document.createElement('button');b.type='button';b.className='links-more';b.setAttribute('aria-label','메뉴 더 보기');b.textContent='›';l.after(b);function u(){var o=l.scrollWidth-l.clientWidth>4,m=o&&l.scrollWidth-l.clientWidth-l.scrollLeft>4;b.hidden=!o;b.textContent=m?'›':'‹';l.classList.toggle('has-more',m)}b.onclick=function(){if(l.scrollWidth-l.clientWidth-l.scrollLeft>4)l.scrollBy({left:Math.max(120,l.clientWidth*0.7),behavior:'smooth'});else l.scrollTo({left:0,behavior:'smooth'})};l.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);l.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&l.scrollWidth>l.clientWidth){var s0=l.scrollLeft;l.scrollLeft+=e.deltaY;if(l.scrollLeft!==s0)e.preventDefault()}},{passive:false});u()})();</script>
 </body></html>
