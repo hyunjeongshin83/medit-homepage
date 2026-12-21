@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C04 바이브코딩 기초 · 클릭 강의</title>
 <link rel="icon" type="image/png" href="pour_icon.png">
-<meta name="claude:search" content="바이브코딩 기초 강의를 클릭하거나 화살표 키로 한 장씩 넘겨 보는 슬라이드 강의예요. 기획서, LLM이 글을 쓰는 원리, 컨텍스트 창, Claude 운영, 하네스와 에이전트 루프, 도구 호출, AI 결과 검수, 데이터베이스, API, 함수 호출, 커넥터, 서버, 앱 게시를 그림과 자막으로 설명해요. 자막은 켜고 끌 수 있어요.">
+<meta name="claude:search" content="바이브코딩 기초 강의를 클릭하거나 화살표 키로 한 장씩 넘겨 보는 슬라이드 강의예요. 기획서, LLM이 글을 쓰는 원리, 컨텍스트 창, Claude 운영, 하네스와 에이전트 루프, 도구 호출, AI 결과 검수, 데이터베이스, API, 함수 호출, 커넥터, 서버, 앱 게시를 그림, 코드 화면, 자막으로 설명해요. 자막은 켜고 끌 수 있어요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0e;--panel:#141419;--card:#1b1b23;--card2:#23232d;--ink:#eef0f5;--sub:#a9aebb;--line:#2c2c38;--line2:#43435a;--bur:#8a1c3c;--bur2:#2a1019;--blue:#3370e8;--blue2:#13203d;--lblue:#8fb3ff}
@@ -81,6 +81,24 @@ section.slide.cover p{color:#d7dae3}
 @media (prefers-reduced-motion:reduce){section.slide.on{animation:none}#bar i{transition:none}}
 @media print{body{background:#fff}header.top,nav.ctl,.hint,#bar{display:none}section.slide{display:block;page-break-after:always;box-shadow:none}}
 #mqb-btn{background:#8a1c3c!important;color:#fff!important}#mqb .u{background:#8a1c3c!important;color:#fff!important}#mqb a{color:#8fb3ff!important}
+
+/* 코드 창 그림 */
+pre{position:relative;padding-top:34px}
+pre::before{content:"";position:absolute;left:14px;top:13px;width:44px;height:10px;background:radial-gradient(circle at 5px 5px,#8a1c3c 4px,transparent 4.5px),radial-gradient(circle at 20px 5px,#43435a 4px,transparent 4.5px),radial-gradient(circle at 35px 5px,#3370e8 4px,transparent 4.5px)}
+.cw{position:relative;z-index:1;background:#0f0f14;border:1px solid var(--line2);border-radius:14px;overflow:hidden;margin:10px 0;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.cw .tb{display:flex;align-items:center;gap:7px;padding:8px 12px;background:#17171e;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
+.cw .tb i{width:10px;height:10px;border-radius:50%;display:inline-block;background:#43435a}.cw .tb i:first-child{background:#8a1c3c}.cw .tb i:nth-child(3){background:#3370e8}
+.cw .tb span{margin-left:8px;font-family:ui-monospace,Consolas,monospace}
+.cw ol{margin:0;padding:10px 12px 12px 0;list-style:none;counter-reset:ln;font-family:ui-monospace,"D2Coding",Consolas,monospace;font-size:13.5px;line-height:1.6}
+.cw li{counter-increment:ln;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;color:#dbe4ff}
+.cw li::before{content:counter(ln);text-align:right;color:#5a5a72}
+.cw li em{font-style:normal;font-family:"Pretendard Variable",sans-serif;font-size:12px;color:#fff;background:var(--bur);border-radius:999px;padding:0 8px;align-self:center;white-space:nowrap}
+.cw li em.b{background:var(--blue)}
+.cw .k{color:#8fb3ff}.cw .t{color:#e47a97}.cw .s{color:#c9d2e6}.cw .c{color:#7c8294}.cw .n{color:#b9c8ff}
+.cw li.del{background:rgba(138,28,60,.22)}.cw li.add{background:rgba(51,112,232,.18)}
+.cw li.del::before{content:"−"}.cw li.add::before{content:"+"}
+.cwcap{font-size:13px;color:var(--sub);margin:4px 2px 0}
+@media (max-width:760px){.cw li{grid-template-columns:26px minmax(0,1fr);font-size:12.5px}.cw li em{grid-column:2;justify-self:start}}
 </style>
 </head>
 <body>
@@ -228,6 +246,30 @@ section.slide.cover p{color:#d7dae3}
   <div class="part">2부 · 원리</div>
   <h2>명령 → LLM → 코드: 말이 코드로 바뀌는 길</h2>
   <img class="img" src="img/c04-match.png" alt="명령이 LLM을 거쳐 코드로 바뀌는 그림">
+  <div class="two" style="margin-top:12px">
+<div class="cw" role="img" aria-label="한 파일 웹앱 index.html 코드 화면: HTML은 화면, CSS는 모양, JS는 동작"><div class="tb"><i></i><i></i><i></i><span>index.html · 자기 전 약 체크</span></div><ol>
+<li><span class="t">&lt;button</span> <span class="n">id</span>=<span class="s">"check"</span><span class="t">&gt;</span>오늘 먹음<span class="t">&lt;/button&gt;</span><em>HTML: 화면</em></li>
+<li><span class="t">&lt;table</span> <span class="n">id</span>=<span class="s">"week"</span><span class="t">&gt;&lt;/table&gt;</span></li>
+<li><span class="t">&lt;style&gt;</span></li>
+<li>  <span class="n">.missed</span> { color: <span class="s">#e47a97</span>; }<em>CSS: 모양</em></li>
+<li><span class="t">&lt;/style&gt;</span></li>
+<li><span class="t">&lt;script&gt;</span></li>
+<li>  <span class="n">check</span>.<span class="k">onclick</span> = () =&gt; {<em class="b">JS: 동작</em></li>
+<li>    <span class="n">localStorage</span>.<span class="k">setItem</span>(<span class="s">"오늘"</span>, <span class="s">"먹음"</span>);</li>
+<li>    <span class="k">그리기</span>(); <span class="c">// 7일 표 다시 그리기</span></li>
+<li>  };</li>
+<li><span class="t">&lt;/script&gt;</span></li>
+</ol></div>
+    <div class="box">
+      <b>받은 코드는 이렇게 읽어요</b>
+      <ul>
+        <li><b>HTML</b>: 화면에 무엇이 있나 (버튼, 표)</li>
+        <li><b>CSS</b>: 어떻게 보이나 (색, 크기)</li>
+        <li><b>JS</b>: 누르면 무엇을 하나 (저장, 다시 그리기)</li>
+        <li>기획서의 기능·완료 기준이 코드 어디에 있는지 한 줄씩 짚어 봐요.</li>
+      </ul>
+    </div>
+  </div>
   <p class="cap">AI는 우리 문장을 읽고, 그 뜻에 가장 잘 맞는 코드를 한 조각씩 새로 이어 씁니다. 그래서 문장이 정확할수록 맞는 코드가 나옵니다. 모호한 말에는 AI가 그럴듯한 추측으로 답합니다. 이 원리는 다음 장들에서 자세히 봅니다.</p>
 </section>
 
@@ -481,6 +523,14 @@ section.slide.cover p{color:#d7dae3}
     <div class="box ok"><b>AI 비교 실험:</b> 같은 기획서를 Claude, ChatGPT, Gemini로 만들고 구현 점검을 돌리면, 챗봇이 AI별 점수·통과 수·평균 만족도를 표로 보여 줘요.</div>
     <div class="box no"><b>점수는 참고용이에요.</b> 93점이어도 완료 기준 하나가 안 되면 끝난 게 아니에요.</div>
   </div>
+  <div class="cw" role="img" aria-label="자동 클릭 테스트 코드 화면: 버튼 누르기, 결과 확인, 새로고침 뒤 다시 확인"><div class="tb"><i></i><i></i><i></i><span>구현 점검 · 자동 클릭 테스트 (예시)</span></div><ol>
+<li><span class="k">click</span>  <span class="s">"오늘 먹음"</span><em>버튼 누르기</em></li>
+<li><span class="k">expect</span> <span class="s">"먹음"</span>      <span class="c">// 화면에 보이나?</span></li>
+<li><span class="k">reload</span><em class="b">새로고침</em></li>
+<li><span class="k">expect</span> <span class="s">"먹음"</span>      <span class="c">// 그래도 남아 있나?</span></li>
+<li><span class="c">→ 완료 기준 2개 통과 ✓ · 1개 사람 확인 필요 ?</span></li>
+</ol></div>
+<p class="cwcap">완료 기준 한 줄이 테스트 몇 줄이 됩니다. 앱 만들기 챗봇의 구현 점검이 이런 단계를 만들어 숨은 칸에서 실제로 눌러 봅니다.</p>
   <p class="cap">AI는 그럴듯하게 틀릴 수 있어서, 검수를 여러 겹으로 겹칩니다. 기계가 확인할 수 있는 건 기계가, 판단은 사람이 합니다.</p>
   <details class="more"><summary>더 알아보기 (강사 설명)</summary>
     <p>소프트웨어 개발에서는 이런 확인을 "테스트"라고 부릅니다. 자동 테스트는 같은 확인을 매번 똑같이 반복해 주므로, 고칠 때마다 예전에 되던 기능이 망가지지 않았는지 금방 알 수 있습니다.</p>
@@ -778,6 +828,12 @@ rows.filter(r =&gt; r.날짜 === "2026-12-16" &amp;&amp; r.먹음 === "예")
       </ul>
     </div>
   </div>
+  <div class="cw" role="img" aria-label="비밀키 코드 비교: 코드 안에 키를 적은 줄은 지우고, 서버에 묻는 줄로 고침"><div class="tb"><i></i><i></i><i></i><span>app.js · 키를 어디에 두나</span></div><ol>
+<li class="del"><span class="k">const</span> KEY = <span class="s">"sk-예시-가짜키-1234"</span>; <span class="c">// 누구나 열어 봄</span></li>
+<li class="add"><span class="c">// 키는 서버 시크릿에 두고, 앱은 서버에 묻기만</span></li>
+<li class="add"><span class="k">const</span> 답 = <span class="k">await</span> <span class="k">fetch</span>(<span class="s">"/api/약정보"</span>);</li>
+</ol></div>
+<p class="cwcap">빨간 줄은 지우고, 파란 줄처럼 고칩니다. 화면 코드에는 키가 한 글자도 없어야 합니다. (예시 키는 가짜예요.)</p>
   <p class="cap">약학 과제에서 환자나 개인 정보를 다룬다면 더 조심합니다. 오늘 실습에는 실제 개인 정보를 넣지 않고, 지어낸 예시 데이터만 씁니다.</p>
 </section>
 
@@ -923,6 +979,21 @@ firebase deploy         # 주소가 출력됨</pre>
     <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="805" y="30" width="90" height="56" rx="10"/><text x="850" y="63" text-anchor="middle" font-size="15">점검</text>
     <path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M105 58 H118"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M220 58 H233"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M335 58 H348"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M450 58 H463"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M575 58 H588"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M685 58 H698"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M790 58 H803"/>
   </svg>
+  <div class="two">
+<div class="cw" role="img" aria-label="수정 전후 코드 비교: 표 머리 폭 120px을 auto와 줄바꿈 없음으로 바꿈"><div class="tb"><i></i><i></i><i></i><span>style.css · 수정 1회차</span></div><ol>
+<li class="del"><span class="n">th</span> { width: <span class="s">120px</span>; }</li>
+<li class="add"><span class="n">th</span> { width: <span class="s">auto</span>; white-space: <span class="s">nowrap</span>; }</li>
+</ol></div>
+    <div class="box">
+      <b>한 번에 하나만 고친 기록</b>
+      <ul>
+        <li>무엇이: 자기전 칸이</li>
+        <li>어떻게 보이는데: 휴대폰에서 잘려요</li>
+        <li>바뀐 코드: 위의 두 줄뿐</li>
+      </ul>
+    </div>
+  </div>
+
   <ul>
     <li>저장 없이 먼저 완성합니다. 완료 기준에 "새로고침 뒤에도 남는다"가 있을 때만 저장을 붙입니다.</li>
     <li>한 번에 하나만 고칩니다. 고칠 때마다 수정 기록에 한 줄 남깁니다.</li>
