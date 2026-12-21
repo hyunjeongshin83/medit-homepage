@@ -11,7 +11,7 @@
 :root{color-scheme:dark;--bg:#0b0b0e;--panel:#141419;--card:#1b1b23;--card2:#23232d;--ink:#eef0f5;--sub:#a9aebb;--line:#2c2c38;--line2:#43435a;--bur:#8a1c3c;--bur2:#2a1019;--blue:#3370e8;--blue2:#13203d;--lblue:#8fb3ff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%;color:var(--ink);font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
-body{background:var(--bg);background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.05) 1px,transparent 0),radial-gradient(1100px 560px at 88% -12%,rgba(51,112,232,.16),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(138,28,60,.22),transparent 60%);background-size:22px 22px,auto,auto;background-attachment:fixed}
+body{background:var(--bg);background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.05) 1px,transparent 0),radial-gradient(1100px 560px at 88% -12%,rgba(51,112,232,.16),transparent 60%),radial-gradient(900px 500px at -10% 110%,#2a1019,transparent 60%);background-size:22px 22px,auto,auto;background-attachment:fixed}
 header.top{display:flex;align-items:center;gap:10px;padding:10px 18px;color:#fff;font-size:14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 header.top b{margin-right:auto;font-weight:700;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px}
 header.top b img.logo{width:26px;height:26px;border-radius:6px;background:#000}
@@ -24,7 +24,7 @@ section.slide{display:none;position:relative;overflow:hidden;background:var(--pa
 section.slide.on{display:block;animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 section.slide>*:not(.deco){position:relative;z-index:1}
-section.slide::after{content:"";position:absolute;z-index:0;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(138,28,60,.16);pointer-events:none}
+section.slide::after{content:"";position:absolute;z-index:0;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:28px solid #24121a;pointer-events:none}
 .part{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#fff;font-weight:700;background:var(--card2);border:1px solid var(--line2);border-radius:999px;padding:3px 12px 3px 6px;margin-bottom:10px}
 .part::before{content:"";width:18px;height:18px;border-radius:5px;background:#000 url(pour_icon.png) center/contain no-repeat}
 h1{font-size:46px;line-height:1.08;margin:0 0 10px;letter-spacing:-.02em}
@@ -53,7 +53,7 @@ svg text{font-family:inherit;fill:var(--ink)}
 svg rect.b,svg ellipse.b{fill:var(--card);stroke:#5a5a72;stroke-width:1.5}
 svg rect.g{fill:var(--blue2);stroke:var(--blue);stroke-width:1.5}
 svg rect.y{fill:var(--card2);stroke:#d7dae3;stroke-width:1.5}
-svg rect.u{fill:var(--bur2);stroke:#b0284f;stroke-width:1.5}
+svg rect.u{fill:var(--bur2);stroke:#8a1c3c;stroke-width:1.5}
 svg rect.b,svg rect.g,svg rect.y,svg rect.u,svg ellipse.b{filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 svg .ln{stroke:var(--sub);stroke-width:2;fill:none;marker-end:url(#ah)}
 svg .sm{font-size:13px;fill:var(--sub)}
@@ -95,7 +95,7 @@ pre::before{content:"";position:absolute;left:14px;top:13px;width:44px;height:10
 .cw li em{font-style:normal;font-family:"Pretendard Variable",sans-serif;font-size:12px;color:#fff;background:var(--bur);border-radius:999px;padding:0 8px;align-self:center;white-space:nowrap}
 .cw li em.b{background:var(--blue)}
 .cw .k{color:#fff;font-weight:600}.cw .t{color:#8fb3ff}.cw .s{color:#9fb0c8}.cw .c{color:#7c8294}.cw .n{color:#c9d2e6}
-.cw li.del{background:rgba(138,28,60,.22)}.cw li.add{background:rgba(51,112,232,.18)}
+.cw li.del{background:#2a1019}.cw li.add{background:rgba(51,112,232,.18)}
 .cw li.del::before{content:"−"}.cw li.add::before{content:"+"}
 .cwcap{font-size:13px;color:var(--sub);margin:4px 2px 0}
 @media (max-width:760px){.cw li{grid-template-columns:26px minmax(0,1fr);font-size:12.5px}.cw li em{grid-column:2;justify-self:start}}
@@ -123,7 +123,7 @@ pre::before{content:"";position:absolute;left:14px;top:13px;width:44px;height:10
   <h1>바이브코딩 기초</h1>
   <p style="font-size:20px">말로 기획하고, AI가 만들고, 내가 검수하고, 하나씩 고친다.</p>
   <svg viewBox="0 0 900 150" role="img" aria-label="기획 명세 제작 검수 수정 순서">
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="10" y="40" width="150" height="70" rx="12"/><text x="85" y="82" text-anchor="middle" font-size="20" font-weight="700">기획</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="10" y="40" width="150" height="70" rx="12"/><text x="85" y="82" text-anchor="middle" font-size="20" font-weight="700">기획</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="190" y="40" width="150" height="70" rx="12"/><text x="265" y="82" text-anchor="middle" font-size="20">명세</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="370" y="40" width="150" height="70" rx="12"/><text x="445" y="82" text-anchor="middle" font-size="20">제작</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="550" y="40" width="150" height="70" rx="12"/><text x="625" y="82" text-anchor="middle" font-size="20">검수</text>
@@ -175,7 +175,7 @@ pre::before{content:"";position:absolute;left:14px;top:13px;width:44px;height:10
   <div class="part">1부 · 기획이 먼저</div>
   <h2>기획서가 모든 단계의 기준입니다</h2>
   <svg viewBox="0 0 900 230" role="img" aria-label="기획서를 가운데 두고 모든 단계가 기획서를 확인하는 그림">
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="340" y="80" width="220" height="70" rx="14"/><text x="450" y="112" text-anchor="middle" font-size="21" font-weight="700">1쪽 기획서</text><text x="450" y="136" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">AI 프로젝트에 올려 둠</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="340" y="80" width="220" height="70" rx="14"/><text x="450" y="112" text-anchor="middle" font-size="21" font-weight="700">1쪽 기획서</text><text x="450" y="136" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">AI 프로젝트에 올려 둠</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="20" y="10" width="170" height="50" rx="10"/><text x="105" y="41" text-anchor="middle" font-size="17">데이터 칸 정하기</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="20" y="170" width="170" height="50" rx="10"/><text x="105" y="201" text-anchor="middle" font-size="17">화면 만들기</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="365" y="10" width="170" height="50" rx="10"/><text x="450" y="41" text-anchor="middle" font-size="17">기능 붙이기</text>
@@ -251,7 +251,7 @@ pre::before{content:"";position:absolute;left:14px;top:13px;width:44px;height:10
 <li><code><span class="t">&lt;button</span> <span class="n">id</span>=<span class="s">"check"</span><span class="t">&gt;</span>오늘 먹음<span class="t">&lt;/button&gt;</span></code><em>HTML: 화면</em></li>
 <li><code><span class="t">&lt;table</span> <span class="n">id</span>=<span class="s">"week"</span><span class="t">&gt;&lt;/table&gt;</span></code></li>
 <li><code><span class="t">&lt;style&gt;</span></code></li>
-<li><code>  <span class="n">.missed</span> { color: <span class="s">#b0284f</span>; }</code><em>CSS: 모양</em></li>
+<li><code>  <span class="n">.missed</span> { color: <span class="s">#8a1c3c</span>; }</code><em>CSS: 모양</em></li>
 <li><code><span class="t">&lt;/style&gt;</span></code></li>
 <li><code><span class="t">&lt;script&gt;</span></code></li>
 <li><code>  <span class="n">check</span>.<span class="k">onclick</span> = () =&gt; {</code><em class="b">JS: 동작</em></li>
@@ -291,7 +291,7 @@ pre::before{content:"";position:absolute;left:14px;top:13px;width:44px;height:10
       <rect class="b" x="166" y="20" width="80" height="40" rx="10"/><text x="206" y="45" text-anchor="middle">누르면</text>
       <text x="300" y="45" class="sm">다음 토큰은?</text>
       <path class="ln" d="M206 64 L206 92"/>
-      <rect class="y" x="20" y="100" width="420" height="40" rx="10"/><text x="40" y="125">저장 · 62%</text><rect x="200" y="112" width="220" height="16" rx="8" fill="#b0284f"/>
+      <rect class="y" x="20" y="100" width="420" height="40" rx="10"/><text x="40" y="125">저장 · 62%</text><rect x="200" y="112" width="220" height="16" rx="8" fill="#8a1c3c"/>
       <rect class="b" x="20" y="148" width="420" height="40" rx="10"/><text x="40" y="173">색이 · 21%</text><rect x="200" y="160" width="75" height="16" rx="8" fill="#3370e8"/>
       <rect class="b" x="20" y="196" width="420" height="40" rx="10"/><text x="40" y="221">알림 · 9%</text><rect x="200" y="208" width="32" height="16" rx="8" fill="#3370e8"/>
     </svg>
@@ -561,10 +561,10 @@ pre::before{content:"";position:absolute;left:14px;top:13px;width:44px;height:10
   <div class="part">3부 · 데이터</div>
   <h2>모든 앱에 DB가 필요하지는 않습니다</h2>
   <svg viewBox="0 0 900 260" role="img" aria-label="DB가 필요한지 고르는 갈림길">
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="320" y="8" width="260" height="56" rx="12"/><text x="450" y="34" text-anchor="middle" font-size="17" font-weight="700">입력한 것을 나중에</text><text x="450" y="54" text-anchor="middle" font-size="17" font-weight="700">다시 봐야 하나요?</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="320" y="8" width="260" height="56" rx="12"/><text x="450" y="34" text-anchor="middle" font-size="17" font-weight="700">입력한 것을 나중에</text><text x="450" y="54" text-anchor="middle" font-size="17" font-weight="700">다시 봐야 하나요?</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="20" y="120" width="250" height="110" rx="12"/><text x="145" y="150" text-anchor="middle" font-size="17" font-weight="700">아니요 → 저장 없음</text><text x="145" y="176" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">계산기, 용량 환산, 퀴즈,</text><text x="145" y="196" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">정보 보여주기 화면</text>
     <rect class="y" fill="#23232d" stroke="#d7dae3" stroke-width="1.5" x="325" y="120" width="250" height="110" rx="12"/><text x="450" y="150" text-anchor="middle" font-size="17" font-weight="700">나 혼자 · 기기 1대</text><text x="450" y="176" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">→ 브라우저 저장(localStorage)</text><text x="450" y="196" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">개인 기록, 체크리스트</text>
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="630" y="120" width="250" height="110" rx="12"/><text x="755" y="150" text-anchor="middle" font-size="17" font-weight="700">여러 명 · 여러 기기</text><text x="755" y="176" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">→ DB (시트·Firebase·</text><text x="755" y="196" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">Supabase·AWS)</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="630" y="120" width="250" height="110" rx="12"/><text x="755" y="150" text-anchor="middle" font-size="17" font-weight="700">여러 명 · 여러 기기</text><text x="755" y="176" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">→ DB (시트·Firebase·</text><text x="755" y="196" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">Supabase·AWS)</text>
     <path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M380 64 L170 118"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M450 64 V118"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M520 64 L730 118"/>
     <text x="450" y="252" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">수업 순서: 저장 없이 먼저 완성 → 완료 기준이 요구할 때 저장을 붙임</text>
   </svg>
@@ -641,7 +641,7 @@ rows.filter(r =&gt; r.날짜 === "2026-12-16" &amp;&amp; r.먹음 === "예")
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="305" y="30" width="135" height="70" rx="10"/><text x="372" y="60" text-anchor="middle" font-size="15">③ DB 만들기</text><text x="372" y="82" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">RDS 또는 DynamoDB</text>
     <rect class="y" fill="#23232d" stroke="#d7dae3" stroke-width="1.5" x="455" y="30" width="135" height="70" rx="10"/><text x="522" y="60" text-anchor="middle" font-size="15">④ 보안 그룹</text><text x="522" y="82" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">누가 들어올지</text>
     <rect class="b" fill="#1b1b23" stroke="#5a5a72" stroke-width="1.5" x="605" y="30" width="135" height="70" rx="10"/><text x="672" y="60" text-anchor="middle" font-size="15">⑤ 엔드포인트</text><text x="672" y="82" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">DB 접속 주소</text>
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="755" y="30" width="135" height="70" rx="10"/><text x="822" y="60" text-anchor="middle" font-size="15">⑥ 서버(API)</text><text x="822" y="82" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">앱은 여기로 요청</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="755" y="30" width="135" height="70" rx="10"/><text x="822" y="60" text-anchor="middle" font-size="15">⑥ 서버(API)</text><text x="822" y="82" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">앱은 여기로 요청</text>
     <path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M140 65 H153"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M290 65 H303"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M440 65 H453"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M590 65 H603"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M740 65 H753"/>
     <text x="450" y="140" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">RDS = 표(SQL) 방식 · DynamoDB = 키-값 방식 · 앱이 DB에 바로 붙지 않고 서버를 거침</text>
   </svg>
@@ -655,7 +655,7 @@ rows.filter(r =&gt; r.날짜 === "2026-12-16" &amp;&amp; r.먹음 === "예")
   <h2>API: 다른 사이트의 데이터를 받아 오는 창구</h2>
   <svg viewBox="0 0 900 200" role="img" aria-label="API 요청과 응답">
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="20" y="60" width="190" height="80" rx="12"/><text x="115" y="96" text-anchor="middle" font-size="18" font-weight="700">내 앱</text><text x="115" y="120" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">화면에 보여줌</text>
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="690" y="60" width="190" height="80" rx="12"/><text x="785" y="96" text-anchor="middle" font-size="18" font-weight="700">다른 사이트 서버</text><text x="785" y="120" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">예: 공공데이터 API</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="690" y="60" width="190" height="80" rx="12"/><text x="785" y="96" text-anchor="middle" font-size="18" font-weight="700">다른 사이트 서버</text><text x="785" y="120" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">예: 공공데이터 API</text>
     <path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M212 80 H686"/><text x="450" y="70" text-anchor="middle" font-size="15">요청: 주소(URL) + 질문(약이름=타이레놀) + 키</text>
     <path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M686 122 H212"/><text x="450" y="146" text-anchor="middle" font-size="15">응답: JSON {"이름":"…","효능":"…"}</text>
     <text x="450" y="185" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">입력 없이 받아 와서 보여주기만 하면 DB가 없어도 됩니다</text>
@@ -674,7 +674,7 @@ rows.filter(r =&gt; r.날짜 === "2026-12-16" &amp;&amp; r.먹음 === "예")
   <svg viewBox="0 0 900 210" role="img" aria-label="말을 보고 AI가 함수를 골라 부르는 흐름">
     <rect class="b" fill="#1b1b23" stroke="#5a5a72" stroke-width="1.5" x="10" y="70" width="190" height="70" rx="12"/><text x="105" y="100" text-anchor="middle" font-size="16">"타이레놀 정보</text><text x="105" y="122" text-anchor="middle" font-size="16">알려 줘"</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="240" y="70" width="170" height="70" rx="12"/><text x="325" y="100" text-anchor="middle" font-size="16" font-weight="700">AI가 고름</text><text x="325" y="122" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">어떤 함수? 어떤 값?</text>
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="450" y="70" width="210" height="70" rx="12"/><text x="555" y="100" text-anchor="middle" font-size="15">약정보찾기(</text><text x="555" y="122" text-anchor="middle" font-size="15">이름="타이레놀")</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="450" y="70" width="210" height="70" rx="12"/><text x="555" y="100" text-anchor="middle" font-size="15">약정보찾기(</text><text x="555" y="122" text-anchor="middle" font-size="15">이름="타이레놀")</text>
     <rect class="y" fill="#23232d" stroke="#d7dae3" stroke-width="1.5" x="700" y="70" width="190" height="70" rx="12"/><text x="795" y="100" text-anchor="middle" font-size="16">API → 결과</text><text x="795" y="122" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">화면·답변에 표시</text>
     <path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M200 105 H238"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M410 105 H448"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M660 105 H698"/>
     <text x="555" y="40" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">함수 = 이름 + 넣는 값 + 돌려주는 값</text>
@@ -689,7 +689,7 @@ rows.filter(r =&gt; r.날짜 === "2026-12-16" &amp;&amp; r.먹음 === "예")
   <div class="part">4부 · API와 함수</div>
   <h2>정리: 말 하나가 기능이 되기까지</h2>
   <svg viewBox="0 0 900 190" role="img" aria-label="말에서 데이터 함수 API 커넥터로 매칭">
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="20" y="65" width="170" height="60" rx="12"/><text x="105" y="101" text-anchor="middle" font-size="17" font-weight="700">내 말(요청문)</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="20" y="65" width="170" height="60" rx="12"/><text x="105" y="101" text-anchor="middle" font-size="17" font-weight="700">내 말(요청문)</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="290" y="10" width="200" height="44" rx="10"/><text x="390" y="38" text-anchor="middle" font-size="15">어떤 데이터 칸? → 컬럼</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="290" y="60" width="200" height="44" rx="10"/><text x="390" y="88" text-anchor="middle" font-size="15">어떤 동작? → 함수</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="290" y="110" width="200" height="44" rx="10"/><text x="390" y="138" text-anchor="middle" font-size="15">어디서 가져와? → API</text>
@@ -707,7 +707,7 @@ rows.filter(r =&gt; r.날짜 === "2026-12-16" &amp;&amp; r.먹음 === "예")
   <div class="part">5부 · 커넥터와 에이전트</div>
   <h2>커넥터: AI가 내 앱을 쓰게 하는 연결</h2>
   <svg viewBox="0 0 900 200" role="img" aria-label="AI와 서비스 사이의 커넥터">
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="30" y="65" width="180" height="70" rx="14"/><text x="120" y="106" text-anchor="middle" font-size="19" font-weight="700">AI (Claude 등)</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="30" y="65" width="180" height="70" rx="14"/><text x="120" y="106" text-anchor="middle" font-size="19" font-weight="700">AI (Claude 등)</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="330" y="65" width="200" height="70" rx="14"/><text x="430" y="97" text-anchor="middle" font-size="17" font-weight="700">커넥터 (MCP)</text><text x="430" y="119" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">표준 플러그</text>
     <rect class="b" fill="#1b1b23" stroke="#5a5a72" stroke-width="1.5" x="660" y="10" width="210" height="42" rx="10"/><text x="765" y="37" text-anchor="middle" font-size="15">구글 드라이브 · 시트</text>
     <rect class="b" fill="#1b1b23" stroke="#5a5a72" stroke-width="1.5" x="660" y="60" width="210" height="42" rx="10"/><text x="765" y="87" text-anchor="middle" font-size="15">지메일 · 캘린더</text>
@@ -743,7 +743,7 @@ rows.filter(r =&gt; r.날짜 === "2026-12-16" &amp;&amp; r.먹음 === "예")
   <h2>URL 읽는 법</h2>
   <svg viewBox="0 0 900 150" role="img" aria-label="URL의 부분">
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="20" y="20" width="130" height="50" rx="8"/><text x="85" y="52" text-anchor="middle" font-size="17">https://</text>
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="160" y="20" width="260" height="50" rx="8"/><text x="290" y="52" text-anchor="middle" font-size="17">mall.cafe24api.com</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="160" y="20" width="260" height="50" rx="8"/><text x="290" y="52" text-anchor="middle" font-size="17">mall.cafe24api.com</text>
     <rect class="y" fill="#23232d" stroke="#d7dae3" stroke-width="1.5" x="430" y="20" width="250" height="50" rx="8"/><text x="555" y="52" text-anchor="middle" font-size="17">/api/v2/products</text>
     <rect class="b" fill="#1b1b23" stroke="#5a5a72" stroke-width="1.5" x="690" y="20" width="190" height="50" rx="8"/><text x="785" y="52" text-anchor="middle" font-size="17">?limit=10</text>
     <text x="85" y="100" text-anchor="middle" font-size="15">① 프로토콜</text><text x="85" y="120" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">s = 암호화</text>
@@ -765,7 +765,7 @@ rows.filter(r =&gt; r.날짜 === "2026-12-16" &amp;&amp; r.먹음 === "예")
   <svg viewBox="0 0 900 190" role="img" aria-label="브라우저 인터넷 서버 DB">
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="20" y="60" width="170" height="70" rx="12"/><text x="105" y="92" text-anchor="middle" font-size="17" font-weight="700">브라우저</text><text x="105" y="114" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">클라이언트(내 화면)</text>
     <ellipse class="b" fill="#1b1b23" stroke="#5a5a72" stroke-width="1.5" cx="340" cy="95" rx="95" ry="45"/><text x="340" y="100" text-anchor="middle" font-size="17">인터넷(네트워크)</text>
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="500" y="60" width="170" height="70" rx="12"/><text x="585" y="92" text-anchor="middle" font-size="17" font-weight="700">서버</text><text x="585" y="114" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">규칙대로 처리</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="500" y="60" width="170" height="70" rx="12"/><text x="585" y="92" text-anchor="middle" font-size="17" font-weight="700">서버</text><text x="585" y="114" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">규칙대로 처리</text>
     <rect class="y" fill="#23232d" stroke="#d7dae3" stroke-width="1.5" x="720" y="25" width="160" height="56" rx="10"/><text x="800" y="58" text-anchor="middle" font-size="15">DB (표 데이터)</text>
     <rect class="y" fill="#23232d" stroke="#d7dae3" stroke-width="1.5" x="720" y="110" width="160" height="56" rx="10"/><text x="800" y="143" text-anchor="middle" font-size="15">버킷 (파일 창고)</text>
     <path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M190 88 H243"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M435 88 H498"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M498 104 H437"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M243 104 H192"/>
@@ -784,7 +784,7 @@ rows.filter(r =&gt; r.날짜 === "2026-12-16" &amp;&amp; r.먹음 === "예")
   <h2>세션과 토큰: 로그인 상태를 기억하는 법</h2>
   <svg viewBox="0 0 900 170" role="img" aria-label="로그인 후 토큰을 받아 요청에 붙이는 흐름">
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="20" y="50" width="160" height="60" rx="10"/><text x="100" y="86" text-anchor="middle" font-size="16">① 로그인</text>
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="240" y="50" width="190" height="60" rx="10"/><text x="335" y="78" text-anchor="middle" font-size="16">② 서버가 출입증 발급</text><text x="335" y="98" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">= 토큰</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="240" y="50" width="190" height="60" rx="10"/><text x="335" y="78" text-anchor="middle" font-size="16">② 서버가 출입증 발급</text><text x="335" y="98" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">= 토큰</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="490" y="50" width="190" height="60" rx="10"/><text x="585" y="78" text-anchor="middle" font-size="16">③ 요청마다 토큰 첨부</text><text x="585" y="98" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">Authorization: Bearer …</text>
     <rect class="y" fill="#23232d" stroke="#d7dae3" stroke-width="1.5" x="740" y="50" width="140" height="60" rx="10"/><text x="810" y="78" text-anchor="middle" font-size="16">④ 만료되면</text><text x="810" y="98" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">갱신·재로그인</text>
     <path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M180 80 H238"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M430 80 H488"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M680 80 H738"/>
@@ -874,7 +874,7 @@ firebase deploy         # 주소가 출력됨</pre>
   <h2>Netlify에 끌어다 놓아 게시하기</h2>
   <svg viewBox="0 0 900 150" role="img" aria-label="Netlify Drop 게시 순서">
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="10" y="35" width="200" height="70" rx="12"/><text x="110" y="66" text-anchor="middle" font-size="16">① 앱 폴더 준비</text><text x="110" y="88" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">index.html이 들어 있게</text>
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="240" y="35" width="200" height="70" rx="12"/><text x="340" y="66" text-anchor="middle" font-size="16">② 끌어다 놓기</text><text x="340" y="88" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">app.netlify.com/drop</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="240" y="35" width="200" height="70" rx="12"/><text x="340" y="66" text-anchor="middle" font-size="16">② 끌어다 놓기</text><text x="340" y="88" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">app.netlify.com/drop</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="470" y="35" width="200" height="70" rx="12"/><text x="570" y="66" text-anchor="middle" font-size="16">③ 미리보기 주소</text><text x="570" y="88" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">…netlify.app 으로 끝남</text>
     <rect class="y" fill="#23232d" stroke="#d7dae3" stroke-width="1.5" x="700" y="35" width="190" height="70" rx="12"/><text x="795" y="66" text-anchor="middle" font-size="16">④ 내 계정으로 가져오기</text><text x="795" y="88" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">로그인 전엔 임시 잠금</text>
     <path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M210 70 H238"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M440 70 H468"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M670 70 H698"/>
@@ -924,7 +924,7 @@ firebase deploy         # 주소가 출력됨</pre>
   <h2>github.io 말고 내 주소(도메인) 쓰기</h2>
   <svg viewBox="0 0 900 160" role="img" aria-label="내 도메인 연결 순서">
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="5" y="35" width="165" height="74" rx="12"/><text x="87" y="66" text-anchor="middle" font-size="15">① 도메인 사기</text><text x="87" y="88" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">가비아 등 · 해마다 요금</text>
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="185" y="35" width="175" height="74" rx="12"/><text x="272" y="66" text-anchor="middle" font-size="15">② DNS에 CNAME</text><text x="272" y="88" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">www → 아이디.github.io</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="185" y="35" width="175" height="74" rx="12"/><text x="272" y="66" text-anchor="middle" font-size="15">② DNS에 CNAME</text><text x="272" y="88" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">www → 아이디.github.io</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="375" y="35" width="175" height="74" rx="12"/><text x="462" y="66" text-anchor="middle" font-size="15">③ Pages에 입력</text><text x="462" y="88" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">사용자 지정 도메인 → 저장</text>
     <rect class="y" fill="#23232d" stroke="#d7dae3" stroke-width="1.5" x="565" y="35" width="160" height="74" rx="12"/><text x="645" y="66" text-anchor="middle" font-size="15">④ HTTPS 적용</text><text x="645" y="88" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">최대 24시간</text>
     <rect class="b" fill="#1b1b23" stroke="#5a5a72" stroke-width="1.5" x="740" y="35" width="155" height="74" rx="12"/><text x="817" y="66" text-anchor="middle" font-size="15">⑤ 확인</text><text x="817" y="88" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">www.내도메인.kr</text>
@@ -961,14 +961,14 @@ firebase deploy         # 주소가 출력됨</pre>
   <div class="part">8부 · 실습</div>
   <h2>실습 순서 (실습 키트에서)</h2>
   <svg viewBox="0 0 900 120" role="img" aria-label="실습 순서">
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="5" y="30" width="100" height="56" rx="10"/><text x="55" y="63" text-anchor="middle" font-size="15" font-weight="700">기획서</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="5" y="30" width="100" height="56" rx="10"/><text x="55" y="63" text-anchor="middle" font-size="15" font-weight="700">기획서</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="120" y="30" width="100" height="56" rx="10"/><text x="170" y="63" text-anchor="middle" font-size="15">규칙 심기</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="235" y="30" width="100" height="56" rx="10"/><text x="285" y="63" text-anchor="middle" font-size="15">요청문</text>
     <rect class="g" fill="#13203d" stroke="#3370e8" stroke-width="1.5" x="350" y="30" width="100" height="56" rx="10"/><text x="400" y="63" text-anchor="middle" font-size="15">미리보기</text>
     <rect class="y" fill="#23232d" stroke="#d7dae3" stroke-width="1.5" x="465" y="30" width="110" height="56" rx="10"/><text x="520" y="58" text-anchor="middle" font-size="15">수정 루프</text><text x="520" y="76" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">3번 이상</text>
     <rect class="b" fill="#1b1b23" stroke="#5a5a72" stroke-width="1.5" x="590" y="30" width="95" height="56" rx="10"/><text x="637" y="58" text-anchor="middle" font-size="15">저장</text><text x="637" y="76" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">필요할 때만</text>
     <rect class="b" fill="#1b1b23" stroke="#5a5a72" stroke-width="1.5" x="700" y="30" width="90" height="56" rx="10"/><text x="745" y="58" text-anchor="middle" font-size="15">API·게시</text><text x="745" y="76" text-anchor="middle" class="sm" font-size="13" fill="#a9aebb">선택</text>
-    <rect class="u" fill="#2a1019" stroke="#b0284f" stroke-width="1.5" x="805" y="30" width="90" height="56" rx="10"/><text x="850" y="63" text-anchor="middle" font-size="15">점검</text>
+    <rect class="u" fill="#2a1019" stroke="#8a1c3c" stroke-width="1.5" x="805" y="30" width="90" height="56" rx="10"/><text x="850" y="63" text-anchor="middle" font-size="15">점검</text>
     <path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M105 58 H118"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M220 58 H233"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M335 58 H348"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M450 58 H463"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M575 58 H588"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M685 58 H698"/><path class="ln" fill="none" stroke="#a9aebb" stroke-width="2" marker-end="url(#ah)" d="M790 58 H803"/>
   </svg>
   <div class="two">
