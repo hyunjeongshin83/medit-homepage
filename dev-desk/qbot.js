@@ -133,24 +133,24 @@
 
   var css = '' +
     'body{padding-bottom:76px}' +
-    '#mqb-btn{position:fixed;right:16px;bottom:16px;z-index:2147483000;min-height:52px;padding:0 20px;border-radius:26px;border:0;background:#19d3b0;color:#04211b;font:700 16px/1 "IBM Plex Sans KR",system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer}' +
-    '#mqb{position:fixed;right:16px;bottom:80px;z-index:2147483000;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 110px));display:none;flex-direction:column;background:#121826;color:#eef3f7;border:1px solid #232b3b;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);font:15px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow:hidden}' +
+    '#mqb-btn{position:fixed;right:16px;bottom:16px;z-index:2147483000;min-height:52px;padding:0 20px;border-radius:26px;border:0;background:#8a1c3c;color:#fff;font:700 16px/1 "IBM Plex Sans KR",system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer}' +
+    '#mqb{position:fixed;right:16px;bottom:80px;z-index:2147483000;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 110px));display:none;flex-direction:column;background:#141419;color:#eef0f5;border:1px solid #2c2c38;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);font:15px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow:hidden}' +
     '#mqb.on{display:flex}#mqb *{box-sizing:border-box;min-width:0}' +
-    '#mqb header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #232b3b;font-weight:700}' +
-    '#mqb header button{margin-left:auto;min-height:40px;min-width:40px;border:1px solid #232b3b;border-radius:10px;background:transparent;color:#eef3f7;font:inherit;cursor:pointer}' +
+    '#mqb header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #2c2c38;font-weight:700}' +
+    '#mqb header button{margin-left:auto;min-height:40px;min-width:40px;border:1px solid #2c2c38;border-radius:10px;background:transparent;color:#eef0f5;font:inherit;cursor:pointer}' +
     '#mqb .log{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}' +
     '#mqb .m{max-width:88%;padding:9px 12px;border-radius:12px;overflow-wrap:anywhere}' +
-    '#mqb .b{background:#0b0f17;border:1px solid #232b3b;align-self:flex-start}#mqb .u{background:#19d3b0;color:#04211b;align-self:flex-end}' +
-    '#mqb a{color:#19d3b0}#mqb code{background:#0b0f17;padding:0 4px;border-radius:4px}' +
+    '#mqb .b{background:#0b0b0e;border:1px solid #2c2c38;align-self:flex-start}#mqb .u{background:#8a1c3c;color:#fff;align-self:flex-end}' +
+    '#mqb a{color:#8fb3ff}#mqb code{background:#0b0b0e;padding:0 4px;border-radius:4px}' +
     '#mqb .acts{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}' +
-    '#mqb .acts button,#mqb .sug button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #2f3a4f;background:transparent;color:#eef3f7;font:inherit;font-size:14px;cursor:pointer}' +
+    '#mqb .acts button,#mqb .sug button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #43435a;background:transparent;color:#eef0f5;font:inherit;font-size:14px;cursor:pointer}' +
     '#mqb .sug{display:flex;flex-wrap:wrap;gap:6px}' +
-    '#mqb form{display:flex;gap:8px;padding:10px;border-top:1px solid #232b3b}' +
-    '#mqb input{flex:1;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #232b3b;background:#0b0f17;color:#eef3f7;font:inherit;font-size:16px}' +
-    '#mqb .att{min-width:44px;padding:0 10px!important;background:transparent!important;border:1px solid #2f3a4f!important;color:#eef3f7!important;font-size:18px!important}' +
-    '#mqb .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px}#mqb .chips:empty{display:none}#mqb .chips button{min-height:32px;padding:0 10px;border-radius:16px;border:1px solid #2f3a4f;background:#0b0f17;color:#eef3f7;font:inherit;font-size:13px;cursor:pointer}' +
-    '#mqb form button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#19d3b0;color:#04211b;font:inherit;font-weight:700;cursor:pointer}' +
-    '#mqb button:focus-visible,#mqb input:focus-visible,#mqb-btn:focus-visible{outline:3px solid #19d3b0;outline-offset:2px}' +
+    '#mqb form{display:flex;gap:8px;padding:10px;border-top:1px solid #2c2c38}' +
+    '#mqb input{flex:1;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #2c2c38;background:#0b0b0e;color:#eef0f5;font:inherit;font-size:16px}' +
+    '#mqb .att{min-width:44px;padding:0 10px!important;background:transparent!important;border:1px solid #43435a!important;color:#eef0f5!important;font-size:18px!important}' +
+    '#mqb .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px}#mqb .chips:empty{display:none}#mqb .chips button{min-height:32px;padding:0 10px;border-radius:16px;border:1px solid #43435a;background:#0b0b0e;color:#eef0f5;font:inherit;font-size:13px;cursor:pointer}' +
+    '#mqb form button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#8a1c3c;color:#fff;font:inherit;font-weight:700;cursor:pointer}' +
+    '#mqb button:focus-visible,#mqb input:focus-visible,#mqb-btn:focus-visible{outline:3px solid #3370e8;outline-offset:2px}' +
     '@media print{#mqb,#mqb-btn{display:none!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -255,7 +255,7 @@
   function askKey(then) {
     add(esc(T.keyAsk));
     var f = document.createElement('form'); f.className = 'acts'; f.style.display = 'flex'; f.style.width = '100%'; f.style.gap = '6px';
-    f.innerHTML = '<input type="password" autocomplete="off" aria-label="Claude API key" placeholder="' + esc(T.keyPh) + '" style="flex:1;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #232b3b;background:#0b0f17;color:#eef3f7;font-size:16px"><button type="submit">' + esc(T.keySave) + '</button>';
+    f.innerHTML = '<input type="password" autocomplete="off" aria-label="Claude API key" placeholder="' + esc(T.keyPh) + '" style="flex:1;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #2c2c38;background:#0b0b0e;color:#eef0f5;font-size:16px"><button type="submit">' + esc(T.keySave) + '</button>';
     log.appendChild(f); f.querySelector('input').focus();
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var v = f.querySelector('input').value.trim();
@@ -378,7 +378,7 @@
     if (saved) { openIssue(saved, q, extra); return; }
     add(esc(T.repoAsk));
     var f = document.createElement('form'); f.className = 'acts'; f.style.display = 'flex'; f.style.width = '100%'; f.style.gap = '6px';
-    f.innerHTML = '<input type="text" inputmode="url" autocomplete="off" aria-label="repository" placeholder="https://github.com/my-id/my-repo" style="flex:1;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #232b3b;background:#0b0f17;color:#eef3f7;font-size:16px"><button type="submit">' + esc(T.repoGo) + '</button>';
+    f.innerHTML = '<input type="text" inputmode="url" autocomplete="off" aria-label="repository" placeholder="https://github.com/my-id/my-repo" style="flex:1;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #2c2c38;background:#0b0b0e;color:#eef0f5;font-size:16px"><button type="submit">' + esc(T.repoGo) + '</button>';
     log.appendChild(f); f.querySelector('input').focus();
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var r = parseRepo(f.querySelector('input').value);
