@@ -90,11 +90,11 @@ pre::before{content:"";position:absolute;left:14px;top:13px;width:44px;height:10
 .cw .tb i{width:10px;height:10px;border-radius:50%;display:inline-block;background:#43435a}.cw .tb i:first-child{background:#8a1c3c}.cw .tb i:nth-child(3){background:#3370e8}
 .cw .tb span{margin-left:8px;font-family:ui-monospace,Consolas,monospace}
 .cw ol{margin:0;padding:10px 12px 12px 0;list-style:none;counter-reset:ln;font-family:ui-monospace,"D2Coding",Consolas,monospace;font-size:13.5px;line-height:1.6}
-.cw li{counter-increment:ln;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;color:#dbe4ff}
+.cw li{counter-increment:ln;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;font-size:13.5px;line-height:1.6;color:#dbe4ff}.cw li code{font:inherit;white-space:pre-wrap;background:none;border:0;padding:0}
 .cw li::before{content:counter(ln);text-align:right;color:#5a5a72}
 .cw li em{font-style:normal;font-family:"Pretendard Variable",sans-serif;font-size:12px;color:#fff;background:var(--bur);border-radius:999px;padding:0 8px;align-self:center;white-space:nowrap}
 .cw li em.b{background:var(--blue)}
-.cw .k{color:#8fb3ff}.cw .t{color:#e47a97}.cw .s{color:#c9d2e6}.cw .c{color:#7c8294}.cw .n{color:#b9c8ff}
+.cw .k{color:#fff;font-weight:600}.cw .t{color:#8fb3ff}.cw .s{color:#9fb0c8}.cw .c{color:#7c8294}.cw .n{color:#c9d2e6}
 .cw li.del{background:rgba(138,28,60,.22)}.cw li.add{background:rgba(51,112,232,.18)}
 .cw li.del::before{content:"−"}.cw li.add::before{content:"+"}
 .cwcap{font-size:13px;color:var(--sub);margin:4px 2px 0}
@@ -245,31 +245,23 @@ pre::before{content:"";position:absolute;left:14px;top:13px;width:44px;height:10
 <section class="slide" data-t="명령 → LLM → 코드">
   <div class="part">2부 · 원리</div>
   <h2>명령 → LLM → 코드: 말이 코드로 바뀌는 길</h2>
-  <img class="img" src="img/c04-match.png" alt="명령이 LLM을 거쳐 코드로 바뀌는 그림">
-  <div class="two" style="margin-top:12px">
-<div class="cw" role="img" aria-label="한 파일 웹앱 index.html 코드 화면: HTML은 화면, CSS는 모양, JS는 동작"><div class="tb"><i></i><i></i><i></i><span>index.html · 자기 전 약 체크</span></div><ol>
-<li><span class="t">&lt;button</span> <span class="n">id</span>=<span class="s">"check"</span><span class="t">&gt;</span>오늘 먹음<span class="t">&lt;/button&gt;</span><em>HTML: 화면</em></li>
-<li><span class="t">&lt;table</span> <span class="n">id</span>=<span class="s">"week"</span><span class="t">&gt;&lt;/table&gt;</span></li>
-<li><span class="t">&lt;style&gt;</span></li>
-<li>  <span class="n">.missed</span> { color: <span class="s">#e47a97</span>; }<em>CSS: 모양</em></li>
-<li><span class="t">&lt;/style&gt;</span></li>
-<li><span class="t">&lt;script&gt;</span></li>
-<li>  <span class="n">check</span>.<span class="k">onclick</span> = () =&gt; {<em class="b">JS: 동작</em></li>
-<li>    <span class="n">localStorage</span>.<span class="k">setItem</span>(<span class="s">"오늘"</span>, <span class="s">"먹음"</span>);</li>
-<li>    <span class="k">그리기</span>(); <span class="c">// 7일 표 다시 그리기</span></li>
-<li>  };</li>
-<li><span class="t">&lt;/script&gt;</span></li>
-</ol></div>
-    <div class="box">
-      <b>받은 코드는 이렇게 읽어요</b>
-      <ul>
-        <li><b>HTML</b>: 화면에 무엇이 있나 (버튼, 표)</li>
-        <li><b>CSS</b>: 어떻게 보이나 (색, 크기)</li>
-        <li><b>JS</b>: 누르면 무엇을 하나 (저장, 다시 그리기)</li>
-        <li>기획서의 기능·완료 기준이 코드 어디에 있는지 한 줄씩 짚어 봐요.</li>
-      </ul>
-    </div>
+  <div class="two">
+    <img class="img" src="img/c04-match.png" alt="명령이 LLM을 거쳐 코드로 바뀌는 그림">
+    <div><div class="cw" role="img" aria-label="한 파일 웹앱 index.html 코드 화면: HTML은 화면, CSS는 모양, JS는 동작"><div class="tb"><i></i><i></i><i></i><span>index.html · 자기 전 약 체크</span></div><ol>
+<li><code><span class="t">&lt;button</span> <span class="n">id</span>=<span class="s">"check"</span><span class="t">&gt;</span>오늘 먹음<span class="t">&lt;/button&gt;</span></code><em>HTML: 화면</em></li>
+<li><code><span class="t">&lt;table</span> <span class="n">id</span>=<span class="s">"week"</span><span class="t">&gt;&lt;/table&gt;</span></code></li>
+<li><code><span class="t">&lt;style&gt;</span></code></li>
+<li><code>  <span class="n">.missed</span> { color: <span class="s">#b0284f</span>; }</code><em>CSS: 모양</em></li>
+<li><code><span class="t">&lt;/style&gt;</span></code></li>
+<li><code><span class="t">&lt;script&gt;</span></code></li>
+<li><code>  <span class="n">check</span>.<span class="k">onclick</span> = () =&gt; {</code><em class="b">JS: 동작</em></li>
+<li><code>    <span class="n">localStorage</span>.<span class="k">setItem</span>(<span class="s">"오늘"</span>, <span class="s">"먹음"</span>);</code></li>
+<li><code>    <span class="k">그리기</span>(); <span class="c">// 7일 표 다시 그리기</span></code></li>
+<li><code>  };</code></li>
+<li><code><span class="t">&lt;/script&gt;</span></code></li>
+</ol></div></div>
   </div>
+  <div class="box" style="margin-top:12px"><b>받은 코드는 이렇게 읽어요:</b> <b>HTML</b>은 화면에 무엇이 있나, <b>CSS</b>는 어떻게 보이나, <b>JS</b>는 누르면 무엇을 하나예요. 기획서의 기능과 완료 기준이 코드 어디에 있는지 한 줄씩 짚어 봐요.</div>
   <p class="cap">AI는 우리 문장을 읽고, 그 뜻에 가장 잘 맞는 코드를 한 조각씩 새로 이어 씁니다. 그래서 문장이 정확할수록 맞는 코드가 나옵니다. 모호한 말에는 AI가 그럴듯한 추측으로 답합니다. 이 원리는 다음 장들에서 자세히 봅니다.</p>
 </section>
 
@@ -524,11 +516,11 @@ pre::before{content:"";position:absolute;left:14px;top:13px;width:44px;height:10
     <div class="box no"><b>점수는 참고용이에요.</b> 93점이어도 완료 기준 하나가 안 되면 끝난 게 아니에요.</div>
   </div>
   <div class="cw" role="img" aria-label="자동 클릭 테스트 코드 화면: 버튼 누르기, 결과 확인, 새로고침 뒤 다시 확인"><div class="tb"><i></i><i></i><i></i><span>구현 점검 · 자동 클릭 테스트 (예시)</span></div><ol>
-<li><span class="k">click</span>  <span class="s">"오늘 먹음"</span><em>버튼 누르기</em></li>
-<li><span class="k">expect</span> <span class="s">"먹음"</span>      <span class="c">// 화면에 보이나?</span></li>
-<li><span class="k">reload</span><em class="b">새로고침</em></li>
-<li><span class="k">expect</span> <span class="s">"먹음"</span>      <span class="c">// 그래도 남아 있나?</span></li>
-<li><span class="c">→ 완료 기준 2개 통과 ✓ · 1개 사람 확인 필요 ?</span></li>
+<li><code><span class="k">click</span>  <span class="s">"오늘 먹음"</span></code><em>버튼 누르기</em></li>
+<li><code><span class="k">expect</span> <span class="s">"먹음"</span>      <span class="c">// 화면에 보이나?</span></code></li>
+<li><code><span class="k">reload</span></code><em class="b">새로고침</em></li>
+<li><code><span class="k">expect</span> <span class="s">"먹음"</span>      <span class="c">// 그래도 남아 있나?</span></code></li>
+<li><code><span class="c">→ 완료 기준 2개 통과 ✓ · 1개 사람 확인 필요 ?</span></code></li>
 </ol></div>
 <p class="cwcap">완료 기준 한 줄이 테스트 몇 줄이 됩니다. 앱 만들기 챗봇의 구현 점검이 이런 단계를 만들어 숨은 칸에서 실제로 눌러 봅니다.</p>
   <p class="cap">AI는 그럴듯하게 틀릴 수 있어서, 검수를 여러 겹으로 겹칩니다. 기계가 확인할 수 있는 건 기계가, 판단은 사람이 합니다.</p>
@@ -829,9 +821,9 @@ rows.filter(r =&gt; r.날짜 === "2026-12-16" &amp;&amp; r.먹음 === "예")
     </div>
   </div>
   <div class="cw" role="img" aria-label="비밀키 코드 비교: 코드 안에 키를 적은 줄은 지우고, 서버에 묻는 줄로 고침"><div class="tb"><i></i><i></i><i></i><span>app.js · 키를 어디에 두나</span></div><ol>
-<li class="del"><span class="k">const</span> KEY = <span class="s">"sk-예시-가짜키-1234"</span>; <span class="c">// 누구나 열어 봄</span></li>
-<li class="add"><span class="c">// 키는 서버 시크릿에 두고, 앱은 서버에 묻기만</span></li>
-<li class="add"><span class="k">const</span> 답 = <span class="k">await</span> <span class="k">fetch</span>(<span class="s">"/api/약정보"</span>);</li>
+<li class="del"><code><span class="k">const</span> KEY = <span class="s">"sk-예시-가짜키-1234"</span>; <span class="c">// 누구나 열어 봄</span></code></li>
+<li class="add"><code><span class="c">// 키는 서버 시크릿에 두고, 앱은 서버에 묻기만</span></code></li>
+<li class="add"><code><span class="k">const</span> 답 = <span class="k">await</span> <span class="k">fetch</span>(<span class="s">"/api/약정보"</span>);</code></li>
 </ol></div>
 <p class="cwcap">빨간 줄은 지우고, 파란 줄처럼 고칩니다. 화면 코드에는 키가 한 글자도 없어야 합니다. (예시 키는 가짜예요.)</p>
   <p class="cap">약학 과제에서 환자나 개인 정보를 다룬다면 더 조심합니다. 오늘 실습에는 실제 개인 정보를 넣지 않고, 지어낸 예시 데이터만 씁니다.</p>
@@ -981,8 +973,8 @@ firebase deploy         # 주소가 출력됨</pre>
   </svg>
   <div class="two">
 <div class="cw" role="img" aria-label="수정 전후 코드 비교: 표 머리 폭 120px을 auto와 줄바꿈 없음으로 바꿈"><div class="tb"><i></i><i></i><i></i><span>style.css · 수정 1회차</span></div><ol>
-<li class="del"><span class="n">th</span> { width: <span class="s">120px</span>; }</li>
-<li class="add"><span class="n">th</span> { width: <span class="s">auto</span>; white-space: <span class="s">nowrap</span>; }</li>
+<li class="del"><code><span class="n">th</span> { width: <span class="s">120px</span>; }</code></li>
+<li class="add"><code><span class="n">th</span> { width: <span class="s">auto</span>; white-space: <span class="s">nowrap</span>; }</code></li>
 </ol></div>
     <div class="box">
       <b>한 번에 하나만 고친 기록</b>
