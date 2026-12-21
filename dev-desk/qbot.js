@@ -1,4 +1,4 @@
-/* MedIT 개발 창구 질문 챗봇
+/* 숙명 바이브 Rx 개발 창구 질문 챗봇
    - 기본: 사이트 안내로 만든 자주 묻는 질문에서 바로 답해요 (키·비용 없음, 서버 없음).
    - 선택: 학생 본인의 Claude API 키를 넣으면 Claude가 더 자세히 답해요. 키는 이 브라우저 탭에만 두고 Anthropic으로만 보내요.
    - 답이 안 되면: 질문 내용을 채운 GitHub 질문 이슈 화면으로 넘겨요.
@@ -18,7 +18,7 @@
 
   var T = EN ? {
     open: 'Ask the bot', title: 'Dev Desk helper', close: 'Close',
-    hello: 'Hi! Ask me how to use the MedIT Dev Desk. I answer from the site guides. Please don\'t type personal details, passwords or API keys here.',
+    hello: 'Hi! Ask me how to use the Vibe Rx Dev Desk. I answer from the site guides. Please don\'t type personal details, passwords or API keys here.',
     ph: 'Type a question', send: 'Send', sug: 'Try:',
     none: 'I couldn\'t find that in the guides. You can ask Claude with your own key, or send it as a GitHub question.',
     more: 'Ask Claude (my key)', issue: 'Send as GitHub question', mail: 'Email instead',
@@ -32,9 +32,9 @@
     attach: 'Attach a file', attachTip: 'Attach files to fix (code, text, CSV, images). Type what to change and press Send.',
     fixDefault: 'Please review this file and fix what is wrong.', fixing: 'Claude is fixing your files with your key…',
     fixDone: 'Fixed files are ready. Check them before using them.', fixNone: 'Claude did not change any file.',
-    dl: 'Download ', toDesk: 'Ask MedIT to improve it', toDeskTip: 'GitHub opens with your request filled in. Drag the files you downloaded (or the originals) into the "Attach a file to fix" box, then Submit.',
-    noKeyFix: 'Fixing files uses your own Claude API key. You can add your key, or send the files to the MedIT desk instead.',
-    deskNow: 'Send to MedIT desk', badType: ' cannot be read here. Use code, text, CSV, JSON or image files.', tooBig: ' is too large.',
+    dl: 'Download ', toDesk: 'Ask the dev desk to improve it', toDeskTip: 'GitHub opens with your request filled in. Drag the files you downloaded (or the originals) into the "Attach a file to fix" box, then Submit.',
+    noKeyFix: 'Fixing files uses your own Claude API key. You can add your key, or send the files to the dev desk instead.',
+    deskNow: 'Send to the dev desk', badType: ' cannot be read here. Use code, text, CSV, JSON or image files.', tooBig: ' is too large.',
     tooMany: 'Up to 5 files at a time.', fileKey: ' looks like it contains a key or personal details. Remove them first.', remove: 'Remove ',
     sugs: ['Where do I post a question?', 'When will I get an answer?', 'How do I register my repository?', 'How do I get a fix as a PR?']
   } : {
@@ -53,9 +53,9 @@
     attach: '파일 첨부', attachTip: '고칠 파일(코드·글·CSV·그림)을 첨부하고, 무엇을 바꿀지 적어 보내기를 눌러요.',
     fixDefault: '이 파일을 살펴보고 잘못된 곳을 고쳐 주세요.', fixing: '내 키로 Claude가 파일을 고치고 있어요…',
     fixDone: '고친 파일이 준비됐어요. 쓰기 전에 꼭 확인해 주세요.', fixNone: 'Claude가 바꾼 파일이 없어요.',
-    dl: '받기: ', toDesk: 'MedIT에 보완 요청', toDeskTip: 'GitHub 질문 화면이 열려요. 받은 파일(또는 원래 파일)을 "고칠 파일 첨부" 칸에 끌어다 놓고 Submit을 눌러요.',
-    noKeyFix: '파일 고치기는 내 Claude API 키로 돌아요. 키를 넣거나, 파일을 MedIT 창구로 바로 보낼 수 있어요.',
-    deskNow: 'MedIT 창구로 보내기', badType: ' 파일은 여기서 읽을 수 없어요. 코드·글·CSV·JSON·그림 파일을 올려 주세요.', tooBig: ' 파일이 너무 커요.',
+    dl: '받기: ', toDesk: '개발 창구에 보완 요청', toDeskTip: 'GitHub 질문 화면이 열려요. 받은 파일(또는 원래 파일)을 "고칠 파일 첨부" 칸에 끌어다 놓고 Submit을 눌러요.',
+    noKeyFix: '파일 고치기는 내 Claude API 키로 돌아요. 키를 넣거나, 파일을 개발 창구로 바로 보낼 수 있어요.',
+    deskNow: '개발 창구로 보내기', badType: ' 파일은 여기서 읽을 수 없어요. 코드·글·CSV·JSON·그림 파일을 올려 주세요.', tooBig: ' 파일이 너무 커요.',
     tooMany: '한 번에 5개까지 올릴 수 있어요.', fileKey: ' 파일에 키나 개인정보가 들어 있는 것 같아요. 지우고 다시 올려 주세요.', remove: '빼기: ',
     sugs: ['질문은 어디에 올려요?', '답은 언제 와요?', '저장소 등록은 어떻게 해요?', '수정안(PR)은 어떻게 받아요?']
   };
@@ -266,8 +266,8 @@
   }
   function sysPrompt() {
     var guide = FAQ.map(function (f) { return '- ' + f[1].replace(/<[^>]+>/g, ''); }).join('\n');
-    return (EN ? 'You help university students use the MedIT Dev Desk, a development help desk for a pharmacy school vibe coding club. Answer in English.'
-               : '당신은 숙명여대 약학대학 바이브코딩 동아리 학생들의 MedIT 개발 창구 도우미예요. 한국어로, 짧고 쉬운 문장으로 답해요.') +
+    return (EN ? 'You help university students use the Vibe Rx Dev Desk, a development help desk for a pharmacy school vibe coding club. Answer in English.'
+               : '당신은 숙명여대 약학대학 바이브코딩 동아리 학생들의 숙명 바이브 Rx 개발 창구 도우미예요. 한국어로, 짧고 쉬운 문장으로 답해요.') +
       '\n아래 사이트 안내를 근거로 답하고, 안내에 없는 운영 규칙은 지어내지 말고 "GitHub 질문으로 보내 주세요"라고 해요. 일반적인 코딩 질문에는 단계별로 답해요.' +
       ' 개인정보·환자 정보·비밀번호·API 키를 묻거나 받지 마세요. 약 복용량·상호작용 같은 약학 판단은 교수님이나 약사 확인이 필요하다고 말해요.\n\n# 사이트 안내\n' + guide;
   }
@@ -296,7 +296,7 @@
     }
   }
 
-  // 첨부 파일 고치기: 내 키로 1차 수정 → 부족하면 MedIT 창구로 넘겨 보완
+  // 첨부 파일 고치기: 내 키로 1차 수정 → 부족하면 개발 창구로 넘겨 보완
   var FIX_SCHEMA = {type: 'object', additionalProperties: false, required: ['summary', 'files'], properties: {
     summary: {type: 'string'},
     files: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['name', 'content'], properties: {name: {type: 'string'}, content: {type: 'string'}}}}
