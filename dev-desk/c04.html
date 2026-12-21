@@ -65,6 +65,10 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 
 /* Claude QA 2026-12-20: 휴대폰에서 입력칸 16px(아이폰 확대 막기) */
 @media (max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([readonly]),select,textarea:not([readonly]){font-size:16px}}
+
+/* 페이지 트리 점검(2026-12-21): 바닥글 링크 24px 이상(WCAG 2.5.8), 넓은 화면 안내문 한 줄 40자 안팎(WCAG 1.4.8) */
+footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px 0}
+.note{max-width:40em}
 </style>
 </head>
 <body>

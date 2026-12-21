@@ -91,6 +91,10 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 .checks{list-style:none;padding:0}.checks li{display:flex;gap:10px;padding:6px 0}.checks li::before{content:"";flex:none;width:16px;height:16px;margin-top:5px;border:2px solid var(--mint);border-radius:4px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+
+/* 페이지 트리 점검(2026-12-21): 바닥글 링크 24px 이상(WCAG 2.5.8), 넓은 화면 안내문 한 줄 40자 안팎(WCAG 1.4.8) */
+footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px 0}
+.note{max-width:40em}
 </style>
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
