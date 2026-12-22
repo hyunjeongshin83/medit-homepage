@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개발자 테스트 | 숙명 바이브 Rx 개발 창구</title>
+<link rel="icon" type="image/png" href="pour_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0e;--bg2:#141419;--line:#2c2c38;--ink:#eef0f5;--mute:#a9aebb;--mint:#8fb3ff;--mint2:#8a1c3c;--warn:#ffb86b;--blue:#3370e8;--bur:#8a1c3c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+a{color:var(--mint)}
+img{max-width:100%}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,11,14,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+.brand img{width:28px;height:28px}
+.links{display:flex;gap:16px;overflow-x:auto;flex:1}.links{min-width:0;scrollbar-width:thin}.links a{flex:none}@media(max-width:700px){nav .wrap{gap:8px 14px}.links{order:3;flex:1 1 100%}}
+.links a{color:var(--mute);text-decoration:none;white-space:nowrap;font-size:15px;padding:8px 0}
+.links a{display:inline-flex;align-items:center;min-height:44px}.links.has-more{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.links-more{display:none}@media(min-width:701px){.links-more{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}.links-more[hidden]{display:none}}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 16px}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 12px}
+h3{font-size:19px;margin:0 0 6px}
+.lead{font-size:18px;color:var(--mute);max-width:36em;margin:0 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+/* hero picture: a mock issue with Claude's answer */
+.mock{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 30px 60px -30px rgba(51,112,232,.30)}
+.issue{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:#18324a;color:#9fd2ff;margin-right:6px}
+.tag.m{background:#13203d;color:var(--mint)}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.av{width:26px;height:26px;border-radius:50%;background:#2b3448;display:grid;place-items:center;font-size:13px;color:var(--ink)}
+.av.c{background:var(--blue);color:#fff;font-weight:700}
+.err{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#2a1019;border-radius:8px;padding:10px;color:#fff;overflow-x:auto;white-space:pre}
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{display:flex;gap:8px;font-size:15px;padding:4px 0}
+.check li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border:2px solid var(--mint);border-radius:4px}
+.alt{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 40px;margin-top:28px}
+.feat h3{color:var(--mint)}
+.feat p{margin:0;color:var(--mute)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px}
+.steps b{display:block}
+.steps span{color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:20px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:14px}
+.auto{display:grid;gap:18px;margin-top:24px}
+.ex{border-left:3px solid var(--mint);padding:4px 0 4px 18px}
+.ex p{margin:4px 0;color:var(--mute)}
+.prompt{display:flex;gap:10px;align-items:flex-start;background:#0a0d14;border-radius:10px;padding:12px;margin-top:8px}
+.prompt code{flex:1;font-size:14px;color:var(--ink);white-space:normal}
+.copy{flex:none;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.warn{background:#2a1d0e;border:1px solid #5b3b14;border-radius:14px;padding:20px 22px}
+.warn h2{color:var(--warn)}
+.warn ul{margin:8px 0 0;padding-left:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:24px}
+video{width:100%;border-radius:14px;background:#000;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:24px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column}
+.alt .card{background:var(--bg)}
+.card h3{color:var(--mint)}
+.card .sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.card ol,.card ul{margin:0 0 14px;padding-left:20px;color:var(--ink);font-size:15px}
+.card li{margin:4px 0}
+.card .btn{margin-top:auto;align-self:flex-start}
+.src{font-size:13px;color:var(--mute);margin-top:auto}
+.src a{margin-right:10px;white-space:nowrap}
+.tabs{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--blue);color:#fff;border-color:var(--mint)}
+.lawtbl td:first-child{white-space:nowrap}
+.checks{list-style:none;padding:0}.checks li{display:flex;gap:10px;padding:6px 0}.checks li::before{content:"";flex:none;width:16px;height:16px;margin-top:5px;border:2px solid var(--mint);border-radius:4px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.sv{display:grid;gap:18px;margin-top:20px;max-width:760px}
+.q{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:600}
+fieldset.q{margin:0}legend{padding:0 6px}
+.q input:not([type=radio]):not([type=checkbox]),.q textarea{font:inherit;font-weight:400;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.opt{display:flex;gap:10px;align-items:center;font-weight:400;min-height:36px}
+.opt input{width:20px;height:20px;accent-color:var(--mint);min-height:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:24px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column}
+.alt .card{background:var(--bg)}
+.card h3{color:var(--mint)}
+.card .sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.card ol,.card ul{margin:0 0 14px;padding-left:20px;color:var(--ink);font-size:15px}
+.card li{margin:4px 0}
+.card .btn{margin-top:auto;align-self:flex-start}
+.card ol{padding-left:20px;margin:8px 0 14px}.card .sub{color:var(--mute);margin:0}.card .btn{margin-top:auto;align-self:flex-start}.num{color:var(--mint);font-weight:700}
+
+/* 페이지 트리 점검(2026-12-21): 바닥글 링크 24px 이상(WCAG 2.5.8), 넓은 화면 안내문 한 줄 40자 안팎(WCAG 1.4.8) */
+footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px 0}
+.note{max-width:40em}
+</style></head><body><nav><div class="wrap"><a class="brand" href="./"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmFhZmRiMTFmLWVhMTItNGI1ZC1iZWUxLTBhYmVhNjFkOTFjYgAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoQLouARf+EqSq+qg9zXBtPgAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6NGE3MDE3ODgtMTJhYi00ODQ2LTlmNmEtMWI2MzU2OWVkZjFlbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaCIhbkGDnI/3eVXhcLqkSg4AAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIO3wlIB2v+Luqz4DYIcNt46Z6VEczEqcWeqhE5F8+grVpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2gGS/Jf16qq2QLYB93mhmUsAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggLLPTXtWwEwh+xIeFcK+y4HLFFfPMz9x8B9Gj9W25PWlkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTphYWZkYjExZi1lYTEyLTRiNWQtYmVlMS0wYWJlYTYxZDkxY2IvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDpjNWQ0ZWE4My03NjM2LTRjODYtOWY1Mi0zZTYzZmI2NWIyYjhyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg7fCUgHa/4u6rPgNghw23jpnpURzMSpxZ6qETkXz6CtWiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIE74jxQOJmjfX9sbbRytWr1VEUXlJOJd00gYR7IP7GumomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIL2g4ikt74m/Nu4g74r7FbZunt7biywVcrkckT2l7ieLdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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">숙명 바이브 Rx 개발 창구</a>
+<div class="links scroll"><a href="#send">보내기</a><a href="#preview">화면 보기</a><a href="#where">어디로 가나요</a><a href="issues.html">이슈 매뉴얼</a><a href="setup.html">세팅 카드</a></div></div></nav>
+<header class="band hero" id="top"><div class="wrap" style="display:block">
+<h1>개발자 테스트: 고칠 곳과 코드 보내기</h1>
+<p class="lead">고칠 곳과 코드를 넣고, 화면을 바로 본 뒤, 내 저장소 이슈로 보내요. 보낸 이슈에 창구 챗봇이 답하고, 원하면 고친 PR까지 와요.</p>
+<p class="note">환자정보·개인정보·비밀번호·API 키·.env 내용은 넣지 마세요. 이 화면은 입력한 글을 어디에도 저장하지 않아요(저장소 주소만 이 기기에 기억해요).</p>
+</div></header>
+<section class="band" id="send"><div class="wrap"><h2>1. 고칠 곳과 코드 넣기</h2>
+<form id="tf" onsubmit="return false" class="tform">
+<label for="t-repo">내 저장소 주소 <span class="req">필수</span></label>
+<input id="t-repo" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://github.com/my-github-id/my-repo">
+<label for="t-title">한 줄 제목 <span class="req">필수</span></label>
+<input id="t-title" type="text" maxlength="80" placeholder="예: 저장 버튼을 눌러도 목록이 안 바뀌어요">
+<label for="t-what">고칠 곳 · 바라는 점 <span class="req">필수</span></label>
+<textarea id="t-what" rows="4" placeholder="하려던 것, 실제로 일어난 일, 에러 글자를 그대로 적어요."></textarea>
+<label for="t-where">어느 파일·화면</label>
+<input id="t-where" type="text" placeholder="예: index.html 복약 시간표 화면">
+<label for="t-code">코드 붙여 넣기 (HTML·CSS·JS 한 파일이면 아래에서 화면도 볼 수 있어요)</label>
+<textarea id="t-code" rows="10" spellcheck="false" class="mono" placeholder="&lt;!doctype html&gt; ..."></textarea>
+<label for="t-url">결과 화면 주소 (선택)</label>
+<input id="t-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://my-github-id.github.io/my-repo/">
+<fieldset class="help"><legend>원하는 도움</legend>
+<label><input type="radio" name="t-help" value="답만" checked> 답만</label>
+<label><input type="radio" name="t-help" value="수정안(PR)까지"> 수정안(PR)까지</label></fieldset>
+<div class="row"><button class="btn ghost" type="button" id="t-show">화면 보기</button><button class="btn" type="button" id="t-send">GitHub 이슈로 보내기</button><button class="btn ghost" type="button" id="t-copy">내용 복사</button></div>
+<p class="note" id="t-msg" role="status" aria-live="polite"></p>
+</form></div></section>
+<section class="band alt" id="preview"><div class="wrap"><h2>2. 화면 보기</h2>
+<p class="note">붙여 넣은 코드를 휴대폰 너비로 그려요. 코드는 이 화면 안 상자에서만 돌고, 다른 곳으로 보내지 않아요. 결과 화면 주소를 넣었다면 그 사이트도 아래에서 열려요(사이트가 막으면 안 보일 수 있어요).</p>
+<div class="pv-tabs"><button type="button" class="btn ghost" id="pv-code" aria-pressed="true">붙여 넣은 코드</button><button type="button" class="btn ghost" id="pv-site" aria-pressed="false">결과 화면 주소</button><button type="button" class="btn ghost" id="pv-wide">PC 너비로</button></div>
+<div class="pv-frame" id="pv-wrap"><iframe id="pv" title="화면 미리보기" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer"></iframe></div>
+<p class="note" id="pv-msg">아직 그린 화면이 없어요. 코드를 넣고 「화면 보기」를 눌러요.</p>
+</div></section>
+<section class="band" id="where"><div class="wrap"><h2>3. 보낸 뒤 어디로 가고, 누가 언제 고치나요</h2>
+<ol class="steps">
+<li><div><b>내 저장소 Issues</b><span>「GitHub 이슈로 보내기」를 누르면 GitHub 새 이슈 화면이 내용이 채워진 채 열려요. 거기서 「Submit new issue」를 눌러야 실제로 올라가요.</span></div></li>
+<li><div><b>창구 챗봇(Claude)이 1차 답</b><span>등록된 저장소면 창구 챗봇이 하루 몇 차례 새 이슈를 모아 확인하고 이슈 댓글로 답해요. 보통 반나절 안에 오지만 정해진 시각은 없어요.</span></div></li>
+<li><div><b>수정안(PR)</b><span>「수정안(PR)까지」를 고르면 MedIT 계정(hyunjeongshin83)이 고친 파일을 PR로 올려요. 내가 확인하고 Merge해야 반영돼요.</span></div></li>
+<li><div><b>사람이 볼 일</b><span>계정·데이터·연구처럼 사람이 봐야 하는 질문은 MedIT 담당자가 이어서 답해요.</span></div></li>
+</ol>
+<p class="note">답이 안 오면 먼저 확인해요: ① 저장소를 <a href="setup.html">세팅 카드</a>로 등록했나요? ② 제목이 [MedIT 질문]으로 시작하나요? 그래도 반나절이 지나도 없으면 <a href="mailto:hyunjeong.shin@sookmyung.ac.kr?subject=%5BMedIT%20%EA%B0%9C%EB%B0%9C%20%EC%B0%BD%EA%B5%AC%5D%20%EB%AC%B8%EC%9D%98">메일</a>로 알려 주세요.</p>
+</div></section>
+<footer class="band"><div class="wrap"><span>운영 지원: MedIT · 숙명여자대학교 창업보육센터</span><a href="./">숙명 바이브 Rx 개발 창구</a></div></footer>
+<style>
+.tform{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.tform label{font-weight:600;margin-top:6px}
+.tform input[type=text],.tform textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:transparent;color:inherit}
+.tform textarea.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.tform .req{font-size:12px;font-weight:600;color:var(--dim);margin-left:4px}
+.tform fieldset.help{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:6px}
+.tform fieldset.help label{font-weight:400;margin-right:16px}
+.tform .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pv-tabs [aria-pressed=true]{outline:2px solid currentColor}
+.pv-frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;max-width:390px;margin:0 auto;transition:max-width .2s}
+.pv-frame.wide{max-width:100%}
+.pv-frame iframe{display:block;width:100%;height:620px;border:0;background:#fff}
+</style>
+<script>
+{
+const $=id=>document.getElementById(id), msg=$("t-msg");
+const repoBox=$("t-repo");
+try{const s=localStorage.getItem("medit_repo"); if(s) repoBox.value=s;}catch(e){}
+function parseRepo(v){
+  v=(v||"").trim().replace(/^https?:\/\//,"").replace(/^www\./,"").replace(/^github\.com\//,"").replace(/\.git$/,"").replace(/\/+$/,"");
+  const m=v.match(/^([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+)/); return m?m[1]+"/"+m[2]:null;
+}
+const SECRET=/(sk-ant-[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(api[_-]?key|secret|password|passwd)\s*[:=]\s*['"][^'"]{6,})/i;
+function fence(s){ let f="```"; while(s.includes(f)) f+="`"; return f; }
+function help(){ const r=document.querySelector('input[name="t-help"]:checked'); return r?r.value:"답만"; }
+function body(){
+  const what=$("t-what").value.trim(), code=$("t-code").value.replace(/\s+$/,"");
+  let q=what; if(code){ const f=fence(code); q+="\n\n붙여 넣은 코드:\n"+f+"\n"+code+"\n"+f; }
+  return q;
+}
+function check(){
+  const r=parseRepo(repoBox.value);
+  if(!r){ msg.textContent="저장소 주소를 확인해 주세요. 예: https://github.com/my-github-id/my-repo"; repoBox.focus(); return null; }
+  if(!$("t-title").value.trim()){ msg.textContent="한 줄 제목을 적어 주세요."; $("t-title").focus(); return null; }
+  if(!$("t-what").value.trim()){ msg.textContent="고칠 곳·바라는 점을 적어 주세요."; $("t-what").focus(); return null; }
+  const all=[ $("t-title").value,$("t-what").value,$("t-code").value,$("t-where").value ].join("\n");
+  if(SECRET.test(all)){ msg.textContent="API 키나 비밀번호처럼 보이는 글자가 있어요. 지우고 다시 눌러 주세요. 키는 저장소 Secrets에만 넣어요."; return null; }
+  return r;
+}
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }catch(e){
+    const a=document.createElement("textarea"); a.value=t; a.setAttribute("readonly",""); a.style.position="fixed"; a.style.opacity="0"; document.body.appendChild(a); a.select();
+    let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} a.remove(); return ok;
+  }
+}
+$("t-send").addEventListener("click",async()=>{
+  const r=check(); if(!r) return;
+  try{localStorage.setItem("medit_repo",r);}catch(e){}
+  const title="[MedIT 질문] "+$("t-title").value.trim();
+  const p=new URLSearchParams({template:"medit-question.yml",title:title,where:$("t-where").value.trim(),url:$("t-url").value.trim(),help:help()});
+  let q=body(), url="https://github.com/"+r+"/issues/new?"+p.toString()+"&question="+encodeURIComponent(q), copied=false;
+  if(url.length>7000){
+    copied=await copyText(q);
+    url="https://github.com/"+r+"/issues/new?"+p.toString()+"&question="+encodeURIComponent($("t-what").value.trim()+"\n\n(코드는 아래에 붙여 넣어요)");
+  }
+  const w=window.open(url,"_blank","noopener");
+  const long=url.indexOf(encodeURIComponent("(코드는 아래에 붙여 넣어요)"))>0;
+  msg.textContent=(long?(copied?"코드가 길어서 내용을 복사해 두었어요. 열린 화면의 「무엇이 안 되나요?」 칸을 비우고 붙여 넣어 주세요. ":"코드가 길어 주소에 다 못 넣었어요. 「내용 복사」를 눌러 열린 화면에 붙여 넣어 주세요. "):"")+
+    (w===null?"새 창이 막혔어요. 이 주소를 눌러 주세요: ":"GitHub 새 이슈 화면을 열었어요("+r+"). 내용을 확인하고 Submit new issue를 눌러야 올라가요.");
+  if(w===null){ const a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener"; a.textContent="GitHub 새 이슈 열기"; msg.appendChild(a); }
+});
+$("t-copy").addEventListener("click",async()=>{
+  const t="[MedIT 질문] "+$("t-title").value.trim()+"\n\n"+body()+($("t-where").value.trim()?"\n\n어느 파일·화면: "+$("t-where").value.trim():"")+($("t-url").value.trim()?"\n결과 화면 주소: "+$("t-url").value.trim():"")+"\n원하는 도움: "+help();
+  msg.textContent=(await copyText(t))?"내용을 복사했어요. 이슈나 메일에 붙여 넣으면 돼요.":"복사가 안 됐어요. 글을 길게 눌러 직접 복사해 주세요.";
+});
+const pv=$("pv"), pvMsg=$("pv-msg"), wrap=$("pv-wrap");
+function mark(btn){ ["pv-code","pv-site"].forEach(id=>$(id).setAttribute("aria-pressed",String(id===btn))); }
+function showCode(){
+  const code=$("t-code").value;
+  if(!code.trim()){ pvMsg.textContent="붙여 넣은 코드가 없어요."; return; }
+  const doc=/<html|<body|<!doctype/i.test(code)?code:'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body>'+code+'</body>';
+  pv.removeAttribute("src"); pv.srcdoc=doc; mark("pv-code");
+  pvMsg.textContent="붙여 넣은 코드를 그렸어요. 외부 파일(css·js·그림)을 상대 경로로 불러오면 여기서는 안 보일 수 있어요.";
+  $("preview").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("t-show").addEventListener("click",showCode);
+$("pv-code").addEventListener("click",showCode);
+$("pv-site").addEventListener("click",()=>{
+  const u=$("t-url").value.trim();
+  if(!/^https:\/\/[^\s]+$/i.test(u)){ pvMsg.textContent="결과 화면 주소는 https://로 시작해야 해요."; $("t-url").focus(); return; }
+  pv.removeAttribute("srcdoc"); pv.src=u; mark("pv-site");
+  pvMsg.textContent="결과 화면 주소를 열었어요. 빈 화면이면 그 사이트가 다른 화면 안에서 열리는 것을 막은 거예요.";
+});
+$("pv-wide").addEventListener("click",()=>{ const w=wrap.classList.toggle("wide"); $("pv-wide").textContent=w?"휴대폰 너비로":"PC 너비로"; });
+}
+</script>
+<script src="qbot.js?v=20261222a" defer></script>
+<script>/* PC에서 옆으로 숨은 메뉴를 보이게: 오른쪽 흐림 + › 단추 + 마우스 휠로 옆 이동 (Claude QA 2026-12-20) */(function(){var l=document.querySelector('.links');if(!l)return;var b=document.createElement('button');b.type='button';b.className='links-more';b.setAttribute('aria-label','메뉴 더 보기');b.textContent='›';l.after(b);function u(){var o=l.scrollWidth-l.clientWidth>4,m=o&&l.scrollWidth-l.clientWidth-l.scrollLeft>4;b.hidden=!o;b.textContent=m?'›':'‹';l.classList.toggle('has-more',m)}b.onclick=function(){if(l.scrollWidth-l.clientWidth-l.scrollLeft>4)l.scrollBy({left:Math.max(120,l.clientWidth*0.7),behavior:'smooth'});else l.scrollTo({left:0,behavior:'smooth'})};l.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);l.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&l.scrollWidth>l.clientWidth){var s0=l.scrollLeft;l.scrollLeft+=e.deltaY;if(l.scrollLeft!==s0)e.preventDefault()}},{passive:false});u()})();</script>
+</body></html>
