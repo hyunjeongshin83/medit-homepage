@@ -109,7 +109,7 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <header class="band hero" id="top"><div class="wrap" style="display:block">
 <h1>이슈 등록 매뉴얼</h1>
 <p class="lead">이슈는 내 저장소에 남기는 질문 쪽지예요. 제목 앞의 <b>[MedIT 질문]</b>이나 <b>[MedIT 검토]</b>를 보고 창구 챗봇이 답해요.</p>
-<p class="note">먼저 <a href="setup.html">세팅 카드</a> 1~7번을 마쳐야 답이 달려요. 하루 5번(10·13·16·19·22시) 쌓인 질문에 한꺼번에 답이 와요.</p>
+<p class="note">먼저 <a href="setup.html">세팅 카드</a> 1~7번을 마쳐야 답이 달려요. 하루 몇 차례 쌓인 질문에 한꺼번에 답이 와요.</p>
 </div></header>
 <section class="band" id="quick"><div class="wrap"><h2>바로 질문하기</h2>
 <p class="lead">내 저장소 주소를 넣고 단추를 누르면, 제목이 채워진 질문(또는 검토) 양식이 GitHub에서 열려요. 내용만 쓰고 <b>Submit new issue</b>를 누르면 돼요.</p>
@@ -191,7 +191,7 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <div class="card"><h3>댓글 명령어</h3><p class="sub">이슈 댓글에 적어요</p><ol><li><code>/질문</code> 더 묻고 싶을 때. 질문 내용을 함께 적어요.</li><li><code>/수정</code> 답을 보고 PR로 고쳐 받고 싶을 때. 바라는 점을 함께 적어요.</li><li><code>/검토</code> 고친 뒤 다시 검토받고 싶을 때 (검토 이슈에서).</li><li>명령어는 이슈를 연 사람이 적어야 돌아요.</li></ol></div>
 <div class="card"><h3>수정안(PR) 받는 법</h3><p class="sub">내가 확인하고 반영해요</p><ol><li>답에 있는 PR 링크를 눌러요.</li><li>Files changed 탭에서 바뀐 곳을 확인해요.</li><li>Actions(자동 빌드)가 초록색이면 Merge pull request → Confirm을 눌러요.</li><li>원하지 않으면 Close pull request를 눌러요.</li><li>해결되면 이슈에서 Close issue를 눌러요.</li></ol></div>
 <div class="card"><h3>하면 안 되는 것</h3><p class="sub">모두를 위해</p><ol><li>환자정보·개인정보·비밀번호·API 키·.env 파일은 이슈와 저장소에 올리지 않아요.</li><li>내 API 키는 MedIT를 포함해 누구에게도 보내지 않아요.</li><li>한 이슈에는 한 가지 문제만 적어요.</li></ol></div>
-</div><p class="note">창구 챗봇은 하루 5번(10·13·16·19·22시) 쌓인 질문에 한꺼번에 답하고, 정해진 예산 안에서 돌아요. 예산에 닿으면 담당자가 직접 확인해 답해요. 내 키로 쓰는 <a href="setup.html#mybot">내 챗봇(@claude)</a>은 이 한도와 상관없어요.</p></div></section>
+</div><p class="note">창구 챗봇은 하루 몇 차례 쌓인 질문에 한꺼번에 답하고, 정해진 예산 안에서 돌아요. 예산에 닿으면 담당자가 직접 확인해 답해요. 내 키로 쓰는 <a href="setup.html#mybot">내 챗봇(@claude)</a>은 이 한도와 상관없어요.</p></div></section>
 <footer class="band"><div class="wrap"><span>운영 지원: MedIT · 숙명여자대학교 창업보육센터</span><a href="./">숙명 바이브 Rx 개발 창구</a></div></footer>
 <script>
 {
@@ -215,6 +215,6 @@ document.getElementById("goReview").addEventListener("click",()=>go("medit-revie
 box.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); go("medit-question.yml","[MedIT 질문] "); } });
 }
 </script>
-<script src="qbot.js?v=20261221c" defer></script>
+<script src="qbot.js?v=20261222a" defer></script>
 <script>/* PC에서 옆으로 숨은 메뉴를 보이게: 오른쪽 흐림 + › 단추 + 마우스 휠로 옆 이동 (Claude QA 2026-12-20) */(function(){var l=document.querySelector('.links');if(!l)return;var b=document.createElement('button');b.type='button';b.className='links-more';b.setAttribute('aria-label','메뉴 더 보기');b.textContent='›';l.after(b);function u(){var o=l.scrollWidth-l.clientWidth>4,m=o&&l.scrollWidth-l.clientWidth-l.scrollLeft>4;b.hidden=!o;b.textContent=m?'›':'‹';l.classList.toggle('has-more',m)}b.onclick=function(){if(l.scrollWidth-l.clientWidth-l.scrollLeft>4)l.scrollBy({left:Math.max(120,l.clientWidth*0.7),behavior:'smooth'});else l.scrollTo({left:0,behavior:'smooth'})};l.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);l.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&l.scrollWidth>l.clientWidth){var s0=l.scrollLeft;l.scrollLeft+=e.deltaY;if(l.scrollLeft!==s0)e.preventDefault()}},{passive:false});u()})();</script>
 </body></html>

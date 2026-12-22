@@ -109,7 +109,7 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <header class="band hero" id="top"><div class="wrap">
 <div>
 <h1>개발하다 막히면, 숙명 바이브 Rx 개발 창구에 물어보세요</h1>
-<p class="lead">숙명여대 약학대학 바이브코딩 동아리 학생을 위한 개발 지원이에요. 내 저장소에 질문을 올리면 Claude가 하루 5번(10·13·16·19·22시) 먼저 답하고, 필요하면 MedIT가 이어서 도와요.</p>
+<p class="lead">숙명여대 약학대학 바이브코딩 동아리 학생을 위한 개발 지원이에요. 내 저장소에 질문을 올리면 Claude가 하루 몇 차례 확인해 먼저 답하고, 필요하면 MedIT가 이어서 도와요.</p>
 <div class="cta"><a class="btn ask" href="#how">질문 올리러 가기</a><a class="btn ghost" href="#tools">도구 세팅부터 보기</a></div>
 <p class="note" id="repoNote">질문은 내 저장소 Issues에서 올려요. 먼저 GitHub 세팅 카드로 저장소를 등록해 주세요.</p>
 <p class="note"><a href="survey.html"><b>동아리 개발 목적과 첫 모임 설문 →</b></a></p><p class="note"><a href="setup.html"><b>개발 시작 전 GitHub 세팅 카드 7장 →</b></a></p><p class="note"><a href="issues.html"><b>질문·검토 이슈 등록 매뉴얼 →</b></a></p><p class="note"><a href="c04-lecture.html"><b>C04 바이브코딩 기초: 클릭 강의 →</b></a></p><p class="note"><a href="c04.html"><b>C04 바이브코딩 기초: 실습 키트 →</b></a></p><p class="note"><a href="devknow.html"><b>개발 지식: 서버·API·데이터베이스·로그인·배포를 약대 예시로 →</b></a></p><p class="note"><a href="books.html"><b>요즘 바이브코딩 책: 수준·출처 신뢰도 붙인 추천 목록 →</b></a></p><p class="note"><a href="builder.html"><b>앱 만들기 챗봇: 기획서·자료·앱 녹화로 만들고, AI가 다음 단계를 안내하고, 구현 점검 100점까지 자동으로 고치고, 게시 전 평가까지 (Claude·ChatGPT·Gemini 등 내 API 키) →</b></a></p><p class="note"><a href="downloads/medit-app-pattern.zip"><b>MedIT 앱 만들기 패턴 묶음 내려받기(지침·스킬·Claude API 스크립트) →</b></a></p><p class="note"><a href="downloads/medit-app-builder-skill.zip"><b>Claude 스킬만 내려받기 →</b></a></p>
@@ -140,7 +140,7 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <li><div><b>가입하고 저장소 등록하기</b><span><a href="#signup">GitHub 가입</a> 뒤 <a href="setup.html">GitHub 세팅 카드 7장</a>대로 내 저장소를 만들고 등록해요. 등록해야 Claude가 질문에 답해요.</span></div></li>
 <li><div><b>기초 따라 하기</b><span><a href="c04-lecture.html">C04 클릭 강의</a>로 바이브코딩 흐름을 한 번 익혀요. 영상 없이 글과 그림으로 봐요.</span></div></li>
 <li><div><b>앱 만들기 챗봇으로 내 앱 만들기</b><span><a href="builder.html">앱 만들기 챗봇</a>에서 기획서를 올리고 내 AI 키를 넣은 뒤 하고 싶은 말을 보내요. 키가 없으면 체험 모드로 먼저 봐요. 그다음은 화면의 "지금 할 일" 단추만 따라가면 돼요: 부족한 점 고치기 → 구현 점검 100점 → 반응형 → HTML 게시 → APK(선택).</span></div></li>
-<li><div><b>막히면 질문하기</b><span><a href="issues.html">이슈 등록 매뉴얼</a>대로 내 저장소 Issues에 올리면 Claude가 하루 5번 먼저 답해요. GitHub가 어려우면 <a href="#how">메일로 문의</a>해요.</span></div></li>
+<li><div><b>막히면 질문하기</b><span><a href="issues.html">이슈 등록 매뉴얼</a>대로 내 저장소 Issues에 올리면 Claude가 하루 몇 차례 확인해 먼저 답해요. GitHub가 어려우면 <a href="#how">메일로 문의</a>해요.</span></div></li>
 </ol>
 <p class="note">환자 정보, 이름·연락처 같은 개인정보, API 키는 질문이나 앱에 절대 넣지 않아요. 자세한 건 <a href="#rules">지켜 주세요</a>를 봐요.</p>
 </div></section>
@@ -281,7 +281,7 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 // 창구 저장소 주소가 정해지면 여기에 넣어요. 비어 있으면 '이용 방법'으로 안내해요.
 const REPO_URL = "";
 const feats = [
- ["Claude 1차 답변","하루 5번(10·13·16·19·22시) 원인과 해 볼 일을 단계별로 답해요."],
+ ["Claude 1차 답변","하루 몇 차례 원인과 해 볼 일을 단계별로 답해요."],
  ["결과 검토","결과 검토 신청에 사이트 주소를 적으면 PC·휴대폰 화면과 코드를 함께 보고 고칠 점을 정리해요."],
  ["담당자 연결","계정·데이터·연구 관련처럼 사람이 봐야 하는 질문은 MedIT가 이어서 답해요."],
  ["코드 수정 요청","원하면 요청대로 고친 수정안(PR)을 내 저장소에 올려 드려요. 확인하고 Merge하면 돼요."],
@@ -291,7 +291,7 @@ const steps = [
  ["GitHub 가입","이메일만 있으면 무료예요. 아이디를 동아리 담당자에게 알려 주세요."],
  ["저장소 등록","GitHub 세팅 카드대로 내 저장소를 만들고 hyunjeongshin83을 협업자로 초대해요."],
  ["질문 올리기","내 저장소 Issues → New issue → MedIT에 질문하기(또는 결과 검토 신청). 에러 메시지는 글자로 복사해 붙여요."],
- ["답변 받기","하루 5번 Claude 답변이 이슈 댓글로 달리고 알림 메일도 와요."],
+ ["답변 받기","하루 몇 차례 Claude 답변이 이슈 댓글로 달리고 알림 메일도 와요."],
  ["직접 고치고 닫기","체크리스트를 내 AI 도구로 고쳐 보고, 해결되면 Close issue를 눌러요."]
 ];
 const basics = [
@@ -401,7 +401,7 @@ if (REPO_URL) {
 }
 }
 </script>
-<script src="qbot.js?v=20261221c" defer></script>
+<script src="qbot.js?v=20261222a" defer></script>
 <script>/* PC에서 옆으로 숨은 메뉴를 보이게: 오른쪽 흐림 + › 단추 + 마우스 휠로 옆 이동 (Claude QA 2026-12-20) */(function(){var l=document.querySelector('.links');if(!l)return;var b=document.createElement('button');b.type='button';b.className='links-more';b.setAttribute('aria-label','메뉴 더 보기');b.textContent='›';l.after(b);function u(){var o=l.scrollWidth-l.clientWidth>4,m=o&&l.scrollWidth-l.clientWidth-l.scrollLeft>4;b.hidden=!o;b.textContent=m?'›':'‹';l.classList.toggle('has-more',m)}b.onclick=function(){if(l.scrollWidth-l.clientWidth-l.scrollLeft>4)l.scrollBy({left:Math.max(120,l.clientWidth*0.7),behavior:'smooth'});else l.scrollTo({left:0,behavior:'smooth'})};l.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);l.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&l.scrollWidth>l.clientWidth){var s0=l.scrollLeft;l.scrollLeft+=e.deltaY;if(l.scrollLeft!==s0)e.preventDefault()}},{passive:false});u()})();</script>
 </body>
 </html>
