@@ -158,6 +158,7 @@ const PROVIDERS = {
   xai: {name: 'Grok (xAI)', model: '', keyUrl: 'https://console.x.ai', hint: 'xai-로 시작해요', note: '', base: 'https://api.x.ai/v1'}
 };
 const KEYS = {state: 'medit-builder-v1', key: 'medit-builder-key'};
+try { sessionStorage.removeItem('medit-builder-gh'); } catch (e) {}
 const FIELDS = [
   ['who','누구를 위해','한 사람으로 좁히기'],
   ['problem','어떤 문제','한 문장'],
@@ -1405,7 +1406,9 @@ async function importCard(){
     try {
       const r = await fetch('https://raw.githubusercontent.com/' + m[1] + '/' + m[2] + '/HEAD/' + path.split('/').map(encodeURIComponent).join('/'));
       if (!r.ok) throw new Error(r.status === 404 ? '파일을 찾지 못했어요. 비공개 저장소이거나 경로가 달라요. 비공개면 코드를 붙여 넣어 주세요.' : '가져오지 못했어요(' + r.status + ').');
-      if (useImported(await r.text(), m[1] + '/' + m[2] + '/' + path)) c.remove();
+      const txt = await r.text(); let branch = 'main';
+      try { const ri2 = await fetch('https://api.github.com/repos/' + m[1] + '/' + m[2]); if (ri2.ok) branch = (await ri2.json()).default_branch || 'main'; } catch (e) {}
+      if (useImported(txt, m[1] + '/' + m[2] + '/' + path)) { st.gh = {owner: m[1], repo: m[2], branch, path}; st.base = st.html; save(); c.remove(); say('GitHub에 올릴 곳도 ' + m[1] + '/' + m[2] + ' (' + branch + ', ' + path + ')로 맞춰 두었어요.'); }
     } catch (e) { out.textContent = String(e.message || e); }
   }));
   row.appendChild(btn('게시 주소에서', async () => {
@@ -1429,6 +1432,80 @@ function takeHandoff(){
   if (h.ask) { const a = $('ask'); if (a) a.value = String(h.ask).slice(0, 2000); }
   return useImported(h.code, '개발자 테스트에서 가져온 코드');
 }
+
+// GitHub 파일 읽기(토큰이 있으면 토큰으로, 없으면 공개 저장소로). 없으면 null.
+async function ghRead(v, tok){
+  const path = v.path.split('/').map(encodeURIComponent).join('/');
+  if (tok) {
+    const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(v.owner)}/${encodeURIComponent(v.repo)}/contents/${path}?ref=${encodeURIComponent(v.branch)}`, {headers: {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}});
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error(r.status === 401 ? '토큰이 맞지 않거나 만료됐어요.' : r.status === 403 ? '토큰 권한이 부족해요.' : 'GitHub 오류 ' + r.status);
+    const j = await r.json(); const bin = atob(String(j.content || '').replace(/\n/g, ''));
+    return new TextDecoder().decode(Uint8Array.from(bin, ch => ch.charCodeAt(0)));
+  }
+  const r = await fetch(`https://raw.githubusercontent.com/${encodeURIComponent(v.owner)}/${encodeURIComponent(v.repo)}/${encodeURIComponent(v.branch)}/${path}`, {cache: 'no-store'});
+  if (r.status === 404) { if (st.base && st.imported && st.imported.startsWith(v.owner + '/' + v.repo + '/')) return st.base; throw new Error('공개 파일을 찾지 못했어요. 비공개 저장소면 토큰을 먼저 넣고 다시 눌러 주세요.'); }
+  if (!r.ok) throw new Error('GitHub 파일을 읽지 못했어요(' + r.status + ').');
+  return await r.text();
+}
+// 줄 단위 비교: 바뀐 줄과 앞뒤 2줄만 보여 줘요.
+function lineDiff(a, b){
+  const A = a.split('\n'), B = b.split('\n');
+  let s = 0; while (s < A.length && s < B.length && A[s] === B[s]) s++;
+  let ea = A.length - 1, eb = B.length - 1; while (ea >= s && eb >= s && A[ea] === B[eb]) { ea--; eb--; }
+  const X = A.slice(s, ea + 1), Y = B.slice(s, eb + 1), out = [];
+  if (X.length * Y.length > 4000000) { X.forEach((l, i) => out.push(['-', s + i + 1, l])); Y.forEach((l, i) => out.push(['+', s + i + 1, l])); return {ops: out, A, B, s}; }
+  const n = X.length, m = Y.length, T = Array.from({length: n + 1}, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) T[i][j] = X[i] === Y[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+  let i = 0, j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && X[i] === Y[j]) { out.push([' ', s + j + 1, Y[j]]); i++; j++; }
+    else if (j < m && (i >= n || T[i][j + 1] >= T[i + 1][j])) { out.push(['+', s + j + 1, Y[j]]); j++; }
+    else { out.push(['-', s + i + 1, X[i]]); i++; }
+  }
+  return {ops: out, A, B, s};
+}
+function diffView(oldText, newText, path, isNew){
+  const w = el('div'); w.style.cssText = 'margin:8px 0';
+  const d = lineDiff(oldText, newText); const add = d.ops.filter(o => o[0] === '+').length, del = d.ops.filter(o => o[0] === '-').length;
+  w.appendChild(el('p', null, (isNew ? path + ' 새 파일이에요. ' : path + ' 바뀐 곳: ') + '더한 줄 ' + add + '개, 지운 줄 ' + del + '개'));
+  const pre = el('pre'); pre.style.cssText = 'max-height:320px;overflow:auto;white-space:pre-wrap;word-break:break-all;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px';
+  const ctx = []; d.A.slice(Math.max(0, d.s - 2), d.s).forEach((l, k) => ctx.push([' ', Math.max(0, d.s - 2) + k + 1, l]));
+  const rows = ctx.concat(d.ops.filter(o => o[0] !== ' ' || true)).slice(0, 160);
+  rows.forEach(([op, n, l]) => { const sp = el('span', null, (op === ' ' ? '  ' : op + ' ') + String(n).padStart(4) + '  ' + l + '\n'); if (op === '+') sp.style.color = '#7fd7a2'; if (op === '-') { sp.style.color = '#ff9b9b'; sp.style.textDecoration = 'line-through'; } pre.appendChild(sp); });
+  if (d.ops.length > 160) pre.appendChild(el('span', null, '… 나머지 ' + (d.ops.length - 160) + '줄은 생략했어요.'));
+  w.appendChild(pre); return w;
+}
+// 지금 보고 있는 화면이 코드의 어디인지 찾아요.
+function screenLines(title){
+  const L = (st.html || '').split('\n'); const t = String(title || '').trim();
+  if (!t) return null;
+  const esc = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*');
+  const re = new RegExp('(data-screen=["\']' + esc + '["\']|>\\s*' + esc + '\\s*<)');
+  let at = L.findIndex(l => re.test(l)); if (at < 0) at = L.findIndex(l => l.includes(t)); if (at < 0) return null;
+  let from = at; for (let k = at; k >= Math.max(0, at - 12); k--) { if (/<(section|main|article|div)\b[^>]*(id|class|data-screen)=/i.test(L[k])) { from = k; break; } }
+  let to = Math.min(L.length - 1, at + 40); for (let k = at + 1; k <= Math.min(L.length - 1, at + 120); k++) { if (/<h[1-3]\b|data-screen=|<\/(section|main|article)>/i.test(L[k])) { to = k; break; } }
+  return {from: from + 1, to: to + 1, text: L.slice(from, to + 1).join('\n')};
+}
+function screenFixCard(){
+  if (!st.html) { say('먼저 앱을 만들거나 기존 코드를 불러와 주세요.'); return; }
+  const scr = curScreen || '', loc = screenLines(scr), file = (st.gh && st.gh.path) || 'index.html';
+  const c = card('지금 보는 화면 고치기', 'warn');
+  c.appendChild(el('p', null, '지금 화면: ' + (scr || '이름 없는 화면') + ' · 파일: ' + file + (loc ? ' · 코드 ' + loc.from + '~' + loc.to + '줄' : ' · 코드 위치를 찾지 못했어요(화면 제목이 코드에 없어요)')));
+  if (loc) { const det = el('details'); det.appendChild(el('summary', null, '이 화면 코드 보기')); const pre = el('pre'); pre.style.cssText = 'max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace'; pre.textContent = loc.text; det.appendChild(pre); c.appendChild(det); }
+  const l = el('label', null, '이 화면에서 바꿀 점'); l.htmlFor = 'scr_ask'; c.appendChild(l);
+  const ta = el('textarea'); ta.id = 'scr_ask'; ta.rows = 3; ta.placeholder = '예: 저장 버튼을 더 크게, 아래쪽 안내 글이 잘려요'; c.appendChild(ta);
+  c.appendChild(el('p', null, '화면 캡처를 아래 입력창에 붙여 두면(Ctrl+V·휴대폰은 사진 단추) 함께 보내요. 고친 뒤 결과 화면에서 확인하고, "바뀐 내용 보고 GitHub에 올리기"로 올려요.'));
+  const row = el('div', 'row');
+  row.appendChild(btn('이 화면만 고치기', async () => {
+    const want = ta.value.trim(); if (!want) { ta.focus(); return; }
+    const where = '지금 보고 있는 화면 "' + (scr || '이름 없는 화면') + '"' + (loc ? '(' + file + ' ' + loc.from + '~' + loc.to + '줄 근처)' : '') + '만 고쳐 줘. 다른 화면과 기능은 그대로 둬. 바꿀 점: ' + want;
+    say(where, 'me'); c.remove();
+    const ok = await run(capImgs.length ? 'capture' : 'fix', where);
+    if (ok !== false && st.gh && st.gh.repo) { const g = card('고친 화면을 확인했나요?', 'ok'); g.appendChild(el('p', null, '결과 화면에서 확인한 뒤 GitHub에 올려요. 올리기 전에 바뀐 줄을 먼저 보여 줘요.')); const r2 = el('div', 'row'); r2.appendChild(btn('바뀐 내용 보고 GitHub에 올리기', ghForm, true)); g.appendChild(r2); }
+  }, true));
+  c.appendChild(row);
+}
 function nextCard(){
   if (lastNext && lastNext.isConnected) lastNext.remove();
   const c = card('다음에 할 일을 하나 고르세요', 'ok'); lastNext = c;
@@ -1438,6 +1515,8 @@ function nextCard(){
   row.appendChild(btn('한 가지 고치기', pre('')));
   row.appendChild(btn('기획서 올리기·고치기', specCard));
   row.appendChild(btn('기존 코드 불러오기', importCard));
+  row.appendChild(btn('지금 보는 화면 고치기', screenFixCard));
+  if (st.gh && st.gh.repo) row.appendChild(btn('바뀐 내용 보고 GitHub에 올리기', ghForm));
   row.appendChild(btn('화면 넘기며 메모하기', noteBox));
   row.appendChild(btn('구현 점검', checkCard));
   row.appendChild(btn('AI로 부족한 점 찾기', () => analyze(true)));
@@ -1546,7 +1625,7 @@ function githubCard(){
 function ghForm(){
   const c = card('방법 2. 여기서 바로 반영하기', 'warn'); c.classList.add('gh');
   c.appendChild(el('p', null, '저장소 하나에만 쓰는 "fine-grained 토큰"이 필요해요. GitHub → Settings → Developer settings → Fine-grained tokens에서 이 저장소만 고르고, 권한은 Contents: Read and write(안드로이드 APK까지 만들려면 Workflows: Read and write와 빌드 확인용 Actions: Read-only도), 만료는 7일로 만들어요.'));
-  c.appendChild(el('p', null, '토큰은 이 탭에만 잠깐 저장되고 탭을 닫으면 지워져요. MedIT로 보내지 않아요. 공용 컴퓨터에서는 쓰고 나서 GitHub에서 토큰을 지워 주세요.'));
+  c.appendChild(el('p', null, '토큰은 MedIT로 보내지 않아요. 공용 컴퓨터에서는 쓰고 나서 GitHub에서 토큰을 지워 주세요.'));
   const g = st.gh || {};
   const f = {};
   [['owner','GitHub 아이디', g.owner || ''],['repo','저장소 이름', g.repo || ''],['branch','브랜치', g.branch || 'main'],['path','파일 경로', g.path || 'index.html']].forEach(([k, label, v]) => {
@@ -1555,19 +1634,19 @@ function ghForm(){
   });
   const l = el('label', null, '토큰'); l.htmlFor = 'gh_token'; c.appendChild(l);
   const t = el('input'); t.id = 'gh_token'; t.type = 'password'; t.autocomplete = 'off'; t.placeholder = 'github_pat_로 시작해요';
-  try { t.value = sessionStorage.getItem('medit-builder-gh') || ''; } catch(e) {}
   c.appendChild(t);
-  const out = el('p'); 
+  c.appendChild(el('p', null, '토큰은 이 칸에만 있고 어디에도 저장하지 않아요. 반영이 끝나면 칸을 비워요.'));
+  const out = el('p'); const diffBox = el('div'); c.appendChild(diffBox);
   const row = el('div', 'row');
-  row.appendChild(btn('지금 버전 GitHub에 반영', async e => {
+  const commitBtn = btn('확인했어요, GitHub에 반영', async e => {
     const b = e.currentTarget;
     const v = {}; for (const k in f) v[k] = f[k].value.trim();
     const tok = t.value.trim();
     if (!st.html) { out.textContent = '먼저 앱을 만들어 주세요.'; return; }
     if (!v.owner || !v.repo || !tok) { out.textContent = '아이디, 저장소, 토큰을 채워 주세요.'; return; }
     if (!/^[\w.-]+$/.test(v.owner) || !/^[\w.-]+$/.test(v.repo) || /(^|\/)\.\.(\/|$)/.test(v.path)) { out.textContent = '아이디·저장소·경로에 쓸 수 없는 글자가 있어요.'; return; }
-    try { sessionStorage.setItem('medit-builder-gh', tok); } catch(err) {}
     st.gh = {owner: v.owner, repo: v.repo, branch: v.branch, path: v.path}; save();
+    if (st.ghSeen !== st.html) { out.textContent = '먼저 "바뀐 내용 보기"로 올릴 내용을 확인해 주세요.'; commitBtn.hidden = true; return; }
     b.disabled = true; out.textContent = '반영하는 중…';
     try {
       const r = await ghCommit(v, tok);
@@ -1576,11 +1655,28 @@ function ghForm(){
       out.appendChild(document.createTextNode(' · Pages를 켜 두었다면 1~2분 뒤 '));
       const p = el('a', null, r.pages); p.href = r.pages; p.target = '_blank'; p.rel = 'noopener'; out.appendChild(p);
       out.appendChild(document.createTextNode(' 에서 보여요.'));
-      st.log.push({at: new Date().toLocaleString('ko-KR'), ask: 'GitHub 반영', result: r.commit, check: ''}); save();
+      st.log.push({at: new Date().toLocaleString('ko-KR'), ask: 'GitHub 반영', result: r.commit, check: ''}); st.base = st.html; st.ghSeen = ''; save();
+      t.value = ''; commitBtn.hidden = true; diffBox.replaceChildren();
     } catch (err) { out.textContent = String(err.message || err); }
     finally { b.disabled = false; }
+  }, true);
+  commitBtn.hidden = true;
+  row.appendChild(btn('바뀐 내용 보기', async () => {
+    const v = {}; for (const k in f) v[k] = f[k].value.trim();
+    const tok = t.value.trim();
+    if (!st.html) { out.textContent = '먼저 앱을 만들어 주세요.'; return; }
+    if (!v.owner || !v.repo) { out.textContent = '아이디와 저장소를 채워 주세요.'; return; }
+    if (!/^[\w.-]+$/.test(v.owner) || !/^[\w.-]+$/.test(v.repo) || /(^|\/)\.\.(\/|$)/.test(v.path)) { out.textContent = '아이디·저장소·경로에 쓸 수 없는 글자가 있어요.'; return; }
+    out.textContent = 'GitHub의 지금 파일과 맞춰 보는 중…';
+    let remote = null;
+    try { remote = await ghRead(v, tok); } catch (err) { out.textContent = String(err.message || err); return; }
+    diffBox.replaceChildren(diffView(remote == null ? '' : remote, st.html, v.path, remote == null));
+    st.ghSeen = st.html; commitBtn.hidden = false;
+    out.textContent = remote === st.html ? 'GitHub 파일과 같아요. 올릴 변경이 없어요.' : '위가 GitHub에 올라갈 변경이에요. 맞으면 토큰을 넣고 "확인했어요, GitHub에 반영"을 눌러요.';
+    if (remote === st.html) commitBtn.hidden = true;
   }, true));
-  row.appendChild(btn('토큰 지우기', () => { t.value = ''; try { sessionStorage.removeItem('medit-builder-gh'); } catch(e) {} out.textContent = '이 탭에서 토큰을 지웠어요.'; }));
+  row.appendChild(commitBtn);
+  row.appendChild(btn('토큰 지우기', () => { t.value = ''; try { sessionStorage.removeItem('medit-builder-gh'); } catch(e) {} out.textContent = '토큰 칸을 비웠어요.'; }));
   c.appendChild(row); c.appendChild(out);
 }
 
@@ -1698,10 +1794,10 @@ function androidCard(){
   [['appName', '앱 이름 (홈 화면에 보이는 이름)', g.appName || (st.html.match(/<title>([^<]{1,30})/i) || [])[1] || ''], ['appId', '앱 ID (영어 소문자, 점으로 구분)', g.appId || ('com.medit.' + String(g.repo || 'myapp').toLowerCase().replace(/[^a-z0-9]/g, ''))], ['owner', 'GitHub 아이디', g.owner || ''], ['repo', '저장소 이름', g.repo || ''], ['branch', '브랜치', g.branch || 'main']].forEach(([k, label, v]) => {
     const l = el('label', null, label); l.htmlFor = 'and_' + k; c.appendChild(l); const i = el('input'); i.id = 'and_' + k; i.value = v; i.autocomplete = 'off'; f[k] = i; c.appendChild(i);
   });
-  c.appendChild(el('p', null, '토큰 만드는 법: GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token. 저장소는 이 저장소 하나만, 권한은 Contents와 Workflows를 Read and write로, Actions는 Read-only로(빌드 끝났는지 보기용), 만료는 7일로 해요. 토큰은 이 탭에만 잠깐 두고 MedIT로 보내지 않아요.'));
+  c.appendChild(el('p', null, '토큰 만드는 법: GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token. 저장소는 이 저장소 하나만, 권한은 Contents와 Workflows를 Read and write로, Actions는 Read-only로(빌드 끝났는지 보기용), 만료는 7일로 해요. 토큰은 이 칸에만 두고 어디에도 저장하지 않으며 MedIT로 보내지 않아요.'));
   { const pl = el('p'); const a = el('a', null, '토큰 만드는 화면 열기'); a.href = 'https://github.com/settings/personal-access-tokens/new'; a.target = '_blank'; a.rel = 'noopener'; pl.appendChild(a); c.appendChild(pl); }
   const tl = el('label', null, '토큰 (Contents·Workflows는 Read and write, Actions는 Read-only, 이 저장소만)'); tl.htmlFor = 'and_tok'; c.appendChild(tl);
-  const t = el('input'); t.id = 'and_tok'; t.type = 'password'; t.autocomplete = 'off'; try { t.value = sessionStorage.getItem('medit-builder-gh') || ''; } catch (e) {} c.appendChild(t);
+  const t = el('input'); t.id = 'and_tok'; t.type = 'password'; t.autocomplete = 'off'; c.appendChild(t);
   const out = el('p');
   const r = el('div', 'row');
   r.appendChild(btn('빌드 환경 자동으로 보내기', async e => {
@@ -1709,7 +1805,7 @@ function androidCard(){
     if (!v.owner || !v.repo || !tok || !v.appName) { out.textContent = '앱 이름, 아이디, 저장소, 토큰을 채워 주세요.'; return; }
     if (!/^[\w.-]+$/.test(v.owner) || !/^[\w.-]+$/.test(v.repo)) { out.textContent = '아이디·저장소에 쓸 수 없는 글자가 있어요.'; return; }
     if (!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(v.appId)) { out.textContent = '앱 ID는 com.medit.myapp처럼 영어 소문자와 점으로 써 주세요.'; return; }
-    try { sessionStorage.setItem('medit-builder-gh', tok); } catch (x) {}
+    
     st.gh = Object.assign({}, st.gh || {}, {owner: v.owner, repo: v.repo, branch: v.branch, path: (st.gh && st.gh.path) || 'index.html', appName: v.appName, appId: v.appId}); save();
     b.disabled = true; out.textContent = '보내는 중… (파일 3개)';
     try {
@@ -1823,6 +1919,7 @@ $('capIn').addEventListener('change', async e => { const f = [...e.target.files]
 $('ask').addEventListener('paste', async e => { const f = [...(e.clipboardData && e.clipboardData.items || [])].filter(x => x.type.startsWith('image/')).map(x => x.getAsFile()); if (f.length) { e.preventDefault(); await addCaps(f); } });
 $('ask').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('send').click(); } });
 $('noteBtn').addEventListener('click', noteBox);
+{ const fb = el('button', 'b', '이 화면 고치기'); fb.type = 'button'; fb.id = 'scrFixBtn'; fb.addEventListener('click', screenFixCard); $('noteBtn').after(fb); }
 $('iconBtn').addEventListener('click', iconCard);
 $('photoBtn').addEventListener('click', photoCard);
 $('pubBtn').addEventListener('click', publishCard);
