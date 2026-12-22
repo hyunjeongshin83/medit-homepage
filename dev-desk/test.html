@@ -108,7 +108,7 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <div class="links scroll"><a href="#send">보내기</a><a href="#preview">화면 보기</a><a href="#where">어디로 가나요</a><a href="issues.html">이슈 매뉴얼</a><a href="setup.html">세팅 카드</a></div></div></nav>
 <header class="band hero" id="top"><div class="wrap" style="display:block">
 <h1>개발자 테스트: 고칠 곳과 코드 보내기</h1>
-<p class="lead">고칠 곳과 코드를 넣고, 화면을 바로 본 뒤, 내 저장소 이슈로 보내요. 보낸 이슈에 창구 챗봇이 답하고, 원하면 고친 PR까지 와요.</p>
+<p class="lead">고칠 곳과 코드를 넣고, 화면을 바로 본 뒤, 내 저장소 이슈로 보내요. 보낸 이슈에 창구 챗봇이 답하고, 원하면 고친 PR까지 와요. 바로 고치며 보고 싶으면 「앱 만들기 챗봇에서 이어서 고치기」를 눌러요.</p>
 <p class="note">환자정보·개인정보·비밀번호·API 키·.env 내용은 넣지 마세요. 이 화면은 입력한 글을 어디에도 저장하지 않아요(저장소 주소만 이 기기에 기억해요).</p>
 </div></header>
 <section class="band" id="send"><div class="wrap"><h2>1. 고칠 곳과 코드 넣기</h2>
@@ -129,6 +129,8 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <label><input type="radio" name="t-help" value="답만" checked> 답만</label>
 <label><input type="radio" name="t-help" value="수정안(PR)까지"> 수정안(PR)까지</label></fieldset>
 <div class="row"><button class="btn ghost" type="button" id="t-show">화면 보기</button><button class="btn" type="button" id="t-send">GitHub 이슈로 보내기</button><button class="btn ghost" type="button" id="t-copy">내용 복사</button></div>
+<div class="row"><button class="btn" type="button" id="t-builder">앱 만들기 챗봇에서 이어서 고치기</button></div>
+<p class="note">챗봇에서 이어서 하면: 붙여 넣은 코드가 결과 화면에 그려지고 → 기획서를 올려 고칠 수 있고 → 화면을 넘기며 화면별 메모를 남기고 → AI가 코드를 읽어 부족한 점과 더할 기능을 카드로 제안해요. 카드의 「이걸로 고치기」를 누르면 그 코드에 더해져요. 내 AI 키로 하고, 키가 없으면 체험 모드로 흐름을 볼 수 있어요.</p>
 <p class="note" id="t-msg" role="status" aria-live="polite"></p>
 </form></div></section>
 <section class="band alt" id="preview"><div class="wrap"><h2>2. 화면 보기</h2>
@@ -209,6 +211,14 @@ $("t-send").addEventListener("click",async()=>{
   msg.textContent=(long?(copied?"코드가 길어서 내용을 복사해 두었어요. 열린 화면의 「무엇이 안 되나요?」 칸을 비우고 붙여 넣어 주세요. ":"코드가 길어 주소에 다 못 넣었어요. 「내용 복사」를 눌러 열린 화면에 붙여 넣어 주세요. "):"")+
     (w===null?"새 창이 막혔어요. 이 주소를 눌러 주세요: ":"GitHub 새 이슈 화면을 열었어요("+r+"). 내용을 확인하고 Submit new issue를 눌러야 올라가요.");
   if(w===null){ const a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener"; a.textContent="GitHub 새 이슈 열기"; msg.appendChild(a); }
+});
+$("t-builder").addEventListener("click",()=>{
+  const code=$("t-code").value.trim();
+  if(!code){ msg.textContent="코드를 붙여 넣어 주세요. 코드가 없으면 챗봇에서 기획서부터 시작해도 돼요."; $("t-code").focus(); return; }
+  if(SECRET.test(code)){ msg.textContent="API 키나 비밀번호처럼 보이는 글자가 있어요. 지우고 다시 눌러 주세요."; return; }
+  const ask=[$("t-title").value.trim(),$("t-what").value.trim()].filter(Boolean).join(": ");
+  try{ localStorage.setItem("medit-builder-import",JSON.stringify({code,ask,at:Date.now()})); }catch(e){ msg.textContent="이 브라우저에서 코드를 넘기지 못했어요. 챗봇의 「기존 코드 불러오기」에 직접 붙여 넣어 주세요."; return; }
+  location.href="builder.html";
 });
 $("t-copy").addEventListener("click",async()=>{
   const t="[MedIT 질문] "+$("t-title").value.trim()+"\n\n"+body()+($("t-where").value.trim()?"\n\n어느 파일·화면: "+$("t-where").value.trim():"")+($("t-url").value.trim()?"\n결과 화면 주소: "+$("t-url").value.trim():"")+"\n원하는 도움: "+help();
