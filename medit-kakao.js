@@ -81,7 +81,7 @@
     btn.setAttribute('aria-haspopup', 'true');
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', 'mk-menu');
-    btn.setAttribute('aria-label', T.btnAria);
+    btn.setAttribute('aria-label', T.label + ' · ' + T.btnAria); // 보이는 글을 이름 앞에(WCAG 2.5.3)
     btn.title = T.btnTitle;
     btn.innerHTML = ICON_CHAT + '<span></span>';
     btn.lastChild.textContent = T.label;
