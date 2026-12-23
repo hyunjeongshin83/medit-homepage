@@ -1,14 +1,13 @@
-/* 개발 창구 글씨체: 숙명눈꽃체(한글 제목) + 세 학교 글꼴 느낌을 무료 글꼴로 섞음 + 본고딕(한글 본문)
+/* 개발 창구 글씨체: 컴퓨터 글씨체(제목) + 세 학교 글꼴 느낌을 무료 글꼴로 섞음 + 본고딕(한글 본문)
    - 스탠포드: Source Serif 4(큰 제목)·Source Sans 3(본문) — 스탠포드 공식 글꼴 그대로(Google Fonts, OFL)
    - 하버드: Benton Sans(유료)의 자리 → Libre Franklin(단추·메뉴·작은 제목·번호)
    - 프린스턴: Princeton Monticello(유료)의 자리 → Libre Baskerville(소개 문장·인용)
    학교 로고·이름·워드마크는 쓰지 않아요.
-   숙명눈꽃체(SMUSnowflake-Bold.ttf)는 숙명여자대학교 원본 파일을 고치지 않고 그대로 넣었어요(fonts/LICENSE-SMUSnowflake.txt).
-   사이트 이름·MedIT 로고·슬로건은 숙명눈꽃체를 쓰지 않아요(글꼴 사용 조건). */
-@font-face{font-family:"SMUSnowflake";src:url("fonts/SMUSnowflake-Bold.ttf") format("truetype");font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7A3}
-:root{--f-label:"Libre Franklin","Noto Sans KR","Apple SD Gothic Neo",sans-serif;--f-quote:"Libre Baskerville","Noto Serif KR",serif;--f-head:"Source Serif 4","SMUSnowflake","Noto Serif KR",serif;--f-body:"Source Sans 3","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-brand:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+   제목: IBM Plex Mono(영문·숫자) + 나눔고딕코딩(한글) — 글자 폭이 같은 타자기·코딩 글씨체(둘 다 OFL, Google Fonts). 2026-12-24 대표님 요청으로 숙명눈꽃체에서 바꿈.
+   사이트 이름·MedIT 로고는 본고딕 그대로예요. */
+:root{--f-label:"Libre Franklin","Noto Sans KR","Apple SD Gothic Neo",sans-serif;--f-quote:"Libre Baskerville","Noto Serif KR",serif;--f-head:"IBM Plex Mono","Nanum Gothic Coding",ui-monospace,Menlo,Consolas,monospace;--f-body:"Source Sans 3","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-brand:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
 body{font-family:var(--f-body);word-break:keep-all;overflow-wrap:break-word}
-h1,h2,h3,h4{font-family:var(--f-head);font-weight:700;letter-spacing:0;line-height:1.22}
+h1,h2,h3,h4{font-family:var(--f-head);font-weight:700;letter-spacing:0;word-spacing:-.25em;line-height:1.22}
 .brand,nav .brand,footer.band,.mock{font-family:var(--f-brand)}
 code,pre,kbd,samp{font-family:ui-monospace,Menlo,Consolas,monospace}
 input,textarea,select{font-family:var(--f-body)}
@@ -22,3 +21,13 @@ section.band>.wrap>h2,section.band>.wrap>.lead,.card>h3,.card>.sub{text-align:ce
 section.band>.wrap>.lead{margin-left:auto;margin-right:auto}
 .cta{justify-content:center}
 ol,ul,table,form,pre,details,fieldset,.mock{text-align:left}
+/* 글씨 크기 조금 키움 (2026-12-24, QA 툴로 휴대폰 390·768·PC 1366 너비 확인)
+   제목 약 12%, 본문 1px. 휴대폰 첫 화면 링크는 누르는 영역 44px. */
+html h1{font-size:clamp(36px,6.2vw,58px);line-height:1.18}
+html h2{font-size:clamp(29px,4vw,42px);line-height:1.22}
+html h3{font-size:21px;line-height:1.3}
+html body{font-size:17px}
+html .lead{font-size:19px}
+header.hero p>a{display:inline-block;padding:12px 0}
+nav .brand{display:inline-flex;align-items:center;min-height:44px}
+nav .links a{min-width:44px;text-align:center}
