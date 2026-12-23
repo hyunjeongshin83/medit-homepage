@@ -14,6 +14,8 @@
   var KEY_BUILDER = 'medit-builder-key-claude';
   var KEY_TAB_G = 'medit-qbot-key-gemini', KEY_BUILDER_G = 'medit-builder-key-gemini';
   var GEMINI_MODEL = 'gemini-flash-latest';
+  // 시범 기간(1월 초 정식 시작 전): 등록 없이 개발 창구 공개 저장소에 [시범 질문] 이슈로 받아요. 정식 시작하면 false로 바꿔요.
+  var TRIAL = true, TRIAL_REPO = 'hyunjeongshin83/medit-homepage';
   var TEXT_EXT = ['.html', '.htm', '.css', '.js', '.jsx', '.ts', '.tsx', '.vue', '.py', '.dart', '.kt', '.java', '.swift', '.json', '.md', '.yml', '.yaml', '.toml', '.txt', '.sql', '.xml', '.csv', '.tsv', '.svg', '.ipynb', '.gradle', '.kts', '.r', '.c', '.h', '.cpp'];
   var IMG_TYPE = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
   var ACCEPT = TEXT_EXT.join(',') + ',image/png,image/jpeg,image/gif,image/webp';
@@ -32,6 +34,8 @@
     repoBad: 'Please check the address. Example: https://github.com/my-id/my-repo',
     pii: 'This looks like it may include personal details or a key. Please remove it first.',
     repoGo: 'Open',
+    trialGo: 'Send as a trial question (no sign-up)', ownGo: 'Send to my repository',
+    trialNote: 'Trial period: you can post without registering. The question goes to the dev desk\'s public repository, so anyone can see it. Your GitHub ID is all that shows.',
     attach: 'Attach a file', attachTip: 'Attach files to fix (code, text, CSV, images). Type what to change and press Send.',
     fixDefault: 'Please review this file and fix what is wrong.', fixing: 'Claude is fixing your files with your key…',
     fixDone: 'Fixed files are ready. Check them before using them.', fixNone: 'Claude did not change any file.',
@@ -53,6 +57,8 @@
     repoBad: '주소를 확인해 주세요. 예: https://github.com/my-id/my-repo',
     pii: '개인정보나 키가 들어 있는 것 같아요. 지우고 다시 적어 주세요.',
     repoGo: '열기',
+    trialGo: '시범 질문으로 보내기 (등록 없이)', ownGo: '내 저장소로 보내기',
+    trialNote: '지금은 시범 기간이라 등록 없이 올려도 돼요. 질문은 개발 창구 공개 저장소에 올라가서 누구나 볼 수 있고, GitHub 아이디만 남아요.',
     attach: '파일 첨부', attachTip: '고칠 파일(코드·글·CSV·그림)을 첨부하고, 무엇을 바꿀지 적어 보내기를 눌러요.',
     fixDefault: '이 파일을 살펴보고 잘못된 곳을 고쳐 주세요.', fixing: '내 키로 Claude가 파일을 고치고 있어요…',
     fixDone: '고친 파일이 준비됐어요. 쓰기 전에 꼭 확인해 주세요.', fixNone: 'Claude가 바꾼 파일이 없어요.',
@@ -66,14 +72,14 @@
   // 자주 묻는 질문: [찾는 말들, 한국어 답, 영어 답]. 링크는 사이트 안 상대 주소만 써요.
   var FAQ = [
     [['어디', '올려', '올리', '질문하', '이슈', 'issue', 'where', 'post', 'ask', 'new issue'],
-     '내 저장소의 <b>Issues → New issue → MedIT에 질문하기</b>로 올려요. 제목의 [MedIT 질문]은 지우지 마세요. <a href="issues.html#quick">바로 질문하기</a>에 저장소 주소를 넣으면 양식이 바로 열려요.',
-     'In your own repository: <b>Issues → New issue → "MedIT에 질문하기"</b>. Keep the [MedIT 질문] title prefix. The <a href="issues.html#quick">quick-ask box</a> opens the form for you.'],
+     '지금은 시범 기간(1월 초 정식 시작 전)이라 등록 없이 <a href="issues.html#trial">시범 질문</a>으로 올려도 돼요. 등록을 마친 뒤에는 내 저장소의 <b>Issues → New issue → MedIT에 질문하기</b>로 올려요. 제목의 [MedIT 질문]은 지우지 마세요. <a href="issues.html#quick">바로 질문하기</a>에 저장소 주소를 넣으면 양식이 바로 열려요.',
+     'During the trial period (until the club starts in early January) you can post a <a href="issues.html#trial">trial question</a> without registering. After you register, use your own repository: <b>Issues → New issue → "MedIT에 질문하기"</b>. Keep the [MedIT 질문] title prefix. The <a href="issues.html#quick">quick-ask box</a> opens the form for you.'],
     [['언제', '시간', '몇 시', '몇시', '빨리', '답이 와', '답변', 'when', 'time', 'how long', 'schedule'],
      '창구는 <b>하루 몇 차례</b> 쌓인 질문에 한꺼번에 답해요. 답은 이슈 댓글로 달리고 알림 메일도 와요.',
      'The desk answers <b>several times a day</b>. Answers arrive as issue comments with an email notice.'],
     [['등록', '세팅', '협업자', 'collaborator', 'invite', '초대', 'register', 'setup', 'set up', '양식 파일', 'template'],
-     '<a href="setup.html">GitHub 세팅 카드</a>대로 내 저장소를 만들고 <b>hyunjeongshin83</b>을 협업자(Collaborator)로 초대해요. 그다음 질문·검토 양식 파일 두 개를 <code>.github/ISSUE_TEMPLATE/</code>에 넣고, 세팅 카드 끝의 등록 메일을 보내요. MedIT가 저장소를 창구에 등록하면 그때부터 답이 달려요.',
-     'Follow the <a href="setup.html">GitHub setup cards</a>: create your repository, invite <b>hyunjeongshin83</b> as a collaborator, add the two form files to <code>.github/ISSUE_TEMPLATE/</code>, and send the registration email at the end of the cards. Answers start once MedIT registers your repository.'],
+     '<a href="setup.html">GitHub 세팅 카드</a>대로 내 저장소를 만들고 <b>hyunjeongshin83</b>을 협업자(Collaborator)로 초대해요. 그다음 질문·검토 양식 파일 두 개를 <code>.github/ISSUE_TEMPLATE/</code>에 넣고, 세팅 카드 끝의 등록 메일을 보내요. MedIT가 저장소를 창구에 등록하면 그때부터 답이 달려요. 1월 초 정식 시작 전 시범 기간에는 등록하지 않고 <a href="issues.html#trial">시범 질문</a>으로 물어봐도 돼요.',
+     'Follow the <a href="setup.html">GitHub setup cards</a>: create your repository, invite <b>hyunjeongshin83</b> as a collaborator, add the two form files to <code>.github/ISSUE_TEMPLATE/</code>, and send the registration email at the end of the cards. Answers start once MedIT registers your repository. Until the club starts in early January you can skip registration and post a <a href="issues.html#trial">trial question</a>.'],
     [['검토', '결과', '리뷰', 'review', 'result', '화면', '캡처', 'screenshot', '사이트 주소'],
      '다 만든 뒤에는 <b>MedIT에 결과 검토 신청</b> 이슈를 써요. 게시한 사이트 주소를 적으면 PC·휴대폰 화면과 코드를 함께 보고 오류·보안·고칠 점을 정리해요. 로그인해야 보이는 화면은 캡처를 끌어다 놓아요.',
      'When you are done, open a <b>"MedIT에 결과 검토 신청"</b> issue. Add your site address and Claude checks the PC and phone screens with your code. Drag in screenshots for screens behind a login.'],
@@ -130,7 +136,7 @@
   }
   // 개인정보·키처럼 보이면 보내지 않아요
   function risky(s) {
-    return /sk-ant-|sk-[a-z0-9]{10,}|ghp_|github_pat_|AIza[0-9A-Za-z_-]{10,}|\b01[016789]-?\d{3,4}-?\d{4}\b|\b\d{6}-?[1-4]\d{6}\b/.test(s);
+    return /sk-ant-|(?<![\w-])sk-(?=[\w-]*\d)[\w-]{32,}|ghp_|github_pat_|AIza[0-9A-Za-z_-]{10,}|\b01[016789]-?\d{3,4}-?\d{4}\b|\b\d{6}-?[1-4]\d{6}\b/.test(s);
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
 
@@ -429,9 +435,24 @@
     if (extra) Object.keys(extra).forEach(function (k) { if (extra[k]) url += '&' + k + '=' + encodeURIComponent(String(extra[k]).slice(0, 1500)); });
     window.open(url, '_blank', 'noopener');
   }
+  function openTrial(q, extra) {
+    var more = extra ? Object.keys(extra).map(function (k) { return extra[k]; }).filter(Boolean).join('\n\n') : '';
+    var url = 'https://github.com/' + TRIAL_REPO + '/issues/new?template=viberx-trial.yml&title=' + encodeURIComponent('[시범 질문] ' + q.slice(0, 60)) + '&question=' + encodeURIComponent(q.slice(0, 1500));
+    if (more) url += '&code=' + encodeURIComponent(more.slice(0, 1500));
+    window.open(url, '_blank', 'noopener');
+  }
   function toIssue(q, extra) {
+    if (risky(q) || (extra && risky(Object.keys(extra).map(function (k) { return extra[k]; }).join(' ')))) { add(esc(T.pii)); return; }
     var saved = ''; try { saved = localStorage.getItem('medit_repo') || ''; } catch (e) {}
+    if (TRIAL) {
+      add(esc(T.trialNote));
+      actions([[T.trialGo, function () { openTrial(q, extra); }], [T.ownGo, function () { if (saved) openIssue(saved, q, extra); else askRepo(q, extra); }]]);
+      return;
+    }
     if (saved) { openIssue(saved, q, extra); return; }
+    askRepo(q, extra);
+  }
+  function askRepo(q, extra) {
     add(esc(T.repoAsk));
     var f = document.createElement('form'); f.className = 'acts'; f.style.display = 'flex'; f.style.width = '100%'; f.style.gap = '6px';
     f.innerHTML = '<input type="text" inputmode="url" autocomplete="off" aria-label="repository" placeholder="https://github.com/my-id/my-repo" style="flex:1;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid #2c2c38;background:#0b0b0e;color:#eef0f5;font-size:16px"><button type="submit">' + esc(T.repoGo) + '</button>';
