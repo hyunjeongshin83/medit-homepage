@@ -80,8 +80,14 @@
       var b = body();
       if (RISKY.test(b)) { out.textContent = '키·비밀번호·전화번호·주민번호처럼 보이는 글자가 있어요. 지우고 다시 눌러 주세요.'; out.className = 'msg bad'; return; }
       var title = PREFIX + what.split('\n')[0].slice(0, 60);
-      var url = 'https://github.com/' + repo + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(b);
-      if (url.length > MAX_URL) url = 'https://github.com/' + repo + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(b.slice(0, 2500) + '\n\n(내용이 길어 줄였어요. 오류 문구는 이슈에 붙여 넣어 주세요.)');
+      var head = 'https://github.com/' + repo + '/issues/new?title=' + encodeURIComponent(title) + '&body=';
+      var url = head + encodeURIComponent(b);
+      if (url.length > MAX_URL) {
+        // 한글은 주소로 바꾸면 9배까지 길어져요. 바꾼 뒤 길이가 한도 안에 들 때까지 줄여요.
+        var note = '\n\n(내용이 길어 줄였어요. 나머지는 이슈에 붙여 넣어 주세요.)', lo = 0, hi = b.length;
+        while (lo < hi) { var mid = Math.ceil((lo + hi) / 2); if ((head + encodeURIComponent(b.slice(0, mid) + note)).length <= MAX_URL) lo = mid; else hi = mid - 1; }
+        url = head + encodeURIComponent(b.slice(0, lo) + note);
+      }
       window.open(url, '_blank', 'noopener');
       out.textContent = 'GitHub 새 이슈 화면을 열었어요. 내용을 확인하고 Submit new issue(또는 Create)를 눌러요.'; out.className = 'msg';
     });
