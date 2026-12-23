@@ -41,7 +41,7 @@ header a svg.i,header button svg.i{color:var(--blue)}
 .pw button{flex-shrink:0;width:46px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .pw button svg.i{width:20px;height:20px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-button.b{font:inherit;font-size:14px;border-radius:999px;padding:9px 14px;min-height:40px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);cursor:pointer}
+button.b{font:inherit;font-size:14px;border-radius:999px;padding:9px 14px;min-height:44px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);cursor:pointer}
 button.b:hover{border-color:var(--blue)}
 button.b.p{background:var(--bur);border-color:var(--bur);color:#fff;font-weight:700}
 button.b.p:hover{filter:brightness(1.18)}
@@ -53,7 +53,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .pv{display:flex;flex-direction:column;height:100%}
 .pvbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .pvbar b{margin-right:auto;color:#fff}
-.seg button{font:inherit;font-size:13px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);padding:6px 10px;cursor:pointer}
+.seg button{font:inherit;font-size:13px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);padding:6px 10px;min-height:44px;min-width:44px;cursor:pointer}
 .seg button:first-child{border-radius:999px 0 0 999px}.seg button:last-child{border-radius:0 999px 999px 0}
 .seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .stage{flex:1;display:flex;justify-content:center;align-items:flex-start;background:#0e0e13;overflow:auto;padding:12px}
@@ -93,7 +93,8 @@ header #jump{display:none;background:var(--blue);color:#fff;border-color:var(--b
 @media (prefers-reduced-motion:reduce){.dots::after{animation:none}}
 
 /* Claude QA 2026-12-20: 휴대폰에서 입력칸 16px(아이폰 확대 막기) · 위 단추 눌림 높이 44px */
-@media (max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([readonly]),select,textarea:not([readonly]){font-size:16px}header a,header button{min-height:44px}}
+@media (max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([readonly]),select,textarea:not([readonly]){font-size:16px}
+select{min-height:44px}summary{padding:11px 0;cursor:pointer}label:has(>input[type=checkbox]){min-height:44px;display:inline-flex;align-items:center;gap:6px}header a,header button{min-height:44px}}
 </style>
 </head>
 <body>
