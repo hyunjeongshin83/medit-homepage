@@ -1005,6 +1005,17 @@ a.logo{display:inline-flex;align-items:center;min-height:44px}
 @media (max-width:600px){#mk-wrap,.mc-fab,#tog.stog{transition:opacity .25s,transform .25s}body:not(.past-hero) #mk-wrap,body:not(.past-hero) .mc-fab,body:not(.past-hero) #tog.stog{opacity:0;transform:translateY(12px);pointer-events:none}}
 /* 제목·문단 줄바꿈을 고르게 (지원 안 하는 브라우저는 그대로) */
 h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+
+/* 2026-12-24 대표님 요청: 긴 법령·데모 설명은 "자세히 보기"로 접기(글은 그대로, 접기만) */
+details.fold{max-width:1200px;margin:1.4rem auto 0;width:100%}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;margin:0 auto;padding:.7rem 1.4rem;width:max-content;max-width:100%;border:1px solid var(--card-border);border-radius:999px;color:var(--mint);font-weight:600;background:rgba(255,255,255,.02)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"▾";transition:transform .2s}
+details.fold[open]>summary::after{transform:rotate(180deg)}
+details.fold>summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+details.fold[open]>summary{margin-bottom:1.6rem}
+details.fold.fold-sm{margin-top:1rem}details.fold.fold-sm>summary{min-height:44px;font-size:.92em}
+details.fold .fold-n{color:var(--muted);font-weight:400;font-size:.85em}
 </style>
 
 <script>
@@ -3111,5 +3122,32 @@ document.addEventListener('visibilitychange', function(){
 <script src="medit-chat.js" defer></script>
 <script src="medit-kakao.js" defer></script>
 <script>(function(){function u(){document.body.classList.toggle("past-hero",scrollY>320)}addEventListener("scroll",u,{passive:true});u()})()</script>
+<script>
+/* 긴 설명 접기: 머리말(제목·한 줄 소개)은 두고 나머지를 접어요. 스크립트가 없으면 전부 펼친 채로 보여요. */
+(function(){
+  var IDS=['regulation','red-lines','adverse-event','home-delivery','channels','disclaimer','privacy','product:1'];
+  function fold(sec,keep){keep=keep||0;
+    if(!sec||sec.querySelector(':scope > details.fold'))return;
+    var kids=[].slice.call(sec.children), head=sec.querySelector(':scope > .sec-center');
+    var rest=(head?kids.slice(kids.indexOf(head)+1):kids.slice(1)).slice(keep);
+    rest=rest.filter(function(e){return !/^(SCRIPT|STYLE)$/.test(e.tagName)});
+    if(!rest.length)return;
+    var d=document.createElement('details');d.className='fold';
+    var sm=document.createElement('summary');
+    var t=(head&&head.querySelector('h2'))?head.querySelector('h2').textContent.trim():'';
+    sm.innerHTML='<span>자세히 보기</span><span class="fold-n">· Details</span>';
+    if(t)sm.setAttribute('aria-label',t+' 자세히 보기');
+    d.appendChild(sm);
+    rest[0].before(d);rest.forEach(function(e){d.appendChild(e)});
+    d.addEventListener('toggle',function(){if(d.open)d.querySelectorAll('.rv').forEach(function(e){e.classList.add('show')})});
+  }
+  IDS.forEach(function(x){var id=x.split(':')[0],k=+(x.split(':')[1]||0);var el=document.getElementById(id);if(!el)return;fold(el.tagName==='SECTION'?el:el.querySelector('section'),k)});
+  /* 약사님께 등 카드 속 "참고한 법령" 상자도 접기 */
+  [].slice.call(document.querySelectorAll('div,aside')).filter(function(e){var f=e.firstElementChild;return f&&/^참고한 법령/.test((f.textContent||'').trim())&&!e.closest('details.fold')}).forEach(function(box){var d=document.createElement('details');d.className='fold fold-sm';var sm=document.createElement('summary');sm.innerHTML='<span>참고한 법령 보기</span>';d.appendChild(sm);box.before(d);d.appendChild(box)});
+  function openHash(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);if(!t)return;var d=t.closest('details.fold');if(d&&!d.open){d.open=true;setTimeout(function(){t.scrollIntoView()},30)}}
+  addEventListener('hashchange',openHash);openHash();
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(t){var d=t.closest('details.fold');if(d)d.open=true}},true);
+})();
+</script>
 </body>
 </html>
