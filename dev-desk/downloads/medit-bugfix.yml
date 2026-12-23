@@ -56,6 +56,8 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # 이 저장소의 기본 토큰을 써요. Claude GitHub 앱을 따로 설치하지 않아도 돼요.
+          github_token: ${{ github.token }}
           track_progress: true
           prompt: |
             이 저장소의 이슈 #${{ github.event.issue.number }}는 학생이 앱 화면에서 보낸 버그 리포트예요.
