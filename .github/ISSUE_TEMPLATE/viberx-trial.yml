@@ -1,37 +1,83 @@
 name: 바이브코딩 동아리 시범 질문
-description: 등록 양식 없이 숙명 바이브 Rx 개발 창구에 질문하거나 결과 검토를 부탁해요 (1월 정식 시작 전 시범 기간).
+description: 등록 양식 없이 숙명 바이브 Rx 개발 창구 게시판에 코딩 질문, 사이트 버그 리포트, 내 저장소 수정 리포트, 결과 검토를 올려요 (1월 정식 시작 전 시범 기간).
 title: "[시범 질문] "
 body:
   - type: markdown
     attributes:
       value: |
-        이 저장소는 공개라서 이 이슈는 누구나 볼 수 있어요. GitHub 아이디 말고는 아무것도 남지 않아요.
-        이름·학번·메일·전화번호, 환자정보·개인정보, 비밀번호·API 키는 절대 적지 마세요. 캡처에 보이면 가려 주세요.
-        시범 기간 질문은 MedIT 담당자가 확인해 이 이슈에 답해요.
+        GitHub에 로그인해야 올릴 수 있어요. 올리면 내 **GitHub 아이디가 작성자로 보여요.** 다른 정보는 남지 않아요.
+        이 저장소는 공개라서 누구나 이 이슈를 볼 수 있어요.
+        이름·학번·메일·전화번호, 환자정보·개인정보, 비밀번호·API 키·.env 내용은 절대 적지 마세요. 캡처에 보이면 가려 주세요.
+        Claude가 하루 몇 차례 먼저 답하고, 필요하면 MedIT 담당자가 이어서 답해요.
+        게시판에 올라온 글은 MedIT가 관리해요. MedIT는 개발 도구 분석에만 쓰고, 다른 자료로는 활용하지 않아요. 올린 코드의 권리를 MedIT가 가져가지 않아요. 답을 달 때 Claude(Anthropic)가 글을 읽어요.
   - type: dropdown
     id: kind
     attributes:
-      label: 어떤 도움이 필요해요?
+      label: 어떤 글이에요?
       options:
-        - 막혀서 질문해요
-        - 다 만든 결과를 봐 주세요
+        - 코딩 질문 (어떻게 만들지 막혔어요)
+        - 개발 창구 사이트 버그 리포트 (이 사이트의 화면·단추·링크가 이상해요)
+        - 내 저장소 수정 리포트 (내 GitHub 저장소 코드를 고쳐 주세요)
+        - 결과 검토 부탁 (다 만든 것을 봐 주세요)
     validations:
       required: true
   - type: textarea
     id: question
     attributes:
-      label: 무엇을 하려고 했고, 무엇이 안 되나요?
-      description: 하려던 것, 실제로 일어난 일, 에러 글자를 그대로 붙여 넣어요. 검토를 부탁할 때는 특히 봐 줬으면 하는 점을 적어요.
+      label: 무엇을 하려고 했나요? 무엇이 궁금한가요?
+      description: 만들려던 기능과 질문을 적어요. 검토를 부탁할 때는 특히 봐 줬으면 하는 점을 적어요.
     validations:
       required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제로 어떻게 됐나요? (버그·수정 리포트일 때)
+      description: 기대한 것과 실제로 일어난 일을 나눠 적어요. 예) 저장 단추를 누르면 목록에 떠야 하는데 아무 일도 안 일어나요.
+  - type: textarea
+    id: steps
+    attributes:
+      label: 다시 나타나게 하는 순서 (버그·수정 리포트일 때)
+      description: 남이 따라 하면 같은 문제가 보이도록 한 줄에 하나씩 적어요.
+      placeholder: |
+        1. 첫 화면에서 약 이름을 입력해요
+        2. 저장 단추를 눌러요
+        3. 목록이 비어 있어요
+  - type: textarea
+    id: error
+    attributes:
+      label: 오류 문구 (있으면)
+      description: 화면이나 브라우저 콘솔, AI 도구에 뜬 글자를 그대로 붙여 넣어요. 키나 토큰이 섞여 있으면 지우고 붙여요.
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: 사용 환경 (선택)
+      description: 휴대폰·PC, 브라우저, 쓰는 AI 도구를 적어요.
+      placeholder: "예: 안드로이드 크롬, Claude로 만든 HTML 한 파일"
   - type: input
     id: url
     attributes:
-      label: 내 저장소나 결과 화면 주소 (선택)
-      description: 공개 저장소 주소나 게시한 사이트 주소가 있으면 적어요. 비공개 저장소라면 코드 일부를 아래 칸에 붙여 넣어요.
+      label: 내 저장소 주소 또는 문제가 보이는 화면 주소
+      description: 수정 리포트는 내 저장소 주소를 꼭 적어요. 사이트 버그는 문제가 보이는 개발 창구 페이지 주소를 적어요.
       placeholder: "https://github.com/my-github-id/my-repo"
+  - type: dropdown
+    id: invite
+    attributes:
+      label: hyunjeongshin83 협업자 초대 (수정 리포트일 때)
+      description: 내 저장소를 고쳐 받으려면 Settings → Collaborators → Add people에서 hyunjeongshin83 을 초대해요. 조직 저장소면 권한을 Write로 골라요. 다 고친 뒤 Remove로 뺄 수 있어요.
+      options:
+        - 해당 없음
+        - 초대했어요
+        - 아직 안 했어요 (방법이 어려워요)
   - type: textarea
     id: code
     attributes:
       label: 코드나 화면 캡처 (선택)
       description: 문제가 되는 코드 몇 줄을 붙여 넣거나, 화면 캡처를 끌어다 놓아요. .html·.js·.py 파일은 이름 끝에 .txt를 붙이면 올라가요.
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: 올리기 전 확인
+      options:
+        - label: 개인정보·환자정보·비밀번호·API 키를 적지 않았고, 캡처에 보이는 것은 가렸어요. 이 글과 내 GitHub 아이디가 누구에게나 보인다는 것을 알아요.
+          required: true
