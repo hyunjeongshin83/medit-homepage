@@ -205,6 +205,8 @@
   btn.addEventListener('click', function () { box.classList.contains('on') ? close() : open(); });
   box.querySelector('header button').addEventListener('click', close);
   box.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  // 링크로 바로 챗창 띄우기: 주소 끝에 ?chat=1 을 붙이면 페이지가 열리면서 챗창이 떠요.
+  if (/[?&]chat=1(&|$)/.test(location.search)) setTimeout(open, 0);
 
   function ask(q) {
     q = String(q || '').trim(); if (!q) return;
