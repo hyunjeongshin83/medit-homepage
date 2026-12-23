@@ -1,12 +1,19 @@
-/* 개발 창구 글씨체: 숙명눈꽃체(한글 제목) + Source Serif 4·Source Sans 3(영문·숫자) + 본고딕(한글 본문)
+/* 개발 창구 글씨체: 숙명눈꽃체(한글 제목) + 세 학교 글꼴 느낌을 무료 글꼴로 섞음 + 본고딕(한글 본문)
+   - 스탠포드: Source Serif 4(큰 제목)·Source Sans 3(본문) — 스탠포드 공식 글꼴 그대로(Google Fonts, OFL)
+   - 하버드: Benton Sans(유료)의 자리 → Libre Franklin(단추·메뉴·작은 제목·번호)
+   - 프린스턴: Princeton Monticello(유료)의 자리 → Libre Baskerville(소개 문장·인용)
+   학교 로고·이름·워드마크는 쓰지 않아요.
    숙명눈꽃체 파일이 오기 전까지 한글 제목은 본명조(Noto Serif KR)로 보여요.
    사이트 이름·MedIT 로고·슬로건은 숙명눈꽃체를 쓰지 않아요(글꼴 사용 조건). */
-:root{--f-head:"Source Serif 4","SMUNoonkkot","Noto Serif KR",serif;--f-body:"Source Sans 3","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-brand:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+:root{--f-label:"Libre Franklin","Noto Sans KR","Apple SD Gothic Neo",sans-serif;--f-quote:"Libre Baskerville","Noto Serif KR",serif;--f-head:"Source Serif 4","SMUNoonkkot","Noto Serif KR",serif;--f-body:"Source Sans 3","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-brand:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
 body{font-family:var(--f-body);word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3,h4{font-family:var(--f-head);font-weight:700;letter-spacing:0;line-height:1.22}
 .brand,nav .brand,footer.band,.mock{font-family:var(--f-brand)}
 code,pre,kbd,samp{font-family:ui-monospace,Menlo,Consolas,monospace}
-input,textarea,select,button,.btn{font-family:var(--f-body)}
+input,textarea,select{font-family:var(--f-body)}
+.btn,button,nav .links a,.card .sub,label,legend,.num{font-family:var(--f-label)}
+.lead,blockquote{font-family:var(--f-quote)}
+.lead{line-height:1.7}
 /* 가운데 정렬: 제목·소개·단추. 순서 목록·긴 설명·표·입력 칸은 왼쪽 */
 header.hero .wrap>div>h1,header.hero .wrap>h1,header.hero .wrap>div>.lead,header.hero .wrap>.lead,header.hero .wrap>div>.note,header.hero .wrap>.note{text-align:center}
 header.hero .note{margin-left:auto;margin-right:auto}
