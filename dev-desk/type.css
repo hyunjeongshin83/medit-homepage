@@ -1,0 +1,16 @@
+/* 개발 창구 글씨체: 숙명눈꽃체(한글 제목) + Source Serif 4·Source Sans 3(영문·숫자) + 본고딕(한글 본문)
+   숙명눈꽃체 파일이 오기 전까지 한글 제목은 본명조(Noto Serif KR)로 보여요.
+   사이트 이름·MedIT 로고·슬로건은 숙명눈꽃체를 쓰지 않아요(글꼴 사용 조건). */
+:root{--f-head:"Source Serif 4","SMUNoonkkot","Noto Serif KR",serif;--f-body:"Source Sans 3","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-brand:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+body{font-family:var(--f-body);word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4{font-family:var(--f-head);font-weight:700;letter-spacing:0;line-height:1.22}
+.brand,nav .brand,footer.band,.mock{font-family:var(--f-brand)}
+code,pre,kbd,samp{font-family:ui-monospace,Menlo,Consolas,monospace}
+input,textarea,select,button,.btn{font-family:var(--f-body)}
+/* 가운데 정렬: 제목·소개·단추. 순서 목록·긴 설명·표·입력 칸은 왼쪽 */
+header.hero .wrap>div>h1,header.hero .wrap>h1,header.hero .wrap>div>.lead,header.hero .wrap>.lead,header.hero .wrap>div>.note,header.hero .wrap>.note{text-align:center}
+header.hero .note{margin-left:auto;margin-right:auto}
+section.band>.wrap>h2,section.band>.wrap>.lead,.card>h3,.card>.sub{text-align:center}
+section.band>.wrap>.lead{margin-left:auto;margin-right:auto}
+.cta{justify-content:center}
+ol,ul,table,form,pre,details,fieldset,.mock{text-align:left}
