@@ -1374,7 +1374,7 @@ function useImported(code, from){
   code = String(code || '');
   if (!/<[a-z!][\s\S]*>/i.test(code)) { say('HTML 코드를 찾지 못했어요. index.html처럼 화면을 그리는 파일을 넣어 주세요.'); return false; }
   for (const [re, what] of PII) if (what !== '이메일 주소' && re.test(code)) { say(what + '처럼 보이는 글자가 코드에 있어요. 지우고 다시 불러와 주세요.'); return false; }
-  if (/(sk-ant-[A-Za-z0-9_-]{8,}|AIza[0-9A-Za-z_-]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})/.test(code)) { say('코드에 API 키처럼 보이는 글자가 있어요. 키를 지우고 다시 불러와 주세요. 키는 코드에 넣지 않아요.'); return false; }
+  if (/(sk-ant-[A-Za-z0-9_-]{8,}|(?<![\w-])sk-(?=[\w-]*\d)[\w-]{32,}|AIza[0-9A-Za-z_-]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})/.test(code)) { say('코드에 API 키처럼 보이는 글자가 있어요. 키를 지우고 다시 불러와 주세요. 키는 코드에 넣지 않아요.'); return false; }
   if (!/<html|<body|<!doctype/i.test(code)) code = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"></head><body>\n' + code + '\n</body></html>';
   st.html = code.trim() + '\n'; st.imported = from || '붙여 넣은 코드'; st.gapN = undefined; st.chkOk = false; st.autoN = 0; st.skip = {};
   st.log.push({ask: '기존 코드 불러오기: ' + st.imported, at: Date.now()}); save(); showPreview();
