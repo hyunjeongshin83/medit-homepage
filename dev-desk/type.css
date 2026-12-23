@@ -3,9 +3,10 @@
    - 하버드: Benton Sans(유료)의 자리 → Libre Franklin(단추·메뉴·작은 제목·번호)
    - 프린스턴: Princeton Monticello(유료)의 자리 → Libre Baskerville(소개 문장·인용)
    학교 로고·이름·워드마크는 쓰지 않아요.
-   숙명눈꽃체 파일이 오기 전까지 한글 제목은 본명조(Noto Serif KR)로 보여요.
+   숙명눈꽃체(SMUSnowflake-Bold.ttf)는 숙명여자대학교 원본 파일을 고치지 않고 그대로 넣었어요(fonts/LICENSE-SMUSnowflake.txt).
    사이트 이름·MedIT 로고·슬로건은 숙명눈꽃체를 쓰지 않아요(글꼴 사용 조건). */
-:root{--f-label:"Libre Franklin","Noto Sans KR","Apple SD Gothic Neo",sans-serif;--f-quote:"Libre Baskerville","Noto Serif KR",serif;--f-head:"Source Serif 4","SMUNoonkkot","Noto Serif KR",serif;--f-body:"Source Sans 3","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-brand:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+@font-face{font-family:"SMUSnowflake";src:url("fonts/SMUSnowflake-Bold.ttf") format("truetype");font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7A3}
+:root{--f-label:"Libre Franklin","Noto Sans KR","Apple SD Gothic Neo",sans-serif;--f-quote:"Libre Baskerville","Noto Serif KR",serif;--f-head:"Source Serif 4","SMUSnowflake","Noto Serif KR",serif;--f-body:"Source Sans 3","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-brand:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
 body{font-family:var(--f-body);word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3,h4{font-family:var(--f-head);font-weight:700;letter-spacing:0;line-height:1.22}
 .brand,nav .brand,footer.band,.mock{font-family:var(--f-brand)}
