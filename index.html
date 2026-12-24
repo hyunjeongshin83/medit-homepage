@@ -3138,7 +3138,7 @@ document.addEventListener('visibilitychange', function(){
 /* 긴 설명 접기: 머리말(제목·한 줄 소개)은 두고 나머지를 접어요. 스크립트가 없으면 전부 펼친 채로 보여요. */
 (function(){
   /* 2026-12-24 v2: 소개 단락(환자·약사·파트너·팀·업계 동향)도 접기. '>'가 붙은 것은 안쪽 상자 안에서 첫 머리말을 두고 접어요 */
-  var IDS=['regulation','red-lines','adverse-event','home-delivery','channels','privacy','product:1','for-patients>','for-pharmacists>','for-partners>','team','news'];
+  var IDS=['regulation','red-lines','adverse-event','home-delivery','channels','privacy','product:1','for-patients>','for-pharmacists>','for-partners>','team','news','demo:1>']; /* demo: 영상(첫 칸)은 펼친 채, DEMO 01~06 만 접기 */
   function fold(sec,keep,inner){keep=keep||0;
     if(inner&&sec)sec=sec.firstElementChild;
     if(!sec||sec.querySelector(':scope > details.fold'))return;
@@ -3154,7 +3154,7 @@ document.addEventListener('visibilitychange', function(){
     rest[0].before(d);rest.forEach(function(e){d.appendChild(e)});
     d.addEventListener('toggle',function(){if(d.open)d.querySelectorAll('.rv').forEach(function(e){e.classList.add('show')})});
   }
-  IDS.forEach(function(x){var inner=/>$/.test(x);x=x.replace(/>$/,'');var id=x.split(':')[0],k=+(x.split(':')[1]||0);var el=document.getElementById(id);if(!el)return;fold(el.tagName==='SECTION'?el:el.querySelector('section'),k,inner)});
+  IDS.forEach(function(x){var inner=/>$/.test(x);x=x.replace(/>$/,'');var id=x.split(':')[0],k=+(x.split(':')[1]||0);var el=document.getElementById(id);if(!el)return;fold(inner||el.tagName==='SECTION'?el:el.querySelector('section'),k,inner)});
   /* 면책 단락: 제목·한 줄 소개와 '서비스 면책 안내'는 그대로 보이고, 설계 원칙 카드 4장만 접기 */
   (function(){var g=document.querySelector('#disclaimer .grid4');if(!g||g.closest('details.fold'))return;var d=document.createElement('details');d.className='fold';var sm=document.createElement('summary');sm.innerHTML='<span>자세히 보기</span><span class="fold-n">· Details</span><span class="sr-only">: 법령 참고 설계 원칙</span>';d.appendChild(sm);g.before(d);d.appendChild(g);d.addEventListener('toggle',function(){if(d.open)d.querySelectorAll('.rv').forEach(function(e){e.classList.add('show')})})})();
   /* 약사님께 등 카드 속 "참고한 법령" 상자도 접기 */
