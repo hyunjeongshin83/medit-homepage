@@ -1001,8 +1001,8 @@ body{cursor:none}.xh-cursor{position:fixed;width:34px;height:52px;pointer-events
 @media (max-width:860px){.bk-f input[type=text],.bk-f input[type=email],.bk-f input[type=tel],.bk-f input[type=date],.bk-f select,.bk-f textarea,#chatInput{font-size:16px!important}}
 a.logo{display:inline-flex;align-items:center;min-height:44px}
 
-/* LLM QA 2026-12-24: 휴대폰 첫 화면에서 떠 있는 단추가 "솔루션 알아보기"를 가리지 않게, 조금 내려가면 보이기 */
-@media (max-width:600px){#mk-wrap,.mc-fab,#tog.stog{transition:opacity .25s,transform .25s}body:not(.past-hero) #mk-wrap,body:not(.past-hero) .mc-fab,body:not(.past-hero) #tog.stog{opacity:0;transform:translateY(12px);pointer-events:none}}
+/* LLM QA 2026-12-24: 휴대폰 첫 화면에서 떠 있는 단추가 "솔루션 알아보기"를 가리지 않게, 조금 내려가면 보이기(숨었을 때는 Tab 초점도 안 감) */
+@media (max-width:600px){#mk-wrap,.mc-fab,#tog.stog{transition:opacity .25s,transform .25s,visibility 0s}body:not(.past-hero) #mk-wrap,body:not(.past-hero) .mc-fab,body:not(.past-hero) #tog.stog{opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}}
 /* 제목·문단 줄바꿈을 고르게 (지원 안 하는 브라우저는 그대로) */
 h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 
@@ -3128,7 +3128,7 @@ document.addEventListener('visibilitychange', function(){
 <script>
 /* 긴 설명 접기: 머리말(제목·한 줄 소개)은 두고 나머지를 접어요. 스크립트가 없으면 전부 펼친 채로 보여요. */
 (function(){
-  var IDS=['regulation','red-lines','adverse-event','home-delivery','channels','disclaimer','privacy','product:1'];
+  var IDS=['regulation','red-lines','adverse-event','home-delivery','channels','privacy','product:1'];
   function fold(sec,keep){keep=keep||0;
     if(!sec||sec.querySelector(':scope > details.fold'))return;
     var kids=[].slice.call(sec.children), head=sec.querySelector(':scope > .sec-center');
@@ -3144,6 +3144,8 @@ document.addEventListener('visibilitychange', function(){
     d.addEventListener('toggle',function(){if(d.open)d.querySelectorAll('.rv').forEach(function(e){e.classList.add('show')})});
   }
   IDS.forEach(function(x){var id=x.split(':')[0],k=+(x.split(':')[1]||0);var el=document.getElementById(id);if(!el)return;fold(el.tagName==='SECTION'?el:el.querySelector('section'),k)});
+  /* 면책 단락: 제목·한 줄 소개와 '서비스 면책 안내'는 그대로 보이고, 설계 원칙 카드 4장만 접기 */
+  (function(){var g=document.querySelector('#disclaimer .grid4');if(!g||g.closest('details.fold'))return;var d=document.createElement('details');d.className='fold';var sm=document.createElement('summary');sm.innerHTML='<span>자세히 보기</span><span class="fold-n">· Details</span><span class="sr-only">: 법령 참고 설계 원칙</span>';d.appendChild(sm);g.before(d);d.appendChild(g);d.addEventListener('toggle',function(){if(d.open)d.querySelectorAll('.rv').forEach(function(e){e.classList.add('show')})})})();
   /* 약사님께 등 카드 속 "참고한 법령" 상자도 접기 */
   [].slice.call(document.querySelectorAll('div,aside')).filter(function(e){var f=e.firstElementChild;return f&&/^참고한 법령/.test((f.textContent||'').trim())&&!e.closest('details.fold')}).forEach(function(box){var d=document.createElement('details');d.className='fold fold-sm';var sm=document.createElement('summary');sm.innerHTML='<span>참고한 법령 보기</span>';d.appendChild(sm);box.before(d);d.appendChild(box)});
   function openHash(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);if(!t)return;var d=t.closest('details.fold');if(d&&!d.open){d.open=true;setTimeout(function(){t.scrollIntoView()},30)}}
