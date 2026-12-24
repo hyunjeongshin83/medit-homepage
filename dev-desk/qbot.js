@@ -160,7 +160,11 @@
     '#mqb .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px}#mqb .chips:empty{display:none}#mqb .chips button{min-height:32px;padding:0 10px;border-radius:16px;border:1px solid #43435a;background:#0b0b0e;color:#eef0f5;font:inherit;font-size:13px;cursor:pointer}' +
     '#mqb form button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#8a1c3c;color:#fff;font:inherit;font-weight:700;cursor:pointer}' +
     '#mqb button:focus-visible,#mqb input:focus-visible,#mqb-btn:focus-visible{outline:3px solid #3370e8;outline-offset:2px}' +
-    '@media print{#mqb,#mqb-btn{display:none!important}}';
+    '@media print{#mqb,#mqb-btn{display:none!important}}' +
+    // QA 2026-12-24: 휴대폰에서는 둥근 작은 단추로 줄이고, 첫 화면에서는 조금 내려가면 나타나게 해 카드·링크를 가리지 않음
+    '@media (max-width:600px){#mqb-btn{width:52px;min-width:52px;padding:0;border-radius:50%;font-size:0;display:flex;align-items:center;justify-content:center;transition:opacity .2s,transform .2s,visibility 0s}' +
+    '#mqb-btn::before{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M4 4h16v12H8l-4 4z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M4 4h16v12H8l-4 4z%27/%3E%3C/svg%3E") center/contain no-repeat}' +
+    'body.mqb-top:not(.mqb-open) #mqb-btn{opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var btn = document.createElement('button');
@@ -173,6 +177,10 @@
     '<div class="chips" aria-live="polite"></div>' +
     '<form><button type="button" class="att" aria-label="' + esc(T.attach) + '" title="' + esc(T.attachTip) + '">📎</button><input type="file" multiple hidden accept="' + ACCEPT + '"><input type="text" autocomplete="off" aria-label="' + esc(T.ph) + '" placeholder="' + esc(T.ph) + '" maxlength="1500"><button type="submit">' + esc(T.send) + '</button></form>';
   document.body.appendChild(btn); document.body.appendChild(box);
+  btn.setAttribute('aria-label', T.open);
+  // 첫 화면 위쪽(200px 이내)에서는 숨김. 쪽이 짧으면 늘 보임
+  function mqbTop() { var long = document.documentElement.scrollHeight > innerHeight * 1.3; document.body.classList.toggle('mqb-top', long && scrollY < 200); }
+  addEventListener('scroll', mqbTop, {passive: true}); addEventListener('resize', mqbTop); setTimeout(mqbTop, 0);
   var log = box.querySelector('.log'), form = box.querySelector('form'), input = box.querySelector('input[type=text]');
   var chips = box.querySelector('.chips'), picker = box.querySelector('input[type=file]'), attached = [];
   var history = []; // 이번 창에서만, 저장하지 않아요
@@ -192,7 +200,7 @@
     actions([[T.more, function () { askLLM(q); }], [T.issue, function () { toIssue(q); }], [T.mail, function () { location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('[MedIT 개발 창구] 문의'); }]]);
   }
   function open() {
-    box.classList.add('on'); btn.setAttribute('aria-expanded', 'true');
+    box.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); document.body.classList.add('mqb-open');
     if (!started) {
       started = true; add(esc(T.hello));
       var s = document.createElement('div'); s.className = 'sug';
@@ -201,7 +209,7 @@
     }
     input.focus();
   }
-  function close() { box.classList.remove('on'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  function close() { box.classList.remove('on'); btn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('mqb-open'); btn.focus(); }
   btn.addEventListener('click', function () { box.classList.contains('on') ? close() : open(); });
   box.querySelector('header button').addEventListener('click', close);
   box.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });

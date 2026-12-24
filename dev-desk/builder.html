@@ -94,7 +94,7 @@ header #jump{display:none;background:var(--blue);color:#fff;border-color:var(--b
 
 /* Claude QA 2026-12-20: 휴대폰에서 입력칸 16px(아이폰 확대 막기) · 위 단추 눌림 높이 44px */
 @media (max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([readonly]),select,textarea:not([readonly]){font-size:16px}
-select{min-height:44px}summary{padding:11px 0;cursor:pointer}label:has(>input[type=checkbox]){min-height:44px;display:inline-flex;align-items:center;gap:6px}header a,header button{min-height:44px}}
+select{min-height:44px}summary{padding:11px 0;min-height:48px;box-sizing:border-box;cursor:pointer}label:has(>input[type=checkbox]){min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 16px;margin-left:-16px}label>input[type=checkbox]{width:22px!important;height:22px;flex:none}#keyEye{min-height:44px;min-width:44px}header a,header button{min-height:44px}}
 </style>
 </head>
 <body>
