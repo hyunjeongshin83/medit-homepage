@@ -1016,6 +1016,15 @@ details.fold>summary:focus-visible{outline:2px solid var(--mint);outline-offset:
 details.fold[open]>summary{margin-bottom:1.6rem}
 details.fold.fold-sm{margin-top:1rem}details.fold.fold-sm>summary{min-height:44px;font-size:.92em}
 details.fold .fold-n{color:var(--muted);font-weight:400;font-size:.85em}
+/* 2026-12-24 v2 최신 웹 표준 접기: ::details-content(Chrome·Edge 131, Firefox 143, Safari 18.4)로 접힌 글을 부드럽게 열고 닫음.
+   높이 애니메이션은 interpolate-size를 아는 브라우저만. 모르는 브라우저는 애니메이션 없이 그대로 열리고 닫혀요.
+   접힌 글은 content-visibility:hidden이라 Ctrl+F(페이지 내 찾기)로 찾으면 브라우저가 스스로 펼쳐요(Chromium 기준). */
+@supports selector(::details-content){
+details.fold::details-content{opacity:0;block-size:0;overflow:clip;overflow-clip-margin:24px;transition:opacity .25s ease,block-size .3s ease,content-visibility .3s allow-discrete}
+details.fold[open]::details-content{opacity:1;block-size:auto}
+}
+@supports (interpolate-size:allow-keywords){details.fold{interpolate-size:allow-keywords}}
+@media (prefers-reduced-motion:reduce){details.fold::details-content{transition:none}}
 
 /* axe-core 2026-12-24: 화면에는 안 보이고 화면 읽기 프로그램만 읽는 글 · 흐린 글(--dim) 대비 4.5:1 이상으로 #827d74→#8f8a81 */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -3128,10 +3137,12 @@ document.addEventListener('visibilitychange', function(){
 <script>
 /* 긴 설명 접기: 머리말(제목·한 줄 소개)은 두고 나머지를 접어요. 스크립트가 없으면 전부 펼친 채로 보여요. */
 (function(){
-  var IDS=['regulation','red-lines','adverse-event','home-delivery','channels','privacy','product:1'];
-  function fold(sec,keep){keep=keep||0;
+  /* 2026-12-24 v2: 소개 단락(환자·약사·파트너·팀·업계 동향)도 접기. '>'가 붙은 것은 안쪽 상자 안에서 첫 머리말을 두고 접어요 */
+  var IDS=['regulation','red-lines','adverse-event','home-delivery','channels','privacy','product:1','for-patients>','for-pharmacists>','for-partners>','team','news'];
+  function fold(sec,keep,inner){keep=keep||0;
+    if(inner&&sec)sec=sec.firstElementChild;
     if(!sec||sec.querySelector(':scope > details.fold'))return;
-    var kids=[].slice.call(sec.children), head=sec.querySelector(':scope > .sec-center');
+    var kids=[].slice.call(sec.children), head=inner?sec.firstElementChild:sec.querySelector(':scope > .sec-center');
     var rest=(head?kids.slice(kids.indexOf(head)+1):kids.slice(1)).slice(keep);
     rest=rest.filter(function(e){return !/^(SCRIPT|STYLE)$/.test(e.tagName)});
     if(!rest.length)return;
@@ -3143,13 +3154,15 @@ document.addEventListener('visibilitychange', function(){
     rest[0].before(d);rest.forEach(function(e){d.appendChild(e)});
     d.addEventListener('toggle',function(){if(d.open)d.querySelectorAll('.rv').forEach(function(e){e.classList.add('show')})});
   }
-  IDS.forEach(function(x){var id=x.split(':')[0],k=+(x.split(':')[1]||0);var el=document.getElementById(id);if(!el)return;fold(el.tagName==='SECTION'?el:el.querySelector('section'),k)});
+  IDS.forEach(function(x){var inner=/>$/.test(x);x=x.replace(/>$/,'');var id=x.split(':')[0],k=+(x.split(':')[1]||0);var el=document.getElementById(id);if(!el)return;fold(el.tagName==='SECTION'?el:el.querySelector('section'),k,inner)});
   /* 면책 단락: 제목·한 줄 소개와 '서비스 면책 안내'는 그대로 보이고, 설계 원칙 카드 4장만 접기 */
   (function(){var g=document.querySelector('#disclaimer .grid4');if(!g||g.closest('details.fold'))return;var d=document.createElement('details');d.className='fold';var sm=document.createElement('summary');sm.innerHTML='<span>자세히 보기</span><span class="fold-n">· Details</span><span class="sr-only">: 법령 참고 설계 원칙</span>';d.appendChild(sm);g.before(d);d.appendChild(g);d.addEventListener('toggle',function(){if(d.open)d.querySelectorAll('.rv').forEach(function(e){e.classList.add('show')})})})();
   /* 약사님께 등 카드 속 "참고한 법령" 상자도 접기 */
   [].slice.call(document.querySelectorAll('div,aside')).filter(function(e){var f=e.firstElementChild;return f&&/^참고한 법령/.test((f.textContent||'').trim())&&!e.closest('details.fold')}).forEach(function(box){var d=document.createElement('details');d.className='fold fold-sm';var sm=document.createElement('summary');sm.innerHTML='<span>참고한 법령 보기</span>';d.appendChild(sm);box.before(d);d.appendChild(box)});
   function openHash(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);if(!t)return;var d=t.closest('details.fold');if(d&&!d.open){d.open=true;setTimeout(function(){t.scrollIntoView()},30)}}
   addEventListener('hashchange',openHash);openHash();
+  /* 인쇄할 때는 접힌 글도 모두 펼쳐 인쇄하고, 끝나면 원래대로 */
+  var printed=[];addEventListener('beforeprint',function(){printed=[].slice.call(document.querySelectorAll('details.fold:not([open])'));printed.forEach(function(d){d.open=true})});addEventListener('afterprint',function(){printed.forEach(function(d){d.open=false});printed=[]});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1));if(t){var d=t.closest('details.fold');if(d)d.open=true}},true);
 })();
 </script>
