@@ -124,7 +124,7 @@
     var texts = [];
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (var n = walker.nextNode(); n; n = walker.nextNode()) if (n.nodeValue && n.nodeValue.trim() && n.parentElement) texts.push(n);
-    var styleCache = new Map(), chars = {};
+    var styleCache = new Map(), chars = {}, top1 = {};
     chunked(texts, 150, function (n) {
       var el = n.parentElement, info = styleCache.get(el);
       if (!info) {
@@ -138,6 +138,11 @@
       if (!info.shown) return;
       var set = chars[info.key] || (chars[info.key] = new Set());
       for (var ch of n.nodeValue) { var cp = ch.codePointAt(0); if (cp > 32) set.add(cp); }
+      if (info.top === undefined) { var rc = el.getBoundingClientRect(); info.top = rc.top < innerHeight && rc.bottom > 0; }
+      if (info.top) {
+        var set1 = top1[info.key] || (top1[info.key] = new Set());
+        for (var ch1 of n.nodeValue) { var cp1 = ch1.codePointAt(0); if (cp1 > 32) set1.add(cp1); }
+      }
     }, function () {
       /* 입력칸의 안내 글자·값과 고른 항목 글자도 그 칸의 글꼴로 그려져요. */
       document.querySelectorAll('input[placeholder],textarea[placeholder],input[value],textarea,select,button,[aria-label]').forEach(function (el) {
@@ -149,47 +154,58 @@
         var set = chars[key] || (chars[key] = new Set());
         for (var ch of t) { var cp = ch.codePointAt(0); if (cp > 32) set.add(cp); }
       });
-      later(function () { resolve(faces, groups, weights, famKnown, find, chars); });
+      later(function () { resolve(faces, groups, weights, famKnown, find, chars, top1); });
     });
   }
 
   var GENERIC = /^(serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-[a-z-]+|emoji|math|fangsong|-apple-system|blinkmacsystemfont)$/;
 
-  function resolve(faces, groups, weights, famKnown, find, chars) {
+  function resolve(faces, groups, weights, famKnown, find, chars, top1) {
     if (done) return;
-    var needed = new Set();
-    Object.keys(chars).forEach(function (key) {
-      var parts = key.split('|'), st = parts[1], w = parseInt(parts[2], 10);
-      var stack = parts[0].split(',').map(function (s) { return s.trim().replace(/['"]/g, '').toLowerCase(); });
-      var arrs = [];
-      for (var s = 0; s < stack.length; s++) {
-        var fam = stack[s];
-        if (GENERIC.test(fam)) break; /* sans-serif 같은 기본 글꼴 이름에서 멈춰요 */
-        if (!famKnown[fam]) continue; /* 기기에 없을 수도 있는 글꼴(예: HCR Dotum)은 건너뛰고 다음 글꼴을 봐요 */
-        var useSt = weights[fam + '|' + st] ? st : 'normal';
-        var ws = weights[fam + '|' + useSt];
-        if (!ws) continue;
-        arrs.push(groups[fam + '|' + useSt + '|' + pickWeight(w, ws)] || []);
-      }
-      if (!arrs.length) return;
-      /* 나중에 그려질 숫자·영문(예: 움직이는 글자, 시각)도 같은 때에 바꾸려고 기본 영문 조각은 늘 함께 받아요. */
-      [0x41, 0x61, 0x30].forEach(function (cp) { var f0 = find(arrs[0], cp); if (f0) needed.add(f0); });
-      chars[key].forEach(function (cp) {
-        for (var a = 0; a < arrs.length; a++) { var f = find(arrs[a], cp); if (f) { needed.add(f); break; } }
+    function need(map, withBasic) {
+      var out = new Set();
+      Object.keys(map).forEach(function (key) {
+        var parts = key.split('|'), st = parts[1], w = parseInt(parts[2], 10);
+        var stack = parts[0].split(',').map(function (x) { return x.trim().replace(/['"]/g, '').toLowerCase(); });
+        var arrs = [];
+        for (var s = 0; s < stack.length; s++) {
+          var fam = stack[s];
+          if (GENERIC.test(fam)) break; /* sans-serif 같은 기본 글꼴 이름에서 멈춰요 */
+          if (!famKnown[fam]) continue; /* 기기에 없을 수도 있는 글꼴(예: HCR Dotum)은 건너뛰고 다음 글꼴을 봐요 */
+          var useSt = weights[fam + '|' + st] ? st : 'normal';
+          var ws = weights[fam + '|' + useSt];
+          if (!ws) continue;
+          arrs.push(groups[fam + '|' + useSt + '|' + pickWeight(w, ws)] || []);
+        }
+        if (!arrs.length) return;
+        /* 나중에 그려질 숫자·영문(예: 움직이는 글자, 시각)도 같은 때에 바꾸려고 기본 영문 조각은 늘 함께 받아요. */
+        if (withBasic) [0x41, 0x61, 0x30].forEach(function (cp) { var f0 = find(arrs[0], cp); if (f0) out.add(f0); });
+        map[key].forEach(function (cp) {
+          for (var a = 0; a < arrs.length; a++) { var f = find(arrs[a], cp); if (f) { out.add(f); break; } }
+        });
       });
-    });
-    var first = [], objs = [];
+      return out;
+    }
+    var needed = need(chars, true);
+    var neededTop = need(top1, false);
+    var objs = [], topObjs = [], restObjs = [];
     faces.forEach(function (f) {
       var ff = new FontFace(f.fam, f.src, { weight: f.ws, style: f.st, unicodeRange: f.ur, display: 'swap' });
-      objs.push(ff);
-      if (needed.has(f)) first.push(ff);
+      objs.push({ ff: ff, f: f });
+      if (neededTop.has(f)) topObjs.push(ff); else if (needed.has(f)) restObjs.push(ff);
     });
-    Promise.all(first.map(function (ff) { return ff.load().catch(function () {}); })).then(function () {
+    function loadAll(list) { return Promise.all(list.map(function (ff) { return ff.load().catch(function () {}); })); }
+    /* 1) 첫 화면에 보이는 글자의 조각을 먼저 받아 바꿔요(첫 화면이 빨리 제 모양이 돼요).
+       2) 나머지 조각을 다 받으면 한 번 더 바꾸고, 남은 조각은 필요할 때 받게 넣어 둬요. 다시 그리기는 두 번이에요. */
+    loadAll(topObjs).then(function () {
+      if (done) return;
+      topObjs.forEach(function (ff) { document.fonts.add(ff); });
+      return loadAll(restObjs);
+    }).then(function () {
       if (done) return;
       done = true;
       clearTimeout(timer);
-      /* 받은 조각과 나머지(필요할 때 받는) 조각을 한꺼번에 넣어서 다시 그리기를 한 번만 해요. */
-      objs.forEach(function (ff) { document.fonts.add(ff); });
+      objs.forEach(function (o) { if (topObjs.indexOf(o.ff) < 0) document.fonts.add(o.ff); });
     });
   }
 
