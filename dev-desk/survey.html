@@ -147,7 +147,7 @@ f.addEventListener("change", e => {
 });
 function answers() {
   const d = new FormData(f), out = [], seen = new Set();
-  for (const k of d.keys()) { if (seen.has(k)) continue; seen.add(k); out.push(k + ": " + d.getAll(k).filter(Boolean).join(", ")); }
+  for (const k of d.keys()) { if (seen.has(k)) continue; seen.add(k); out.push(k + ": " + d.getAll(k).filter(Boolean).join(", ").replace(/\r?\n/g, "\n  ")); } // 여러 줄 답은 둘째 줄부터 들여 써서 다른 칸 이름과 섞이지 않게
   return out.join("\n");
 }
 f.addEventListener("submit", e => {
