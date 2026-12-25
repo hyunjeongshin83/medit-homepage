@@ -8,6 +8,8 @@
 (function () {
   var me = document.currentScript;
   var url = me && me.getAttribute('data-css');
+  /* data-first 가 있으면 첫 화면 글자 조각을 먼저 바꿔요(홈페이지). 없으면 한 번에만 바꿔요(개발 창구). */
+  var twoStep = !!(me && me.hasAttribute('data-first'));
   if (!url) return;
   url = new URL(url, document.baseURI).href;
   var done = false;
@@ -192,7 +194,7 @@
     faces.forEach(function (f) {
       var ff = new FontFace(f.fam, f.src, { weight: f.ws, style: f.st, unicodeRange: f.ur, display: 'swap' });
       objs.push({ ff: ff, f: f });
-      if (neededTop.has(f)) topObjs.push(ff); else if (needed.has(f)) restObjs.push(ff);
+      if (twoStep && neededTop.has(f)) topObjs.push(ff); else if (needed.has(f)) restObjs.push(ff);
     });
     function loadAll(list) { return Promise.all(list.map(function (ff) { return ff.load().catch(function () {}); })); }
     /* 1) 첫 화면에 보이는 글자의 조각을 먼저 받아 바꿔요(첫 화면이 빨리 제 모양이 돼요).
