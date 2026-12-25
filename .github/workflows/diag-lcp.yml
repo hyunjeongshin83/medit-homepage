@@ -17,4 +17,4 @@ jobs:
         with: { node-version: '22' }
       - run: npm i --no-save --no-audit --no-fund puppeteer@24
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
-      - run: node site/fix/.github/diag/lcp.mjs https://hyunjeongshin83.github.io/medit-homepage/
+      - run: (node site/fix/.github/diag/serve.mjs site >/dev/null 2>&1 &) && sleep 2 && node site/fix/.github/diag/lcp.mjs http://localhost:8800/base/,http://localhost:8800/fix/,http://localhost:8800/base/,http://localhost:8800/fix/
