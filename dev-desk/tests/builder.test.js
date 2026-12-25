@@ -25,7 +25,7 @@ function sse(chunks){ const enc = new TextEncoder(); let i = 0; return {ok: true
     assert.strictEqual(f.getAttribute('sandbox'), 'allow-scripts allow-forms allow-modals', 'sandbox 바뀜');
     assert.ok(f.srcdoc.includes('localStorage'), '저장소 대체 스크립트 없음');
     d.getElementById('vTablet').click(); assert.strictEqual(d.querySelector('iframe').style.width, '796px', '태블릿 미리보기가 실제 768px 폭이 아님');
-    d.getElementById('vWide').click(); assert.strictEqual(d.querySelector('iframe').style.width, '1280px', '넓게 미리보기가 실제 1280px 폭이 아님');
+    d.getElementById('vWide').click(); assert.strictEqual(d.querySelector('iframe').style.width, '1440px', '넓게 미리보기가 실제 1440px 폭이 아님');
     for (const id of ['vTablet', 'vWide', 'vCode', 'vPhone']) d.getElementById(id).click();
     B(d, '반응형으로 바꾸기').click(); await sleep(800);
     d.getElementById('pubBtn').click(); assert.ok(d.getElementById('pubUrl'), '게시하기 카드 없음');
