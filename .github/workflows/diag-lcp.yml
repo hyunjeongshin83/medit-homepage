@@ -1,0 +1,17 @@
+# 진단용(임시, 끝나면 지워요): 공개 홈페이지 LCP를 QA 점검 컴퓨터와 같은 조건으로 재요. 읽기만 해요.
+name: diag-lcp
+on:
+  pull_request:
+    paths: ['.github/diag/**', '.github/workflows/diag-lcp.yml']
+permissions:
+  contents: read
+jobs:
+  lcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm i --no-save --no-audit --no-fund puppeteer@24
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - run: node .github/diag/lcp.mjs
