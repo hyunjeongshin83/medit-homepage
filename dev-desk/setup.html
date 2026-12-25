@@ -156,7 +156,7 @@ const MAIL = "hyunjeong.shin@sookmyung.ac.kr";
 const f = document.getElementById("f"), msg = document.getElementById("msg");
 function answers() {
   const d = new FormData(f), out = [], seen = new Set();
-  for (const k of d.keys()) { if (seen.has(k)) continue; seen.add(k); out.push(k + ": " + d.getAll(k).filter(Boolean).join(", ")); }
+  for (const k of d.keys()) { if (seen.has(k)) continue; seen.add(k); out.push(k + ": " + d.getAll(k).filter(Boolean).join(", ").replace(/\r?\n/g, "\n  ")); } // 여러 줄 답은 둘째 줄부터 들여 써서 다른 칸 이름과 섞이지 않게
   return out.join("\n");
 }
 f.addEventListener("submit", e => {
@@ -165,6 +165,11 @@ f.addEventListener("submit", e => {
   const name = new FormData(f).get("이름");
   location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("[바이브코딩 동아리] GitHub 세팅 등록 - " + name) + "&body=" + encodeURIComponent(answers());
   msg.textContent = "메일 앱이 열리면 보내기를 눌러 주세요. 열리지 않으면 아래 \"답 복사하기\"를 눌러 메일에 붙여 넣어 주세요.";
+});
+// 4번 카드는 "켬"과 "비공개라 못 켬" 중 하나만 고를 수 있게
+f.addEventListener("change", e => {
+  const t = e.target; if (t.name !== "마친 카드" || !t.checked || !/^4\./.test(t.value)) return;
+  f.querySelectorAll('[name="마친 카드"]').forEach(x => { if (x !== t && /^4\./.test(x.value)) x.checked = false; });
 });
 document.getElementById("cp").addEventListener("click", async () => {
   if (!f.reportValidity()) return;
