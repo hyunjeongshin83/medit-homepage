@@ -90,7 +90,7 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 
 <section class="band alt" id="plan"><div class="wrap">
 <h2>4시간 시간표</h2>
-<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="표 1, 옆으로 밀어 보기"><table>
 <thead><tr><th>시간</th><th>단계</th><th>하는 일</th><th>결과물</th></tr></thead>
 <tbody>
 <tr><td>0:00–0:10</td><td>열기</td><td>사전 진단, 안전 규칙, 오늘 결과물 4가지 (클릭 강의 1~3장)</td><td>사전 점수</td></tr>
@@ -123,7 +123,7 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <h2>원리: 명령 → LLM → 코드</h2>
 <p class="lead">AI는 내 문장을 조각(토큰)으로 나누고, 학습한 수많은 코드 패턴 가운데 가장 잘 맞는 조각을 한 조각씩 이어 써요. 그래서 명령이 분명할수록 원하는 코드에 정확히 맞고, 모호하면 평균적인 코드가 나와요.</p>
 <img src="img/c04-match.png" alt="내 명령이 LLM을 거쳐 코드로 맞춰지는 과정과, 설정 파일을 심으면 같은 조건이 매번 붙는다는 설명 그림" width="1280" height="560" loading="lazy">
-<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="표 2, 옆으로 밀어 보기"><table>
 <thead><tr><th>명령형 프롬프트 규칙</th><th>아쉬운 예</th><th>좋은 예</th></tr></thead>
 <tbody>
 <tr><td>동사로 끝내기</td><td>표가 좀 별로인 것 같아요</td><td>표를 휴대폰 한 줄에 보이게 해 주세요</td></tr>
@@ -224,7 +224,7 @@ pause</pre></div>
 
 <div class="step"><h3><span class="num">3</span>데이터베이스(DB) 붙이기</h3>
 <p>모든 앱에 DB가 필요하지는 않아요. 계산·정보 보기 앱은 저장 없이 끝나요. 나 혼자 한 기기에서 쓰면 브라우저 저장, 여러 명·여러 기기가 같이 보면 DB를 붙여요. 기획서 완료 기준에 "새로고침해도 남는다"가 있을 때만 이 단계를 해요.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="표 3, 옆으로 밀어 보기"><table>
 <thead><tr><th>방식</th><th>데이터 위치</th><th>AI가 하는 일</th><th>내가 직접 하는 일</th><th>수업</th></tr></thead>
 <tbody>
 <tr><td>브라우저 저장</td><td>내 기기</td><td>저장·불러오기 코드</td><td>없음</td><td>저장이 필요한 앱</td></tr>
@@ -240,7 +240,7 @@ pause</pre></div>
 
 <div class="step"><h3><span class="num">4</span>기능 달기: 음성 알림</h3>
 <p>"예시약 A 드실 시간이에요"라고 앱이 말하게 해요.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="표 4, 옆으로 밀어 보기"><table>
 <thead><tr><th>방법</th><th>비용</th><th>목소리</th><th>내가 하는 일</th></tr></thead>
 <tbody>
 <tr><td>직접 개발(브라우저 내장 음성, Web Speech API)</td><td>0원</td><td>기기 기본 목소리</td><td>아래 요청문 보내기</td></tr>
@@ -255,7 +255,7 @@ pause</pre></div>
 <section class="band alt" id="tools"><div class="wrap">
 <h2>어떤 AI로 만들까요</h2>
 <p class="lead">수업에서는 설치 없이 미리보기가 되는 Claude, ChatGPT, Gemini Canvas 중 하나로 만들고, 다른 하나로 검토받아요. 나머지는 심화용이에요.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="표 5, 옆으로 밀어 보기"><table>
 <thead><tr><th>도구</th><th>만드는 방식</th><th>무료 범위</th><th>추천 쓰임</th></tr></thead>
 <tbody>
 <tr><td>Claude</td><td>대화로 설명하면 한 파일 앱을 바로 미리보기</td><td>무료판 시작 가능(사용량 제한)</td><td>C04 기본</td></tr>
@@ -321,7 +321,7 @@ pause</pre></div>
 <label for="q_want">어떻게 바뀌면 좋겠나요</label><input type="text" id="q_want" placeholder="예: 한 줄에 다 보이게 해 주세요">
 <label for="prompt2">수정 요청문</label><textarea id="prompt2" class="code" readonly></textarea>
 <div class="row"><button class="btn" type="button" data-copy="prompt2">수정 요청문 복사</button><button class="btn ghost" type="button" id="addLog">루프 기록에 추가</button></div>
-<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table id="log"><thead><tr><th>회차</th><th>고친 한 가지</th><th>결과</th><th><span class="sr">지우기</span></th></tr></thead><tbody></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="표 6, 옆으로 밀어 보기"><table id="log"><thead><tr><th>회차</th><th>고친 한 가지</th><th>결과</th><th><span class="sr">지우기</span></th></tr></thead><tbody></tbody></table></div>
 </div>
 
 <div class="step" id="s4">
@@ -352,7 +352,7 @@ pause</pre></div>
 <section class="band alt" id="rubric"><div class="wrap">
 <h2>결과물 루브릭</h2>
 <p class="lead">항목마다 1~4점으로 스스로 매기고, 튜터가 확인해요.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="표 7, 옆으로 밀어 보기"><table>
 <thead><tr><th>항목</th><th>1점</th><th>4점</th><th>내 점수</th></tr></thead>
 <tbody id="rubricBody"></tbody>
 </table></div>
