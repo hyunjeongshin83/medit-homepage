@@ -37,7 +37,7 @@ h3{font-size:19px;margin:0 0 6px;color:var(--lblue)}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start;margin-top:20px}
-.scroll{overflow-x:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.scroll{overflow-x:auto}details.fold{margin-top:14px}details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;width:max-content;max-width:100%;margin:0 auto;padding:10px 22px;border:1px solid var(--line);border-radius:999px;color:var(--lblue);font-weight:700;background:var(--bg2)}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::after{content:"▾";transition:transform .2s}details.fold[open]>summary::after{transform:rotate(180deg)}details.fold>summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}details.fold[open]>summary{margin-bottom:18px}@supports selector(::details-content){details.fold::details-content{opacity:0;block-size:0;overflow:clip;overflow-clip-margin:24px;transition:opacity .25s ease,block-size .3s ease,content-visibility .3s allow-discrete}details.fold[open]::details-content{opacity:1;block-size:auto}}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 table{border-collapse:collapse;width:100%;margin-top:16px}
 th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mute);font-weight:600;font-size:14px}
@@ -110,6 +110,7 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <section class="band" id="loop"><div class="wrap">
 <h2>비결: 고치는 고리를 여러 번 돌기</h2>
 <p class="lead">한 번에 잘 만드는 것보다, 짧게 말하고 → 완성본을 받고 → 눈으로 보고 → 하나씩 고치는 고리를 3번 이상 도는 게 더 좋은 앱을 만들어요.</p>
+<details class="fold"><summary>자세히 보기</summary>
 <img src="img/c04-loop.png" alt="명세, 제작, 검수, 수정 네 단계가 원을 그리며 반복되는 그림" width="1280" height="720" loading="lazy">
 <div class="two">
 <figure style="margin:0"><img src="img/c04-spec.png" alt="명세서 한 장에 적을 여섯 항목" width="1280" height="720" loading="lazy"><figcaption class="mute">1. 명세: 하지 말 것과 완료 기준까지 한 장에</figcaption></figure>
@@ -117,11 +118,13 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <figure style="margin:0"><img src="img/c04-fix.png" alt="버전 1에서 잘린 칸을 버전 2에서 고친 휴대폰 화면 비교" width="1280" height="720" loading="lazy"><figcaption class="mute">3·4. 검수·수정: 한 번에 하나만, 한 문장으로</figcaption></figure>
 <figure style="margin:0"><img src="img/c04-check.png" alt="출처, 이상한 값, 휴대폰, 교차 검수 네 가지 체크리스트" width="1280" height="720" loading="lazy"><figcaption class="mute">검수 체크리스트</figcaption></figure>
 </div>
+</details>
 </div></section>
 
 <section class="band alt" id="principle"><div class="wrap">
 <h2>원리: 명령 → LLM → 코드</h2>
 <p class="lead">AI는 내 문장을 조각(토큰)으로 나누고, 학습한 수많은 코드 패턴 가운데 가장 잘 맞는 조각을 한 조각씩 이어 써요. 그래서 명령이 분명할수록 원하는 코드에 정확히 맞고, 모호하면 평균적인 코드가 나와요.</p>
+<details class="fold"><summary>자세히 보기</summary>
 <img src="img/c04-match.png" alt="내 명령이 LLM을 거쳐 코드로 맞춰지는 과정과, 설정 파일을 심으면 같은 조건이 매번 붙는다는 설명 그림" width="1280" height="560" loading="lazy">
 <div class="scroll" tabindex="0" role="region" aria-label="표 2, 옆으로 밀어 보기"><table>
 <thead><tr><th>명령형 프롬프트 규칙</th><th>아쉬운 예</th><th>좋은 예</th></tr></thead>
@@ -139,11 +142,13 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <figure style="margin:0"><video src="c04-clip2.mp4" poster="img/c04-clip2.png" muted loop playsinline controls preload="none"></video><figcaption class="mute">② 한 번에 하나만 고치기</figcaption></figure>
 <figure style="margin:0"><video src="c04-clip3.mp4" poster="img/c04-clip3.png" muted loop playsinline controls preload="none"></video><figcaption class="mute">③ 내 에이전트에 강의 규칙 심기</figcaption></figure>
 </div>
+</details>
 </div></section>
 
 <section class="band" id="agent"><div class="wrap">
 <h2>내 에이전트에 강의 규칙 심기</h2>
 <p class="lead">아래 설정 프롬프트를 내 AI에 한 번 넣어 두면, 배치파일처럼 매번 같은 규칙(한 파일 웹앱, 안전 규칙, 한 번에 하나 고치기)이 먼저 적용돼서 앱 만들기가 쉬워져요.</p>
+<details class="fold"><summary>자세히 보기</summary>
 <ol>
 <li><b>Claude:</b> 프로젝트를 만들고 프로젝트 지침에 붙여 넣거나, 파일을 프로젝트 지식으로 올려요.</li>
 <li><b>ChatGPT:</b> 맞춤 GPT 지침에 붙여 넣거나, 새 대화 첫 메시지로 보내요.</li>
@@ -188,11 +193,13 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 
 이 설정을 이해했으면 &quot;설정 완료&quot;라고만 답해.</textarea>
 <div class="row"><button class="btn" type="button" data-copy="pSetup">설정 프롬프트 복사</button><a class="btn ghost" href="downloads/c04-agent-setup.md" download>파일로 받기</a></div>
+</details>
 </div></section>
 
 <section class="band" id="methods"><div class="wrap">
 <h2>개발 방법 4가지</h2>
 <p class="lead">방법마다 AI가 하는 일과 내가 직접 하는 일을 나눠 봐요.</p>
+<details class="fold"><summary>자세히 보기</summary>
 
 <div class="step"><h3><span class="num">1</span>채팅으로 만들기</h3>
 <p>설치 없이 Claude·ChatGPT·Gemini 대화창에 명세서를 붙여 한 파일 웹앱을 받아요. 아래 실습 키트에 붙여 미리보기하고 고쳐요.</p></div>
@@ -250,11 +257,13 @@ pause</pre></div>
 <textarea id="pVoice" class="code" readonly>지금 앱에 음성 알림 기능을 넣어 주세요. 표의 각 약 옆에 "읽어 주기" 버튼을 달고, 누르면 브라우저 내장 음성(Web Speech API, speechSynthesis)으로 "○○ 드실 시간이에요"를 한국어로 읽어 주세요. 외부 서비스나 키는 쓰지 마세요. 고친 전체 코드를 주세요.</textarea>
 <div class="row"><button class="btn" type="button" data-copy="pVoice">음성 요청문 복사</button></div>
 <p class="mute" style="font-size:14px">요금은 2026년 12월 16일 <a href="https://elevenlabs.io/pricing">ElevenLabs 요금 페이지</a>, Claude in Chrome 조건은 <a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome">Claude 도움말</a> 기준이에요.</p></div>
+</details>
 </div></section>
 
 <section class="band alt" id="tools"><div class="wrap">
 <h2>어떤 AI로 만들까요</h2>
 <p class="lead">수업에서는 설치 없이 미리보기가 되는 Claude, ChatGPT, Gemini Canvas 중 하나로 만들고, 다른 하나로 검토받아요. 나머지는 심화용이에요.</p>
+<details class="fold"><summary>자세히 보기</summary>
 <div class="scroll" tabindex="0" role="region" aria-label="표 5, 옆으로 밀어 보기"><table>
 <thead><tr><th>도구</th><th>만드는 방식</th><th>무료 범위</th><th>추천 쓰임</th></tr></thead>
 <tbody>
@@ -267,6 +276,7 @@ pause</pre></div>
 <tr><td>Perplexity Labs</td><td>조사 결과로 보고서·대시보드·간단한 웹앱</td><td>Pro 구독 필요</td><td>자료 조사</td></tr>
 </tbody></table></div>
 <p class="mute" style="font-size:14px">2026년 12월 16일 각 공식 페이지 기준이에요. 요금과 한도는 자주 바뀌어요.</p>
+</details>
 </div></section>
 
 <section class="band" id="kit"><div class="wrap">
