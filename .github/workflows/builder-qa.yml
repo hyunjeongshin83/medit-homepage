@@ -2,9 +2,9 @@ name: 앱 만들기 챗봇 자동 점검
 on:
   push:
     branches: [main]
-    paths: ['dev-desk/builder.html', 'dev-desk/tests/**', '.github/workflows/builder-qa.yml']
+    paths: ['dev-desk/builder.html', 'dev-desk/builder.js', 'dev-desk/tests/**', '.github/workflows/builder-qa.yml']
   pull_request:
-    paths: ['dev-desk/builder.html', 'dev-desk/tests/**', '.github/workflows/builder-qa.yml']
+    paths: ['dev-desk/builder.html', 'dev-desk/builder.js', 'dev-desk/tests/**', '.github/workflows/builder-qa.yml']
   schedule:
     - cron: '0 22 * * *'   # 매일 오전 7시(한국 시간)
   workflow_dispatch:
