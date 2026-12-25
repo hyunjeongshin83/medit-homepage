@@ -90,6 +90,8 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 
 <section class="band alt" id="plan"><div class="wrap">
 <h2>4시간 시간표</h2>
+<p class="lead">열기 → 기획 → 원리 → 방법 1~4 → 검수 → 공유 순서로 4시간을 써요. 휴식은 두 번이에요.</p>
+<details class="fold"><summary>자세히 보기<span class="sr">: 4시간 시간표</span></summary>
 <div class="scroll" tabindex="0" role="region" aria-label="표 1, 옆으로 밀어 보기"><table>
 <thead><tr><th>시간</th><th>단계</th><th>하는 일</th><th>결과물</th></tr></thead>
 <tbody>
@@ -105,6 +107,7 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <tr><td>3:15–3:45</td><td>검수·수정 루프</td><td>완료 기준으로 검수, 구현 점검을 다른 AI로 다시 돌려 비교, 만족도 점수, 휴대폰 화면, 이상한 값</td><td>수정 기록 3회, 체크리스트</td></tr>
 <tr><td>3:45–4:00</td><td>공유·회고</td><td>사후 진단, 루브릭, 설계 의도 3줄, 제출 기록 복사 (클릭 강의 39~40장)</td><td>제출물 4가지</td></tr>
 </tbody></table></div>
+</details>
 </div></section>
 
 <section class="band" id="loop"><div class="wrap">
@@ -353,20 +356,24 @@ pause</pre></div>
 <section class="band" id="quiz"><div class="wrap">
 <h2>사전·사후 진단</h2>
 <p class="lead">같은 8문항을 수업 처음과 끝에 풀어요. 점수는 이 브라우저에만 남아요.</p>
+<details class="fold"><summary>자세히 보기<span class="sr">: 사전·사후 진단</span></summary>
 <div class="row"><button class="btn ghost" type="button" id="modePre" aria-pressed="true">사전</button><button class="btn ghost" type="button" id="modePost" aria-pressed="false">사후</button></div>
 <form id="quizForm"></form>
 <div class="row"><button class="btn" type="button" id="grade">채점하기</button></div>
 <p id="quizResult" class="score" aria-live="polite"></p>
+</details>
 </div></section>
 
 <section class="band alt" id="rubric"><div class="wrap">
 <h2>결과물 루브릭</h2>
 <p class="lead">항목마다 1~4점으로 스스로 매기고, 튜터가 확인해요.</p>
+<details class="fold"><summary>자세히 보기<span class="sr">: 결과물 루브릭</span></summary>
 <div class="scroll" tabindex="0" role="region" aria-label="표 7, 옆으로 밀어 보기"><table>
 <thead><tr><th>항목</th><th>1점</th><th>4점</th><th>내 점수</th></tr></thead>
 <tbody id="rubricBody"></tbody>
 </table></div>
 <p class="score" id="rubricTotal" aria-live="polite"></p>
+</details>
 </div></section>
 
 <section class="band" id="rules"><div class="wrap">
