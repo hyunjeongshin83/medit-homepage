@@ -140,7 +140,7 @@
       if (!info.shown) return;
       var set = chars[info.key] || (chars[info.key] = new Set());
       for (var ch of n.nodeValue) { var cp = ch.codePointAt(0); if (cp > 32) set.add(cp); }
-      if (info.top === undefined) { var rc = el.getBoundingClientRect(); info.top = rc.top < innerHeight && rc.bottom > 0; }
+      if (twoStep && info.top === undefined) { var rc = el.getBoundingClientRect(); info.top = rc.top < innerHeight && rc.bottom > 0; }
       if (info.top) {
         var set1 = top1[info.key] || (top1[info.key] = new Set());
         for (var ch1 of n.nodeValue) { var cp1 = ch1.codePointAt(0); if (cp1 > 32) set1.add(cp1); }
