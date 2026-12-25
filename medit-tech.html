@@ -100,7 +100,7 @@ body{cursor:none}.xh-cursor{position:fixed;width:34px;height:52px;pointer-events
 @media (max-width:768px){footer{padding-bottom:5.5rem}#bk-submit{width:100%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}}
 </style>
-<script src="vendor/tone/Tone.js"></script>
+<script>/* Tone.js(349KB)는 첫 클릭·키·터치 때 불러와요(첫 화면 속도). 소리는 브라우저 정책상 원래 첫 동작 뒤에만 나요. */(function(){var d=0,E=["pointerdown","keydown","touchstart"];function L(){if(d)return;d=1;E.forEach(function(e){removeEventListener(e,L,true)});var s=document.createElement("script");s.src="vendor/tone/Tone.js";s.onload=function(){if(typeof initSampler==="function")initSampler()};document.head.appendChild(s)}E.forEach(function(e){addEventListener(e,L,{capture:true,passive:true})})})();</script>
 
 <style>
 /* 새 로고 스타일 */
