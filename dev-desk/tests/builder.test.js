@@ -1,7 +1,8 @@
 // MedIT 앱 만들기 챗봇 자동 점검 (체험 모드 + 가짜 응답). 실패하면 exit 1.
 const {JSDOM} = require('jsdom'); const fs = require('fs'); const path = require('path'); const assert = require('assert');
 const file = process.argv[2] || path.join(__dirname, '..', 'builder.html');
-const html = fs.readFileSync(file, 'utf8');
+/* builder.html 은 스크립트를 builder.js 로 따로 둬요. 시험에서는 그 자리에 내용을 넣어 그대로 돌려요. */
+const html = fs.readFileSync(file, 'utf8').replace(/<script src="builder\.js[^"]*"><\/script>/, () => '<script>' + fs.readFileSync(path.join(path.dirname(file), 'builder.js'), 'utf8') + '<\/script>');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const B = (d, t) => [...d.querySelectorAll('button')].find(b => b.textContent === t);
 const results = [];
