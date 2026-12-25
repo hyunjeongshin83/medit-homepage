@@ -1,8 +1,8 @@
 // 진단용(임시): 점검 컴퓨터와 같은 조건에서 공개 홈페이지의 LCP 요소와 시각을 적어요. 읽기만 해요.
 import puppeteer from 'puppeteer';
-const URL = process.argv[2] || 'https://hyunjeongshin83.github.io/medit-homepage/';
+const URLS = (process.argv[2] || 'https://hyunjeongshin83.github.io/medit-homepage/').split(',');
 const b = await puppeteer.launch({ args: ['--no-sandbox'] });
-for (let run = 1; run <= 3; run++) {
+for (const URL of URLS) for (let run = 1; run <= 3; run++) {
   const ctx = await b.createBrowserContext();
   const p = await ctx.newPage();
   await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
@@ -27,7 +27,7 @@ for (let run = 1; run <= 3; run++) {
       res: performance.getEntriesByType('resource').filter(x => /\.(css|js)(\?|$)/.test(x.name)).map(x => Math.round(x.startTime) + '-' + Math.round(x.responseEnd) + ' ' + x.name.split('/').pop())
     };
   });
-  console.log('RUN', run, JSON.stringify(r));
+  console.log('RUN', URL.split('/').slice(-2).join('/'), run, 'LCP', (r.lcp[r.lcp.length-1]||[])[0], (r.lcp[r.lcp.length-1]||[])[1], JSON.stringify(r));
   await ctx.close();
 }
 await b.close();

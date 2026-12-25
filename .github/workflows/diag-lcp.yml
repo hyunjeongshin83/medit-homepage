@@ -1,8 +1,8 @@
-# 진단용(임시, 끝나면 지워요): 공개 홈페이지 LCP를 QA 점검 컴퓨터와 같은 조건으로 재요. 읽기만 해요.
+# 진단용(임시, 끝나면 지워요): 홈페이지 LCP를 QA 점검 컴퓨터와 같은 조건으로, 지금 공개본(main)과 고친 판을 같은 컴퓨터에서 견줘요. 읽기만 해요.
 name: diag-lcp
 on:
   pull_request:
-    paths: ['.github/diag/**', '.github/workflows/diag-lcp.yml']
+    paths: ['.github/diag/**', '.github/workflows/diag-lcp.yml', 'index.html']
 permissions:
   contents: read
 jobs:
@@ -10,8 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { path: site/fix }
+      - uses: actions/checkout@v4
+        with: { path: site/base, ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: npm i --no-save --no-audit --no-fund puppeteer@24
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
-      - run: node .github/diag/lcp.mjs
+      - run: (cd site && python3 -m http.server 8800 >/dev/null 2>&1 &) && sleep 2 && node site/fix/.github/diag/lcp.mjs http://localhost:8800/base/,http://localhost:8800/fix/,http://localhost:8800/base/,http://localhost:8800/fix/
