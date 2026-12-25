@@ -37,7 +37,7 @@ h3{font-size:19px;margin:0 0 6px;color:var(--lblue)}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start;margin-top:20px}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 table{border-collapse:collapse;width:100%;margin-top:16px}
 th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mute);font-weight:600;font-size:14px}
@@ -86,10 +86,11 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <div class="row"><a class="btn" href="#kit">실습 시작하기</a><a class="btn ghost" href="c04-lecture.html">클릭 강의 보기</a><a class="btn ghost" href="#quiz">사전 진단 풀기</a></div>
 <p class="mute" style="font-size:14px;margin-top:14px">이 페이지에 적는 내용은 내 브라우저에만 저장돼요. 어디로도 보내지 않아요. AI는 각자 쓰는 Claude나 ChatGPT(무료판 가능)를 써요.</p>
 </div></header>
+<main>
 
 <section class="band alt" id="plan"><div class="wrap">
 <h2>4시간 시간표</h2>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table>
 <thead><tr><th>시간</th><th>단계</th><th>하는 일</th><th>결과물</th></tr></thead>
 <tbody>
 <tr><td>0:00–0:10</td><td>열기</td><td>사전 진단, 안전 규칙, 오늘 결과물 4가지 (클릭 강의 1~3장)</td><td>사전 점수</td></tr>
@@ -122,7 +123,7 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <h2>원리: 명령 → LLM → 코드</h2>
 <p class="lead">AI는 내 문장을 조각(토큰)으로 나누고, 학습한 수많은 코드 패턴 가운데 가장 잘 맞는 조각을 한 조각씩 이어 써요. 그래서 명령이 분명할수록 원하는 코드에 정확히 맞고, 모호하면 평균적인 코드가 나와요.</p>
 <img src="img/c04-match.png" alt="내 명령이 LLM을 거쳐 코드로 맞춰지는 과정과, 설정 파일을 심으면 같은 조건이 매번 붙는다는 설명 그림" width="1280" height="560" loading="lazy">
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table>
 <thead><tr><th>명령형 프롬프트 규칙</th><th>아쉬운 예</th><th>좋은 예</th></tr></thead>
 <tbody>
 <tr><td>동사로 끝내기</td><td>표가 좀 별로인 것 같아요</td><td>표를 휴대폰 한 줄에 보이게 해 주세요</td></tr>
@@ -205,10 +206,11 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <li><b>실행은 선택:</b> 내 컴퓨터에서만, 관리자 권한 창은 내가 직접 허락해요.</li>
 <li><b>멈춤 신호:</b> 모르는 주소에서 받아 바로 실행하는 줄, 비밀번호를 묻는 줄, 백신을 끄라는 줄이 있으면 실행하지 않아요.</li>
 </ol>
+<label for="pInstall">설치 요청문</label>
 <textarea id="pInstall" class="code" readonly>윈도우에서 winget으로 Node.js LTS, Git, VS Code를 설치하는 install.bat 파일을 만들어 주세요. 줄마다 한국어 설명(REM)을 달고, 마지막에 설치가 됐는지 확인하는 명령을 넣어 주세요. 인터넷 주소에서 파일을 받아 바로 실행하는 명령은 쓰지 마세요.</textarea>
 <div class="row"><button class="btn" type="button" data-copy="pInstall">요청문 복사</button></div>
 <p class="mute" style="margin-top:14px">이런 모양이 나오면 정상이에요.</p>
-<pre class="code" style="background:#0f0f14;border-radius:10px;padding:14px;overflow-x:auto;font-size:13px">@echo off
+<pre class="code" tabindex="0" aria-label="install.bat 예시" style="background:#0f0f14;border-radius:10px;padding:14px;overflow-x:auto;font-size:13px">@echo off
 REM 1) Node.js(웹앱 실행 도구) 설치
 winget install -e --id OpenJS.NodeJS.LTS
 REM 2) Git(버전 기록 도구) 설치
@@ -222,7 +224,7 @@ pause</pre></div>
 
 <div class="step"><h3><span class="num">3</span>데이터베이스(DB) 붙이기</h3>
 <p>모든 앱에 DB가 필요하지는 않아요. 계산·정보 보기 앱은 저장 없이 끝나요. 나 혼자 한 기기에서 쓰면 브라우저 저장, 여러 명·여러 기기가 같이 보면 DB를 붙여요. 기획서 완료 기준에 "새로고침해도 남는다"가 있을 때만 이 단계를 해요.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table>
 <thead><tr><th>방식</th><th>데이터 위치</th><th>AI가 하는 일</th><th>내가 직접 하는 일</th><th>수업</th></tr></thead>
 <tbody>
 <tr><td>브라우저 저장</td><td>내 기기</td><td>저장·불러오기 코드</td><td>없음</td><td>저장이 필요한 앱</td></tr>
@@ -230,6 +232,7 @@ pause</pre></div>
 <tr><td>Supabase(클라우드 DB)</td><td>Supabase 서버</td><td>테이블 SQL, 앱 연결 코드</td><td>가입, 프로젝트 만들기, 키 복사, 접근 규칙(RLS) 켜기</td><td>시연</td></tr>
 <tr><td>Claude in Chrome에 맡기기</td><td>Supabase나 시트</td><td>브라우저 화면을 눌러 테이블 만들기·설정 대신 진행</td><td>가입, 로그인, 비밀번호·키 입력, 약관 동의, 결제</td><td>시연</td></tr>
 </tbody></table></div>
+<label for="pDb">DB 요청문</label>
 <textarea id="pDb" class="code" readonly>지금 앱에 복약 기록 저장 기능을 넣어 주세요. 브라우저 저장(localStorage)에 약 이름, 시간, 먹음 여부를 저장하고, 새로고침해도 남게 해 주세요. 개인정보는 저장하지 마세요. 고친 전체 코드를 주세요.</textarea>
 <div class="row"><button class="btn" type="button" data-copy="pDb">DB 요청문 복사</button></div>
 <p style="margin-top:14px"><b>로그인은 "안내는 AI, 입력은 나":</b> AI 에이전트가 로그인 화면까지 데려다 주면, "직접 로그인해 주세요" 카드나 화면 넘겨받기로 내가 아이디·비밀번호·인증번호를 넣어요. 끝나면 "완료"를 누르고 AI가 다음 작업을 이어요. 채팅으로 비밀번호를 달라고 하면 주지 않아요.</p>
@@ -237,12 +240,13 @@ pause</pre></div>
 
 <div class="step"><h3><span class="num">4</span>기능 달기: 음성 알림</h3>
 <p>"예시약 A 드실 시간이에요"라고 앱이 말하게 해요.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table>
 <thead><tr><th>방법</th><th>비용</th><th>목소리</th><th>내가 하는 일</th></tr></thead>
 <tbody>
 <tr><td>직접 개발(브라우저 내장 음성, Web Speech API)</td><td>0원</td><td>기기 기본 목소리</td><td>아래 요청문 보내기</td></tr>
 <tr><td>유료 음성 서비스(ElevenLabs)</td><td>무료 월 1만 크레딧, Starter 월 $6, Creator 월 $22</td><td>사람에 가까운 목소리</td><td>가입, API 키 발급(키는 서버에만)</td></tr>
 </tbody></table></div>
+<label for="pVoice">음성 요청문</label>
 <textarea id="pVoice" class="code" readonly>지금 앱에 음성 알림 기능을 넣어 주세요. 표의 각 약 옆에 "읽어 주기" 버튼을 달고, 누르면 브라우저 내장 음성(Web Speech API, speechSynthesis)으로 "○○ 드실 시간이에요"를 한국어로 읽어 주세요. 외부 서비스나 키는 쓰지 마세요. 고친 전체 코드를 주세요.</textarea>
 <div class="row"><button class="btn" type="button" data-copy="pVoice">음성 요청문 복사</button></div>
 <p class="mute" style="font-size:14px">요금은 2026년 12월 16일 <a href="https://elevenlabs.io/pricing">ElevenLabs 요금 페이지</a>, Claude in Chrome 조건은 <a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome">Claude 도움말</a> 기준이에요.</p></div>
@@ -251,7 +255,7 @@ pause</pre></div>
 <section class="band alt" id="tools"><div class="wrap">
 <h2>어떤 AI로 만들까요</h2>
 <p class="lead">수업에서는 설치 없이 미리보기가 되는 Claude, ChatGPT, Gemini Canvas 중 하나로 만들고, 다른 하나로 검토받아요. 나머지는 심화용이에요.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table>
 <thead><tr><th>도구</th><th>만드는 방식</th><th>무료 범위</th><th>추천 쓰임</th></tr></thead>
 <tbody>
 <tr><td>Claude</td><td>대화로 설명하면 한 파일 앱을 바로 미리보기</td><td>무료판 시작 가능(사용량 제한)</td><td>C04 기본</td></tr>
@@ -317,7 +321,7 @@ pause</pre></div>
 <label for="q_want">어떻게 바뀌면 좋겠나요</label><input type="text" id="q_want" placeholder="예: 한 줄에 다 보이게 해 주세요">
 <label for="prompt2">수정 요청문</label><textarea id="prompt2" class="code" readonly></textarea>
 <div class="row"><button class="btn" type="button" data-copy="prompt2">수정 요청문 복사</button><button class="btn ghost" type="button" id="addLog">루프 기록에 추가</button></div>
-<div class="scroll"><table id="log"><thead><tr><th>회차</th><th>고친 한 가지</th><th>결과</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table id="log"><thead><tr><th>회차</th><th>고친 한 가지</th><th>결과</th><th><span class="sr">지우기</span></th></tr></thead><tbody></tbody></table></div>
 </div>
 
 <div class="step" id="s4">
@@ -348,7 +352,7 @@ pause</pre></div>
 <section class="band alt" id="rubric"><div class="wrap">
 <h2>결과물 루브릭</h2>
 <p class="lead">항목마다 1~4점으로 스스로 매기고, 튜터가 확인해요.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="표, 옆으로 밀어 보기"><table>
 <thead><tr><th>항목</th><th>1점</th><th>4점</th><th>내 점수</th></tr></thead>
 <tbody id="rubricBody"></tbody>
 </table></div>
@@ -367,6 +371,7 @@ pause</pre></div>
 </div>
 </div></section>
 
+</main>
 <footer class="band"><div class="wrap">MedIT · 공통교육 C04 생성형 AI 바이브코딩 기초 실습 키트</div></footer>
 <div class="toast" id="toast" role="status"></div>
 
