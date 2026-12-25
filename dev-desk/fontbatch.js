@@ -1,3 +1,4 @@
+/* 예전 주소 호환용 복사본이에요. 고칠 때는 vendor/fontbatch.js 를 고치고 여기에 복사해요. */
 /* 웹 글꼴 한 번에 바꾸기 (2026-12-25)
    한글 글꼴은 조각(파일) 수십 개로 나뉘어 와요. 조각이 하나 올 때마다 브라우저가 화면 전체를 다시 그려서,
    느린 휴대폰에서는 첫 화면이 뜬 뒤 1초 넘게 눌러도 반응이 늦었어요.
@@ -8,6 +9,7 @@
   var me = document.currentScript;
   var url = me && me.getAttribute('data-css');
   if (!url) return;
+  url = new URL(url, document.baseURI).href;
   var done = false;
   function fallback() {
     if (done) return;
@@ -47,27 +49,33 @@
       var a = parseInt(ab[0].replace(/\?/g, '0'), 16), z = ab[1] ? parseInt(ab[1], 16) : parseInt(ab[0].replace(/\?/g, 'F'), 16);
       if (!isNaN(a) && !isNaN(z)) ranges.push([a, z]);
     });
+    var ws = prop(b, 'font-weight') || '400', wp = ws.split(/\s+/).map(function (x) { return parseInt(x, 10); });
+    /* 글꼴 파일 주소는 CSS 파일 자리를 기준으로 바꿔 둬요(사이트 안 글꼴). */
+    var src = prop(b, 'src').replace(/url\((['"]?)([^'")]+)\1\)/g, function (_, q, u) { return 'url("' + new URL(u, url).href + '")'; });
     return {
       fam: prop(b, 'font-family').replace(/['"]/g, ''),
-      w: parseInt(prop(b, 'font-weight'), 10) || 400,
+      ws: ws,
+      lo: wp[0] || 400,
+      hi: wp[1] || wp[0] || 400,
       st: prop(b, 'font-style') || 'normal',
-      src: prop(b, 'src'),
+      src: src,
       ur: prop(b, 'unicode-range'),
       ranges: ranges
     };
   }
 
-  /* CSS 글꼴 고르기 규칙(굵기)을 따라, 그 굵기를 그리는 데 쓰일 굵기를 골라요. */
-  function pickWeight(want, have) {
-    if (have.indexOf(want) >= 0) return want;
-    var lo = have.filter(function (w) { return w < want; }).sort(function (a, b) { return b - a; });
-    var hi = have.filter(function (w) { return w > want; }).sort(function (a, b) { return a - b; });
+  /* CSS 글꼴 고르기 규칙(굵기)을 따라, 그 굵기를 그리는 데 쓰일 글꼴(굵기 범위)을 골라요. */
+  function pickWeight(want, list) {
+    for (var i = 0; i < list.length; i++) if (list[i].lo <= want && want <= list[i].hi) return list[i].ws;
+    var below = list.filter(function (x) { return x.hi < want; }).sort(function (a, b) { return b.hi - a.hi; });
+    var above = list.filter(function (x) { return x.lo > want; }).sort(function (a, b) { return a.lo - b.lo; });
     if (want >= 400 && want <= 500) {
-      if (want === 400 && have.indexOf(500) >= 0) return 500;
-      return lo.length ? lo[0] : hi[0];
+      var to500 = above.filter(function (x) { return x.lo <= 500; });
+      if (want === 400 && to500.length) return to500[0].ws;
+      return below.length ? below[0].ws : (above.length ? above[0].ws : null);
     }
-    if (want > 500) return hi.length ? hi[0] : lo[0];
-    return lo.length ? lo[0] : hi[0];
+    if (want > 500) return above.length ? above[0].ws : (below.length ? below[0].ws : null);
+    return below.length ? below[0].ws : (above.length ? above[0].ws : null);
   }
 
   function run(css) {
@@ -76,7 +84,9 @@
     var faces = [];
     chunked(blocks, 120, function (b) {
       var e = b.indexOf('}');
-      faces.push(parseFace(e < 0 ? b : b.slice(0, e)));
+      var f = parseFace(e < 0 ? b : b.slice(0, e));
+      f.i = faces.length;
+      faces.push(f);
     }, function () { if (!faces.length) fallback(); else later(function () { collect(faces); }); });
   }
 
@@ -85,21 +95,27 @@
     /* 글꼴 이름·모양·굵기마다 범위를 정렬해 두고 반씩 나눠 찾아요. */
     var groups = {}, weights = {};
     faces.forEach(function (f) {
-      var fam = f.fam.toLowerCase(), gk = fam + '|' + f.st + '|' + f.w;
+      var fam = f.fam.toLowerCase(), gk = fam + '|' + f.st + '|' + f.ws;
       (groups[gk] = groups[gk] || []);
       f.ranges.forEach(function (r) { groups[gk].push([r[0], r[1], f]); });
       var wk = fam + '|' + f.st;
       weights[wk] = weights[wk] || [];
-      if (weights[wk].indexOf(f.w) < 0) weights[wk].push(f.w);
+      if (!weights[wk].some(function (x) { return x.ws === f.ws; })) weights[wk].push({ ws: f.ws, lo: f.lo, hi: f.hi });
     });
-    Object.keys(groups).forEach(function (k) { groups[k].sort(function (a, b) { return a[0] - b[0]; }); });
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k];
+      g.sort(function (a, b) { return a[0] - b[0]; });
+      /* 범위가 겹칠 수 있어서, 앞쪽 범위들의 가장 큰 끝값도 적어 둬요. */
+      var mx = -1;
+      g.forEach(function (r) { mx = Math.max(mx, r[1]); r[3] = mx; });
+    });
     function find(arr, cp) {
-      var lo = 0, hi = arr.length - 1;
-      while (lo <= hi) {
-        var mid = (lo + hi) >> 1, r = arr[mid];
-        if (cp < r[0]) hi = mid - 1; else if (cp > r[1]) lo = mid + 1; else return r[2];
-      }
-      return null;
+      var lo = 0, hi = arr.length - 1, last = -1;
+      while (lo <= hi) { var mid = (lo + hi) >> 1; if (arr[mid][0] <= cp) { last = mid; lo = mid + 1; } else hi = mid - 1; }
+      /* 여러 조각이 같은 글자를 가지면 브라우저처럼 CSS에서 나중에 적은 조각을 골라요. */
+      var best = null;
+      for (var k = last; k >= 0 && arr[k][3] >= cp; k--) if (arr[k][1] >= cp && (!best || arr[k][2].i > best.i)) best = arr[k][2];
+      return best;
     }
     var famKnown = {};
     faces.forEach(function (f) { famKnown[f.fam.toLowerCase()] = 1; });
@@ -122,8 +138,22 @@
       if (!info.shown) return;
       var set = chars[info.key] || (chars[info.key] = new Set());
       for (var ch of n.nodeValue) { var cp = ch.codePointAt(0); if (cp > 32) set.add(cp); }
-    }, function () { later(function () { resolve(faces, groups, weights, famKnown, find, chars); }); });
+    }, function () {
+      /* 입력칸의 안내 글자·값과 고른 항목 글자도 그 칸의 글꼴로 그려져요. */
+      document.querySelectorAll('input[placeholder],textarea[placeholder],input[value],textarea,select,button,[aria-label]').forEach(function (el) {
+        if (!el.getClientRects().length) return;
+        var t = (el.getAttribute('placeholder') || '') + (el.value || '') + (el.tagName === 'SELECT' && el.selectedOptions && el.selectedOptions[0] ? el.selectedOptions[0].text : '');
+        if (!t) return;
+        var cs = getComputedStyle(el);
+        var key = cs.fontFamily + '|' + (cs.fontStyle === 'normal' ? 'normal' : 'italic') + '|' + (parseInt(cs.fontWeight, 10) || 400);
+        var set = chars[key] || (chars[key] = new Set());
+        for (var ch of t) { var cp = ch.codePointAt(0); if (cp > 32) set.add(cp); }
+      });
+      later(function () { resolve(faces, groups, weights, famKnown, find, chars); });
+    });
   }
+
+  var GENERIC = /^(serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-[a-z-]+|emoji|math|fangsong|-apple-system|blinkmacsystemfont)$/;
 
   function resolve(faces, groups, weights, famKnown, find, chars) {
     if (done) return;
@@ -132,20 +162,25 @@
       var parts = key.split('|'), st = parts[1], w = parseInt(parts[2], 10);
       var stack = parts[0].split(',').map(function (s) { return s.trim().replace(/['"]/g, '').toLowerCase(); });
       var arrs = [];
-      for (var s = 0; s < stack.length && famKnown[stack[s]]; s++) {
-        var fam = stack[s], useSt = weights[fam + '|' + st] ? st : 'normal';
+      for (var s = 0; s < stack.length; s++) {
+        var fam = stack[s];
+        if (GENERIC.test(fam)) break; /* sans-serif 같은 기본 글꼴 이름에서 멈춰요 */
+        if (!famKnown[fam]) continue; /* 기기에 없을 수도 있는 글꼴(예: HCR Dotum)은 건너뛰고 다음 글꼴을 봐요 */
+        var useSt = weights[fam + '|' + st] ? st : 'normal';
         var ws = weights[fam + '|' + useSt];
         if (!ws) continue;
         arrs.push(groups[fam + '|' + useSt + '|' + pickWeight(w, ws)] || []);
       }
       if (!arrs.length) return;
+      /* 나중에 그려질 숫자·영문(예: 움직이는 글자, 시각)도 같은 때에 바꾸려고 기본 영문 조각은 늘 함께 받아요. */
+      [0x41, 0x61, 0x30].forEach(function (cp) { var f0 = find(arrs[0], cp); if (f0) needed.add(f0); });
       chars[key].forEach(function (cp) {
         for (var a = 0; a < arrs.length; a++) { var f = find(arrs[a], cp); if (f) { needed.add(f); break; } }
       });
     });
     var first = [], objs = [];
     faces.forEach(function (f) {
-      var ff = new FontFace(f.fam, f.src, { weight: String(f.w), style: f.st, unicodeRange: f.ur, display: 'swap' });
+      var ff = new FontFace(f.fam, f.src, { weight: f.ws, style: f.st, unicodeRange: f.ur, display: 'swap' });
       objs.push(ff);
       if (needed.has(f)) first.push(ff);
     });
@@ -162,8 +197,11 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(function (css) {
       /* 글이 다 그려진 뒤 필요한 글자를 세요. */
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { run(css); });
-      else run(css);
+      /* 다른 스크립트(defer)가 화면을 다 만든 뒤(DOMContentLoaded 다음)에 세요. */
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var dclDone = document.readyState === 'complete' || (nav && nav.domContentLoadedEventEnd > 0);
+      if (dclDone) run(css);
+      else document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { run(css); }, 0); });
     })
     .catch(fallback);
 })();
