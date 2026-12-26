@@ -190,14 +190,16 @@
     var needed = need(chars, true);
     var neededTop = need(top1, false);
     var objs = [], topObjs = [], restObjs = [];
-    faces.forEach(function (f) {
+    /* 글꼴 조각(개발 창구는 870개쯤) 만들기도 잘게 나눠서, 그 사이 누름이 먼저 처리되게 해요. */
+    chunked(faces, 150, function (f) {
       var ff = new FontFace(f.fam, f.src, { weight: f.ws, style: f.st, unicodeRange: f.ur, display: 'swap' });
       objs.push({ ff: ff, f: f });
       if (twoStep && neededTop.has(f)) topObjs.push(ff); else if (needed.has(f)) restObjs.push(ff);
-    });
+    }, start);
     function loadAll(list) { return Promise.all(list.map(function (ff) { return ff.load().catch(function () {}); })); }
     /* 1) 첫 화면에 보이는 글자의 조각을 먼저 받아 바꿔요(첫 화면이 빨리 제 모양이 돼요).
        2) 나머지 조각을 다 받으면 한 번 더 바꾸고, 남은 조각은 필요할 때 받게 넣어 둬요. 다시 그리기는 두 번이에요. */
+    function start() {
     loadAll(topObjs).then(function () {
       if (done) return;
       topObjs.forEach(function (ff) { document.fonts.add(ff); });
@@ -208,6 +210,7 @@
       clearTimeout(timer);
       objs.forEach(function (o) { if (topObjs.indexOf(o.ff) < 0) document.fonts.add(o.ff); });
     });
+    }
   }
 
   fetch(url)
