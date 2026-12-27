@@ -1,0 +1,20 @@
+name: csp-hash
+# 쪽 안 스크립트를 고치고 등록값(해시)을 다시 적지 않으면, 공개된 쪽에서 그 스크립트가 막혀요.
+# 그래서 고칠 때마다 적힌 해시가 지금 스크립트와 같은지 봐요. 다르면 node tools/csp-hash.mjs --write 를 돌려 주세요.
+on:
+  pull_request:
+    paths: ['**.html', 'js/**', 'tools/csp-hash.mjs', '.github/workflows/csp-hash.yml']
+  push:
+    branches: [main]
+    paths: ['**.html', 'js/**', 'tools/csp-hash.mjs', '.github/workflows/csp-hash.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/csp-hash.mjs --check
