@@ -2,15 +2,16 @@
 // node tools/csp-hash.mjs --write : 각 쪽의 CSP script-src 에 지금 스크립트의 해시를 다시 적어요.
 // node tools/csp-hash.mjs --check : 적힌 해시와 지금 스크립트가 다르면 실패해요(스크립트를 고친 뒤 --write 를 잊으면 여기서 걸려요).
 // 해시가 하나라도 있으면 브라우저는 'unsafe-inline' 을 무시해요. 'unsafe-inline' 은 아주 오래된 브라우저용으로만 남겨 둬요.
-// 앱 만들기(builder.html·builder_sc.html)는 미리보기가 같은 정책을 물려받고 eval 이 필요해서 넣지 않았어요.
+// 학생 코드를 미리보기 하는 쪽(앱 만들기 builder.html·builder_sc.html, C04 c04.html, 시험 test.html)은
+// 미리보기(srcdoc)가 이 정책을 물려받아 학생 코드의 스크립트가 막히므로 넣지 않았어요.
 import fs from 'fs';
 import crypto from 'crypto';
 
 export const PAGES = [
   'index.html', 'medit-en.html', 'medit-tech.html',
   'dev-desk/index.html', 'dev-desk/issues.html', 'dev-desk/setup.html', 'dev-desk/survey.html',
-  'dev-desk/c04.html', 'dev-desk/c04-lecture.html', 'dev-desk/books.html', 'dev-desk/devknow.html',
-  'dev-desk/en.html', 'dev-desk/test.html', 'dev-desk/winfix.html'
+  'dev-desk/c04-lecture.html', 'dev-desk/books.html', 'dev-desk/devknow.html',
+  'dev-desk/en.html', 'dev-desk/winfix.html'
 ];
 // 스크립트 파일이 innerHTML 로 만드는 단추의 on… 값이에요. 그 파일에서 바꾸면 여기도 바꿔요.
 export const DYNAMIC_HANDLERS = { 'index.html': ['refreshKaersData()'] };
