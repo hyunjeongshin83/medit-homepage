@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https:; frame-src 'self' https: blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https: 'sha256-r7VcMLMaw2j2uIq/UsmyifTvklxmiCcPSJwf4VEJIvY=' 'sha256-f+ZAdkN8M5elchBwN0MuLgym6zZqiv6sn81Q0ayWHhI='; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https:; frame-src 'self' https: blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>바이브코딩 기초 실습 키트 · 숙명 바이브 Rx 개발 창구</title>
 <link rel="icon" type="image/png" href="pour_icon.png">
 <meta name="claude:search" content="바이브코딩 기초 실습 키트예요. 기획서를 쓰고 AI 요청문을 만들고, 받은 코드를 미리보기하며 수정 기록과 자가 진단, 루브릭을 채워요.">
@@ -437,7 +437,9 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',(
 
 if(st.code)$('code').value=st.code;
 $('code').addEventListener('input',()=>{st.code=$('code').value;save()});
-$('run').addEventListener('click',()=>{$('preview').srcdoc=$('code').value||'<p style="font-family:sans-serif;padding:20px">코드를 붙여 넣어 주세요.</p>'});
+// 학생 코드는 미리보기 전용 쪽(preview-frame.html)에서만 돌려요. 이 쪽은 등록한 스크립트만 돌게 막혀 있어요.
+const runPreview=html=>{const f=$('preview');f.onload=()=>{f.onload=null;f.contentWindow.postMessage({t:'medit-preview',html},'*')};f.src='preview-frame.html?'+Date.now()};
+$('run').addEventListener('click',()=>runPreview($('code').value||'<p style="font-family:sans-serif;padding:20px">코드를 붙여 넣어 주세요.</p>'));
 const setView=ph=>{$('preview').classList.toggle('phone',ph);$('viewPhone').setAttribute('aria-pressed',ph);$('viewPc').setAttribute('aria-pressed',!ph)};
 $('viewPc').addEventListener('click',()=>setView(false));$('viewPhone').addEventListener('click',()=>setView(true));
 function renderVers(){const s=$('versions');s.innerHTML='';st.versions.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`버전 ${i+1} · ${v.t}`;s.appendChild(o)});if(st.versions.length)s.value=st.versions.length-1}
