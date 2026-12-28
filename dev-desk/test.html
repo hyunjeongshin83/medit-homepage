@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https: blob:; worker-src 'self' https: blob:; style-src 'self' 'unsafe-inline' https: data: blob:; font-src 'self' https: data: blob:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https: wss: data: blob:; frame-src 'self' https: blob: data:; object-src 'none'; base-uri 'self' https:; form-action 'self' https:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https: blob: 'unsafe-hashes' 'sha256-wX1Bu/HGgf5A4bj3cUrPCEJJUrEWd0FgMavYtp3EN8k=' 'sha256-f+ZAdkN8M5elchBwN0MuLgym6zZqiv6sn81Q0ayWHhI=' 'sha256-GZIcz60Uwd6wT3vaYke/atSr53TehbYAPepOa3d03Vw='; worker-src 'self' https: blob:; style-src 'self' 'unsafe-inline' https: data: blob:; font-src 'self' https: data: blob:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https: wss: data: blob:; frame-src 'self' https: blob: data:; object-src 'none'; base-uri 'self' https:; form-action 'self' https:">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>개발자 테스트 | 숙명 바이브 Rx 개발 창구</title>
 <link rel="icon" type="image/png" href="pour_icon.png">
@@ -234,7 +234,8 @@ function showCode(){
   const code=$("t-code").value;
   if(!code.trim()){ pvMsg.textContent="붙여 넣은 코드가 없어요."; return; }
   const doc=/<html|<body|<!doctype/i.test(code)?code:'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body>'+code+'</body>';
-  pv.removeAttribute("src"); pv.srcdoc=doc; mark("pv-code");
+  /* 붙여 넣은 코드는 미리보기 전용 쪽(preview-frame.html)에서만 돌려요. 이 쪽은 등록한 스크립트만 돌게 막혀 있어요. */
+  pv.removeAttribute("srcdoc"); pv.onload=()=>{ pv.onload=null; pv.contentWindow.postMessage({t:"medit-preview",html:doc},"*"); }; pv.src="preview-frame.html?"+Date.now(); mark("pv-code");
   pvMsg.textContent="붙여 넣은 코드를 그렸어요. 외부 파일(css·js·그림)을 상대 경로로 불러오면 여기서는 안 보일 수 있어요.";
   $("preview").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -243,7 +244,7 @@ $("pv-code").addEventListener("click",showCode);
 $("pv-site").addEventListener("click",()=>{
   const u=$("t-url").value.trim();
   if(!/^https:\/\/[^\s]+$/i.test(u)){ pvMsg.textContent="결과 화면 주소는 https://로 시작해야 해요."; $("t-url").focus(); return; }
-  pv.removeAttribute("srcdoc"); pv.src=u; mark("pv-site");
+  pv.removeAttribute("srcdoc"); pv.onload=null; pv.src=u; mark("pv-site");
   pvMsg.textContent="결과 화면 주소를 열었어요. 빈 화면이면 그 사이트가 다른 화면 안에서 열리는 것을 막은 거예요.";
 });
 $("pv-wide").addEventListener("click",()=>{ const w=wrap.classList.toggle("wide"); $("pv-wide").textContent=w?"휴대폰 너비로":"PC 너비로"; });
