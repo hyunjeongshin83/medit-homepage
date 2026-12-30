@@ -356,6 +356,7 @@ async function fillSpec(ins){
     const js = [...txt.matchAll(/```json\s*\n([\s\S]*?)```/g)].pop(); const spec = js && JSON.parse(js[1]);
     if (!spec || typeof spec !== 'object') throw new Error('AI 답에서 기획서를 찾지 못했어요. 한 번 더 눌러 주세요.');
     FIELDS.forEach(([k]) => { if (spec[k] && ins[k]) ins[k].value = String(spec[k]); });
+    if (demoGot) FIELDS.forEach(([k]) => { if (!demoGot[k] && ins[k]) ins[k].value = ''; }); /* 체험 모드: 못 읽은 칸은 예시·이전 값 없이 비워요 */
     st.draft = {}; FIELDS.forEach(([k]) => st.draft[k] = ins[k].value.trim());
     st.log.push({at: new Date().toLocaleString('ko-KR'), ai: key === 'demo' ? '체험 모드' : PROVIDERS[st.provider].name + ' · ' + modelOf(), ask: '올린 기획서로 7칸 채우기', result: '기획서 7칸', check: ''}); save(); cost();
     b.classList.remove('dots'); if (demoGot) { const got = FIELDS.filter(([k]) => demoGot[k]).map(([, l]) => l), miss = FIELDS.filter(([k, , , opt]) => !demoGot[k] && !opt).map(([, l]) => l); b.textContent = (got.length ? '올린 기획서에서 ' + got.length + '칸을 읽어 넣었어요(체험 모드).' : '올린 기획서에서 칸 제목을 찾지 못했어요(체험 모드).') + (miss.length ? ' 못 읽은 칸(' + miss.join(', ') + ')은 비워 뒀어요. 직접 채우거나 "예시로 채우기"를 눌러 주세요.' : '') + ' 확인한 뒤 "이 기획서로 만들기"를 눌러 주세요.'; } else b.textContent = '기획서 7칸을 채웠어요. "(추정)" 칸을 확인해 고친 뒤 "이 기획서로 만들기"를 눌러 주세요.';
@@ -506,6 +507,9 @@ function demoSpecFromDocs(){
   const lines = (st.data || []).map(d => String(d.text || '')).join('\n').slice(0, 20000).split('\n');
   const out = {};
   const keyOf = t => { t = t.replace(/[*_`]/g, '').trim(); for (const k of Object.keys(DEMO_LABELS)) { const m = t.match(DEMO_LABELS[k]); if (m && m.index < 4 && t.length - m[0].length < 8) return k; } return ''; };
+  /* 다음 칸의 제목: '**누구**'처럼 굵게만 쓴 줄이나 '2. 화면'처럼 번호 뒤에 칸 제목만 있는 줄. 본문 속 '- 데이터 저장', '사용자 1명'은 제목이 아니에요. */
+  const exact = t => { t = t.replace(/[*_`]/g, '').replace(/\(.*\)\s*$/, '').trim(); for (const k of Object.keys(DEMO_LABELS)) { const m = t.match(DEMO_LABELS[k]); if (m && m.index === 0 && m[0].length === t.length) return k; } return ''; };
+  const isHead = l => (/^\*\*[^*]+\*\*$/.test(l) && exact(l)) || (/^\d+[.)]\s*\S/.test(l) && exact(l.replace(/^\d+[.)]\s*/, '')));
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i];
     const inl = raw.match(/^\s*(?:[-*•]|\d+[.)])?\s*(?:#{1,6}\s*)?\**([^:：\n]{1,14}?)\**\s*[:：]\s*(.+)$/);
@@ -514,7 +518,7 @@ function demoSpecFromDocs(){
     if (hd && (/^\s*#/.test(raw) || /^\s*\d+[.)]/.test(raw) || /^\s*\*\*/.test(raw))) {
       const k = keyOf(hd[1]); if (!k || out[k]) continue;
       const body = [];
-      for (let j = i + 1; j < lines.length && body.length < 4; j++) { const l = lines[j].trim(); if (!l) { if (body.length) break; continue; } if (/^#{1,6}\s/.test(l) || (/^\**[^:：]{1,14}\**$/.test(l) && keyOf(l.replace(/^\d+[.)]\s*/, '')))) break; body.push(l.replace(/^[-*•]\s*/, '')); }
+      for (let j = i + 1; j < lines.length && body.length < 4; j++) { const l = lines[j].trim(); if (!l) { if (body.length) break; continue; } if (/^#{1,6}\s/.test(l) || isHead(l)) break; body.push(l.replace(/^[-*•]\s*/, '')); }
       if (body.length) out[k] = body.join(' ').slice(0, 300);
     }
   }
@@ -533,7 +537,7 @@ function demoLook(){
   const nm = src.match(/(?:앱\s*이름|앱이름|서비스\s*(?:이름|명)|제품\s*(?:이름|명)|프로젝트\s*(?:이름|명)|app\s*name)\s*[:：]\s*([^\n|,]{1,30})/i)
     || src.match(/(?:^|\n)\s*(?:#{1,6}\s*)?(?:기획서|기획안|제목|프로젝트|서비스|앱)\s*[:：]\s*([^\n|,]{1,30})/);
   if (nm) name = nm[1].replace(/\s*(?:기획서|기획안)\s*$/, '').trim();
-  if (!name) { const h = docs.match(/^\s*#{1,2}\s+([^\n]{1,30})/m); if (h) name = h[1].replace(/기획서|기획안/g, '').trim(); }
+  if (!name) { /* 첫 제목줄에서 읽되, '## 대상'처럼 칸 제목인 줄은 건너뛰어요. */ for (const h of docs.matchAll(/^\s*#{1,2}\s+([^\n]{1,30})/gm)) { const t = h[1].replace(/기획서|기획안/g, '').trim(); if (t && !Object.values(DEMO_LABELS).some(re => { const m = t.replace(/[*_`]/g, '').match(re); return m && m.index === 0 && t.length - m[0].length < 4; })) { name = t; break; } } }
   name = name.replace(/[<>&"'`]/g, '').slice(0, 24);
   const lum = h => { const c = h.replace('#', ''); const v = [0, 2, 4].map(i => parseInt(c.substr(i, 2), 16) / 255).map(x => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
