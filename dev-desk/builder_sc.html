@@ -199,7 +199,9 @@ function load(){
 function keyName(p){ return KEYS.key + '-' + p; }
 function readKey(p){ try { return sessionStorage.getItem(keyName(p)) || localStorage.getItem(keyName(p)) || ''; } catch(e) { return ''; } }
 function modelOf(){ return st.model || PROVIDERS[st.provider].model; }
-function save(){ try { localStorage.setItem(KEYS.state, JSON.stringify(st)); } catch(e) {} }
+/* 처음 저장한 뒤 한 번만 브라우저에 '이 기록 지우지 말아 주세요'(지속 저장)를 부탁해요. 파이어폭스는 묻는 창을 띄우므로, 사용자가 무언가 누른 뒤에만, 한 번만 물어요. */
+function askPersist(){ if (askPersist.done) return; askPersist.done = true; try { const s = navigator.storage, u = navigator.userActivation; if (!s || !s.persist || (u && !u.hasBeenActive) || localStorage.getItem('medit-persist-asked')) return; s.persisted().then(p => { if (p) return; localStorage.setItem('medit-persist-asked', '1'); return navigator.storage.persist(); }).catch(() => {}); } catch(e) {} }
+function save(){ try { localStorage.setItem(KEYS.state, JSON.stringify(st)); askPersist(); } catch(e) {} }
 function el(tag, cls, text){ const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 function scroll(){ chat.scrollTop = chat.scrollHeight; }
 function mdInto(n, text){
