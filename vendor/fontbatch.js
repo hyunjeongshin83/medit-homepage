@@ -15,6 +15,7 @@
   function fallback() {
     if (done) return;
     done = true;
+    document.documentElement.classList.remove('fbw');
     var l = document.createElement('link');
     l.rel = 'stylesheet';
     l.href = url;
@@ -170,7 +171,7 @@
         var stack = parts[0].split(',').map(function (x) { return x.trim().replace(/['"]/g, '').toLowerCase(); });
         var arrs = [];
         for (var s = 0; s < stack.length; s++) {
-          var fam = stack[s];
+          var fam = stack[s].replace(/ fbw$/, ''); /* 구역별로 나눠 바꾸려고 붙인 다른 이름(… FBW)은 원래 글꼴로 봐요 */
           if (GENERIC.test(fam)) break; /* sans-serif 같은 기본 글꼴 이름에서 멈춰요 */
           if (!famKnown[fam]) continue; /* 기기에 없을 수도 있는 글꼴(예: HCR Dotum)은 건너뛰고 다음 글꼴을 봐요 */
           var useSt = weights[fam + '|' + st] ? st : 'normal';
@@ -208,9 +209,38 @@
       if (done) return;
       done = true;
       clearTimeout(timer);
+      var order = waitingParts();
       objs.forEach(function (o) { if (topObjs.indexOf(o.ff) < 0) document.fonts.add(o.ff); });
+      releaseParts(order);
     });
     }
+  }
+
+  /* 홈페이지(<html class="fbw">)는 첫 화면 밖 구역이 같은 글꼴의 다른 이름(… FBW)을 써요. 웹 글꼴로 바꾸면 글자가 많은 쪽에서
+     다시 그리기가 한 번에 0.2초 넘게 걸려 그동안 누름이 늦어요. 그래서 첫 화면만 먼저 바꾸고, 나머지 구역은 화면에서
+     가까운 순서로 한 그림(프레임)에 하나씩 원래 이름으로 돌려 바꿔요. 다 바꾼 뒤의 모습은 원래와 똑같아요. */
+  function waitingParts() {
+    var root = document.documentElement;
+    if (!root.classList.contains('fbw')) return null;
+    var vh = innerHeight || 800;
+    return [].slice.call(document.querySelectorAll('main>section:not(:first-child),footer')).map(function (el) {
+      var r = el.getBoundingClientRect();
+      return { el: el, d: r.bottom < 0 ? -r.bottom : (r.top > vh ? r.top - vh : 0) };
+    }).sort(function (a, b) { return a.d - b.d; }).map(function (x) { return x.el; });
+  }
+  function releaseParts(order) {
+    if (!order) return;
+    var root = document.documentElement, i = 0;
+    function all() { for (; i < order.length; i++) order[i].classList.add('fbw-ok'); }
+    if (document.hidden || !window.requestAnimationFrame) { all(); return; }
+    /* 화면을 안 보고 있으면(다른 탭) 그림을 안 그리므로 남은 구역을 한 번에 바꿔요. */
+    document.addEventListener('visibilitychange', function () { if (document.hidden) all(); });
+    function step() {
+      if (i >= order.length) return;
+      order[i++].classList.add('fbw-ok');
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(step); });
   }
 
   fetch(url)
