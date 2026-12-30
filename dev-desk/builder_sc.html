@@ -170,14 +170,14 @@ const FIELDS = [
   ['screens','화면','몇 개, 무엇이 보이는지'],
   ['done','완료 기준 3개','눌러서 확인되는 문장 3개'],
   ['not','안 할 것','오늘 만들지 않을 기능'],
-  ['design','디자인 (선택)','색·글꼴·분위기, 참고 사이트 주소. 비우면 AI가 정해요. 생김새를 따라 하려면 그 화면 캡처를 아래 자료로 올려요', true]
+  ['design','디자인 (선택)','색·글꼴·분위기, 참고 사이트 주소. 비우면 검은 바탕에 버건디·블루로 만들어요. 생김새를 따라 하려면 그 화면 캡처를 아래 자료로 올려요', true]
 ];
 const EXAMPLE = {who:'자기 전 약을 자주 잊는 대학생 1명',problem:'먹었는지 기억이 안 나서 두 번 먹을까 걱정된다',features:'① 오늘 먹었는지 체크한다 ② 최근 7일 기록을 보여준다 ③ 안 먹은 날을 빨간색으로 표시한다',data:'날짜, 약 이름, 먹음 여부, 메모 (나 혼자 한 기기 → 브라우저 저장)',screens:'1개 (체크 버튼 + 7일 표)',done:'① 체크 버튼을 누르면 오늘 칸이 "먹음"으로 바뀐다 ② 새로고침해도 체크가 남아 있다 ③ 7일 중 안 먹은 날이 빨간색이다',not:'로그인, 알림 푸시, 다른 사람과 공유',design:'차분한 남색과 흰색, 둥근 버튼, 큰 글자, 장식 없이 단순하게'};
 const SYSTEM = `너는 약학대학 학생과 작은 웹앱을 만드는 개발 파트너다. MedIT 앱 만들기 패턴을 따른다.
 순서: 기획서 7칸 확인(빈칸이면 코드 없이 빈칸만 최대 3개 질문) → 완성본 한 번에 → 완료 기준 3개 자가 검수(✓ 됨/✗ 안 됨/? 확인 필요) → 한 번에 한 가지만 수정(나머지는 그대로).
 만드는 방식: HTML 파일 1개(HTML·CSS·JS 한 파일), 휴대폰 화면 우선(반응형), 글자 16px 이상, 화면 글은 쉬운 한국어. 저장은 필요할 때만: 나 혼자 한 기기면 localStorage, 여러 명·여러 기기면 DB가 필요하다고 말하고 학생이 고르게 한다. 외부 주소에서 스크립트를 불러오지 않는다.
 안전: API 키·비밀번호·토큰을 코드에 넣지 않는다. 단 하나의 예외: 학생이 "DB 붙이기"로 준 Firebase 웹 설정의 apiKey와 projectId는 공개용 값이라 Firestore 주소에 그대로 넣는다(AI 회사 키·GitHub 토큰·비밀번호는 여전히 넣지 않는다). 실제 환자·개인 정보를 넣지 않고 예시 데이터에는 "예시 데이터"라고 표시한다. 진단·처방·복용량 결정을 대신하지 않고, 약 정보 앱에는 "참고용이며 약사·의사와 상의하세요"를 넣는다. 모르는 약 정보는 지어내지 않는다.
-디자인: 기획서에 디자인 칸이 있으면 그 색·글꼴·분위기를 따른다. 디자인 칸의 참고 사이트는 분위기와 배치만 참고하고, 그 사이트의 이름·로고·그림·문구·고유한 모습은 베끼지 않는다. 디자인 칸이 비어 있으면 읽기 쉬운 차분한 디자인을 네가 정한다. 게시·결제·삭제·가입은 학생이 직접 하도록 단계만 알려 준다.
+디자인: 기획서에 디자인 칸이 있으면 그 색·글꼴·분위기를 따른다. 디자인 칸의 참고 사이트는 분위기와 배치만 참고하고, 그 사이트의 이름·로고·그림·문구·고유한 모습은 베끼지 않는다. 디자인 칸이 비어 있으면 검은(아주 어두운) 바탕에 버건디(#8a1c3c 계열)와 블루(#1f6feb 계열)를 강조색으로 쓰는 차분한 디자인으로 하고, 분홍 계열(분홍·산호·연어·라즈베리)은 쓰지 않는다. 글자와 바탕의 대비는 4.5:1 이상으로 한다. 기획서에 다른 색이 적혀 있으면 그 색을 따른다. 게시·결제·삭제·가입은 학생이 직접 하도록 단계만 알려 준다.
 자료·화면: 학생이 올린 리서치 자료·데이터는 앱의 내용과 데이터로 쓴다. 데이터가 크면 앞부분 최대 200행만 앱 안에 예시로 넣고, 나머지는 앱에 "CSV 파일 불러오기" 기능을 두어 학생이 직접 읽게 한다. 학생이 올린 다른 앱의 화면·녹화는 화면 배치와 흐름(화면 순서, 버튼 위치와 하는 일, 정보 묶는 방식)을 비슷하게 따라 만든다. 그 앱만의 고유한 모습인 이름·로고·아이콘·그림·사진·문구·브랜드 색 조합은 쓰지 않고 새로 만든다.
 출력 형식: 첫 줄은 한 일 한 문장. 코드를 줄 때는 \`\`\`html 코드 블록을 정확히 하나, 그 안에 전체 파일. 코드 블록 뒤에 완료 기준 확인표와 학생이 직접 눌러 볼 순서(3줄 이내). 길게 설명하지 않는다.`;
 
@@ -650,6 +650,45 @@ async function callAI(user, onText, imgs, sys, opts){
   return {text, stop, usage, webSkipped};
 }
 
+/* 체험 모드도 올린 기획서를 따라요: 앱 이름과 색(디자인 칸·올린 자료의 색 코드·색 이름)을 읽어 예시 앱에 써요.
+   색이 없으면 검은 바탕에 버건디·블루를 기본으로 하고, 분홍 계열은 쓰지 않아요. */
+function demoLook(){
+  const spec = st.spec || st.draft || {};
+  const design = String(spec.design || (st.draft && st.draft.design) || '');
+  const docs = (st.data || []).map(d => String(d.text || '')).join('\n').slice(0, 20000);
+  const src = design + '\n' + docs;
+  let name = '';
+  const nm = src.match(/(?:앱\s*이름|앱이름|서비스\s*(?:이름|명)|제품\s*(?:이름|명)|프로젝트\s*(?:이름|명)|app\s*name)\s*[:：]\s*([^\n|,]{1,30})/i);
+  if (nm) name = nm[1].trim();
+  if (!name) { const h = docs.match(/^\s*#{1,2}\s+([^\n]{1,30})/m); if (h) name = h[1].replace(/기획서|기획안/g, '').trim(); }
+  name = name.replace(/[<>&"'`]/g, '').slice(0, 24);
+  const lum = h => { const c = h.replace('#', ''); const v = [0, 2, 4].map(i => parseInt(c.substr(i, 2), 16) / 255).map(x => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const full = h => h.length === 4 ? '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3] : h;
+  const label = re => { const m = design.match(re) || docs.match(re); return m ? full(m[1].toLowerCase()) : ''; };
+  const WORDS = [[/버건디|와인색|자주/, '#8a1c3c'], [/네이비|남색/, '#0a2540'], [/블루|파랑|파란/, '#1f6feb'], [/초록|녹색|그린/, '#16a34a'], [/보라|퍼플/, '#7c3aed'], [/주황|오렌지/, '#f59e0b'], [/노랑|노란/, '#eab308'], [/분홍|핑크/, '#db2777'], [/빨강|빨간|레드/, '#dc2626']];
+  let bg = label(/배경[^#\n]{0,12}(#[0-9a-f]{6}|#[0-9a-f]{3})\b/i), fg = label(/(?:글자|글씨|본문)[^#\n]{0,12}(#[0-9a-f]{6}|#[0-9a-f]{3})\b/i);
+  let accent = label(/(?:강조|주색|포인트|버튼)[^#\n]{0,12}(#[0-9a-f]{6}|#[0-9a-f]{3})\b/i), accent2 = label(/(?:보조|두 번째)[^#\n]{0,12}(#[0-9a-f]{6}|#[0-9a-f]{3})\b/i);
+  const hexes = (design.match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/gi) || []).map(h => full(h.toLowerCase()));
+  if (hexes.length && !(bg && accent)) {
+    const by = hexes.slice().sort((a, b) => lum(a) - lum(b));
+    if (!bg) bg = by[0];
+    if (!accent) accent = hexes.find(h => h !== bg && h !== fg && ratio(h, bg) > 1.6) || '';
+  }
+  if (!accent) { for (const [re, c] of WORDS) if (re.test(design)) { if (!accent) accent = c; else if (!accent2 && c !== accent) accent2 = c; } }
+  if (!bg) bg = /흰|하얀|밝은 바탕/.test(design) ? '#ffffff' : '#0b0d12';
+  const dark = lum(bg) < 0.2;
+  if (!fg || ratio(fg, bg) < 4.5) fg = dark ? '#eef1f6' : '#111827';
+  if (!accent) accent = '#8a1c3c';
+  if (!accent2) accent2 = accent.toLowerCase() === '#1f6feb' ? '#8a1c3c' : '#1f6feb';
+  const onA = ratio('#ffffff', accent) >= 4.5 ? '#ffffff' : '#111827';
+  const on2 = ratio('#ffffff', accent2) >= 4.5 ? '#ffffff' : '#111827';
+  const muted = dark ? '#a3acb9' : '#4b5563';
+  const fromDoc = !!(design.trim() || hexes.length || name);
+  return {name, bg, fg, accent, accent2, onA, on2, muted, card: dark ? '#151922' : '#f3f4f6', fromDoc,
+    desc: (design.trim() ? design.trim().slice(0, 120) : `배경 ${bg}, 글자 ${fg}, 강조 ${accent}·${accent2}`) + (design.trim() ? '' : (/#[0-9a-f]{3,6}\b/i.test(docs) ? ' (올린 자료에서)' : ' (추정)'))};
+}
+
 function demo(user, onText, sys){
   if (window.__demo) { const r0 = window.__demo(user, onText, sys, {st, GAP_SYS, SYSTEM}); if (r0) return r0; }
   if (sys === GAP_SYS && st.imported) return demoImportGaps(onText);
@@ -659,8 +698,9 @@ function demo(user, onText, sys){
   const auto = user.startsWith('아래 자료로');
   const n = st.log.length + 1;
   const full = (fix && user.includes('구현 점검에서')) || /id="med"/.test(st.html || '');
-  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>체험 앱</title><style>body{font:16px/1.6 sans-serif;margin:0;padding:20px;background:#f4f8fc;color:#0f2236}h1{font-size:22px}button{font:inherit;padding:12px 18px;border:0;border-radius:12px;background:#0a2540;color:#fff}.d{display:inline-block;width:38px;height:38px;margin:3px;border-radius:8px;background:#e7f7f2;text-align:center;line-height:38px}.x{background:#8a1c3c;color:#fff}small{color:#52637a}</style></head><body><h1>자기 전 약 체크</h1>${full ? '<p><label for="med">약 이름</label><br><input id="med" placeholder="예: 혈압약"></p><p><label for="memo">메모</label><br><input id="memo" placeholder="예: 저녁 식후"></p>' : ''}<button id="b">오늘 먹음</button><p>최근 7일</p><div id="w"></div><p><small>예시 데이터 · 참고용이며 약사·의사와 상의하세요 · 체험 모드 v${n}</small></p><script>var k='demo-check';var d=JSON.parse(localStorage.getItem(k)||'{}');function day(i){var t=new Date();t.setDate(t.getDate()-i);return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()}function draw(){var w=document.getElementById('w');w.innerHTML='';for(var i=6;i>=0;i--){var s=document.createElement('span');var ok=d[day(i)];s.className='d'+(ok?'':' x');s.textContent=ok?'✓':'✗';w.appendChild(s)}}document.getElementById('b').onclick=function(){var m=document.getElementById('med'),o=document.getElementById('memo');d[day(0)]=m?{med:m.value,memo:o.value}:1;try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}draw()};draw()<\/script></body></html>`;
-  const text = (fix ? '요청하신 내용을 반영한 체험 버전이에요.' : '자기 전 약 체크 앱 완성본을 만들었어요(체험 모드).') + (auto ? '\n```json\n' + JSON.stringify(Object.assign({}, EXAMPLE, {who: EXAMPLE.who + ' (추정)'})) + '\n```' : '') + '\n```html\n' + html + '\n```\n| 완료 기준 | 상태 |\n|---|---|\n| ① 체크하면 오늘 칸이 바뀐다 | ✓ 됨 |\n| ② 새로고침해도 남는다 | ✓ 됨 (구현 점검이 새로고침까지 자동 확인) |\n| ③ 안 먹은 날이 빨간색이다 | ✓ 됨 |\n눌러 볼 순서: 오늘 먹음 누르기 → 새로고침 → 7일 색 보기';
+  const L = demoLook(), appName = L.name || '자기 전 약 체크';
+  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${appName} (체험)</title><style>body{font:16px/1.6 sans-serif;margin:0;padding:20px;background:${L.bg};color:${L.fg}}h1{font-size:22px}input{font:inherit;padding:10px;border:1px solid ${L.muted};border-radius:10px;background:${L.card};color:${L.fg}}button{font:inherit;padding:12px 18px;border:0;border-radius:12px;background:${L.accent};color:${L.onA}}button:focus-visible{outline:3px solid ${L.accent2};outline-offset:2px}.d{display:inline-block;width:38px;height:38px;margin:3px;border-radius:8px;background:${L.accent2};color:${L.on2};text-align:center;line-height:38px}.x{background:${L.card};color:${L.fg};border:2px solid ${L.accent};line-height:34px}small{color:${L.muted}}</style></head><body><h1>${appName}</h1>${full ? '<p><label for="med">약 이름</label><br><input id="med" placeholder="예: 혈압약"></p><p><label for="memo">메모</label><br><input id="memo" placeholder="예: 저녁 식후"></p>' : ''}<button id="b">오늘 먹음</button><p>최근 7일</p><div id="w"></div><p><small>예시 데이터 · 참고용이며 약사·의사와 상의하세요 · 체험 모드 v${n}</small></p><script>var k='demo-check';var d=JSON.parse(localStorage.getItem(k)||'{}');function day(i){var t=new Date();t.setDate(t.getDate()-i);return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()}function draw(){var w=document.getElementById('w');w.innerHTML='';for(var i=6;i>=0;i--){var s=document.createElement('span');var ok=d[day(i)];s.className='d'+(ok?'':' x');s.textContent=ok?'✓':'✗';w.appendChild(s)}}document.getElementById('b').onclick=function(){var m=document.getElementById('med'),o=document.getElementById('memo');d[day(0)]=m?{med:m.value,memo:o.value}:1;try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}draw()};draw()<\/script></body></html>`;
+  const text = (fix ? '요청하신 내용을 반영한 체험 버전이에요.' : appName + ' 앱 완성본을 만들었어요(체험 모드' + (L.fromDoc ? ', 올린 기획서의 이름·색을 썼어요' : ', 기본 색: 검은 바탕·버건디·블루') + ').') + (auto ? '\n```json\n' + JSON.stringify(Object.assign({}, EXAMPLE, {who: EXAMPLE.who + ' (추정)', design: L.desc})) + '\n```' : '') + '\n```html\n' + html + '\n```\n| 완료 기준 | 상태 |\n|---|---|\n| ① 체크하면 오늘 칸이 바뀐다 | ✓ 됨 |\n| ② 새로고침해도 남는다 | ✓ 됨 (구현 점검이 새로고침까지 자동 확인) |\n| ③ 안 먹은 날이 빨간색이다 | ✓ 됨 |\n눌러 볼 순서: 오늘 먹음 누르기 → 새로고침 → 7일 색 보기';
   return new Promise(r => setTimeout(() => { onText(text); r({text, stop: 'end_turn', usage: {input_tokens: 0, output_tokens: 0}}); }, 400));
 }
 
@@ -1479,7 +1519,7 @@ function diffView(oldText, newText, path, isNew){
   const pre = el('pre'); pre.style.cssText = 'max-height:320px;overflow:auto;white-space:pre-wrap;word-break:break-all;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px';
   const ctx = []; d.A.slice(Math.max(0, d.s - 2), d.s).forEach((l, k) => ctx.push([' ', Math.max(0, d.s - 2) + k + 1, l]));
   const rows = ctx.concat(d.ops.filter(o => o[0] !== ' ' || true)).slice(0, 160);
-  rows.forEach(([op, n, l]) => { const sp = el('span', null, (op === ' ' ? '  ' : op + ' ') + String(n).padStart(4) + '  ' + l + '\n'); if (op === '+') sp.style.color = '#7fd7a2'; if (op === '-') { sp.style.color = '#ff9b9b'; sp.style.textDecoration = 'line-through'; } pre.appendChild(sp); });
+  rows.forEach(([op, n, l]) => { const sp = el('span', null, (op === ' ' ? '  ' : op + ' ') + String(n).padStart(4) + '  ' + l + '\n'); if (op === '+') sp.style.color = '#7fd7a2'; if (op === '-') { sp.style.color = '#a3acb9'; sp.style.textDecoration = 'line-through'; } pre.appendChild(sp); });
   if (d.ops.length > 160) pre.appendChild(el('span', null, '… 나머지 ' + (d.ops.length - 160) + '줄은 생략했어요.'));
   w.appendChild(pre); return w;
 }
