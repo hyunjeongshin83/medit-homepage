@@ -345,9 +345,10 @@ async function fillSpec(ins){
   busy = true; $('send').disabled = true;
   say('올린 기획서로 7칸 채워 줘', 'me');
   const b = say('기획서를 읽는 중'); b.classList.add('dots');
+  let demoGot = null;
   try {
     let txt;
-    if (key === 'demo') txt = '```json\n' + JSON.stringify(EXAMPLE) + '\n```';
+    if (key === 'demo') { demoGot = demoSpecFromDocs(); txt = '```json\n' + JSON.stringify(demoGot) + '\n```'; }
     else {
       const r = await callAI('올린 기획서·자료를 읽고 1쪽 기획서 7칸만 채워 줘. 코드는 만들지 마. ```json 코드 블록 하나로 쓰고, 키는 who, problem, features, data, screens, done, not, design 이고 값은 한국어 문장이야. 자료에 없는 칸은 합리적으로 정하고 끝에 "(추정)"을 붙여. design은 자료에 색·글꼴·분위기·참고 사이트가 있을 때만 쓰고 없으면 빈 문자열.' + dataText() + linksText() + mediaText(), () => {}, media.slice(), undefined, {web: (st.links || []).length > 0});
       st.tokens.in += r.usage.input_tokens || 0; st.tokens.out += r.usage.output_tokens || 0; txt = r.text;
@@ -355,9 +356,10 @@ async function fillSpec(ins){
     const js = [...txt.matchAll(/```json\s*\n([\s\S]*?)```/g)].pop(); const spec = js && JSON.parse(js[1]);
     if (!spec || typeof spec !== 'object') throw new Error('AI 답에서 기획서를 찾지 못했어요. 한 번 더 눌러 주세요.');
     FIELDS.forEach(([k]) => { if (spec[k] && ins[k]) ins[k].value = String(spec[k]); });
+    if (demoGot) FIELDS.forEach(([k]) => { if (!demoGot[k] && ins[k]) ins[k].value = ''; }); /* 체험 모드: 못 읽은 칸은 예시·이전 값 없이 비워요 */
     st.draft = {}; FIELDS.forEach(([k]) => st.draft[k] = ins[k].value.trim());
     st.log.push({at: new Date().toLocaleString('ko-KR'), ai: key === 'demo' ? '체험 모드' : PROVIDERS[st.provider].name + ' · ' + modelOf(), ask: '올린 기획서로 7칸 채우기', result: '기획서 7칸', check: ''}); save(); cost();
-    b.classList.remove('dots'); b.textContent = '기획서 7칸을 채웠어요' + (key === 'demo' ? '(체험 모드라 예시로 채움)' : '') + '. "(추정)" 칸을 확인해 고친 뒤 "이 기획서로 만들기"를 눌러 주세요.';
+    b.classList.remove('dots'); if (demoGot) { const got = FIELDS.filter(([k]) => demoGot[k]).map(([, l]) => l), miss = FIELDS.filter(([k, , , opt]) => !demoGot[k] && !opt).map(([, l]) => l); b.textContent = (got.length ? '올린 기획서에서 ' + got.length + '칸을 읽어 넣었어요(체험 모드).' : '올린 기획서에서 칸 제목을 찾지 못했어요(체험 모드).') + (miss.length ? ' 못 읽은 칸(' + miss.join(', ') + ')은 비워 뒀어요. 직접 채우거나 "예시로 채우기"를 눌러 주세요.' : '') + ' 확인한 뒤 "이 기획서로 만들기"를 눌러 주세요.'; } else b.textContent = '기획서 7칸을 채웠어요. "(추정)" 칸을 확인해 고친 뒤 "이 기획서로 만들기"를 눌러 주세요.';
   } catch (e) { b.classList.remove('dots'); b.textContent = '기획서를 채우지 못했어요. ' + (e && e.message || ''); }
   finally { busy = false; $('send').disabled = false; }
 }
@@ -498,6 +500,30 @@ async function callAI(user, onText, imgs, sys, opts){
   return {text, stop, usage, webSkipped};
 }
 
+/* 체험 모드에서 "올린 기획서로 7칸 채우기"를 누르면 올린 기획서에서 칸 제목(누구·문제·기능·데이터·화면·완료 기준·안 할 것·디자인)을 찾아 그 내용을 넣어요.
+   못 찾은 칸은 예시로 채우지 않고 비워 둬요. */
+const DEMO_LABELS = {who: /누구를\s*위해|누구|대상|사용자|타깃|타겟/, problem: /어떤\s*문제|문제|불편|고민/, features: /핵심\s*기능|기능/, data: /데이터\s*칸|데이터|입력\s*항목|저장/, screens: /화면/, done: /완료\s*기준|완료|성공\s*기준/, not: /안\s*할\s*것|하지\s*않을\s*것|제외/, design: /디자인|색상|테마/};
+function demoSpecFromDocs(){
+  const lines = (st.data || []).map(d => String(d.text || '')).join('\n').slice(0, 20000).split('\n');
+  const out = {};
+  const keyOf = t => { t = t.replace(/[*_`]/g, '').trim(); for (const k of Object.keys(DEMO_LABELS)) { const m = t.match(DEMO_LABELS[k]); if (m && m.index < 4 && t.length - m[0].length < 8) return k; } return ''; };
+  /* 다음 칸의 제목: '**누구**'처럼 굵게만 쓴 줄이나 '2. 화면'처럼 번호 뒤에 칸 제목만 있는 줄. 본문 속 '- 데이터 저장', '사용자 1명'은 제목이 아니에요. */
+  const exact = t => { t = t.replace(/[*_`]/g, '').replace(/\(.*\)\s*$/, '').trim(); for (const k of Object.keys(DEMO_LABELS)) { const m = t.match(DEMO_LABELS[k]); if (m && m.index === 0 && m[0].length === t.length) return k; } return ''; };
+  const isHead = l => (/^\*\*[^*]+\*\*$/.test(l) && exact(l)) || (/^\d+[.)]\s*\S/.test(l) && exact(l.replace(/^\d+[.)]\s*/, '')));
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i];
+    const inl = raw.match(/^\s*(?:[-*•]|\d+[.)])?\s*(?:#{1,6}\s*)?\**([^:：\n]{1,14}?)\**\s*[:：]\s*(.+)$/);
+    if (inl) { const k = keyOf(inl[1]); if (k && !out[k]) { out[k] = inl[2].trim().slice(0, 300); continue; } }
+    const hd = raw.match(/^\s*(?:#{1,6}\s+|\d+[.)]\s*)?\**([^:：\n]{1,14})\**\s*$/);
+    if (hd && (/^\s*#/.test(raw) || /^\s*\d+[.)]/.test(raw) || /^\s*\*\*/.test(raw))) {
+      const k = keyOf(hd[1]); if (!k || out[k]) continue;
+      const body = [];
+      for (let j = i + 1; j < lines.length && body.length < 4; j++) { const l = lines[j].trim(); if (!l) { if (body.length) break; continue; } if (/^#{1,6}\s/.test(l) || isHead(l)) break; body.push(l.replace(/^[-*•]\s*/, '')); }
+      if (body.length) out[k] = body.join(' ').slice(0, 300);
+    }
+  }
+  return out;
+}
 /* 체험 모드도 올린 기획서를 따라요: 앱 이름과 색(디자인 칸·올린 자료의 색 코드·색 이름)을 읽어 예시 앱에 써요.
    색이 없으면 검은 바탕에 버건디·블루를 기본으로 하고, 분홍 계열은 쓰지 않아요. */
 function demoLook(){
@@ -508,9 +534,10 @@ function demoLook(){
   /* 디자인 칸이 비면 올린 자료에서 색·디자인을 말하는 줄을 디자인 글로 써요. */
   const dsrc = design.trim() ? design : docs.split('\n').filter(l => /디자인|색|배경|테마|글자|강조|#[0-9a-f]{3,6}\b/i.test(l) && !/앱\s*이름/.test(l) && !/^\s*#{1,6}\s/.test(l)).join('\n').slice(0, 2000);
   let name = '';
-  const nm = src.match(/(?:앱\s*이름|앱이름|서비스\s*(?:이름|명)|제품\s*(?:이름|명)|프로젝트\s*(?:이름|명)|app\s*name)\s*[:：]\s*([^\n|,]{1,30})/i);
-  if (nm) name = nm[1].trim();
-  if (!name) { const h = docs.match(/^\s*#{1,2}\s+([^\n]{1,30})/m); if (h) name = h[1].replace(/기획서|기획안/g, '').trim(); }
+  const nm = src.match(/(?:앱\s*이름|앱이름|서비스\s*(?:이름|명)|제품\s*(?:이름|명)|프로젝트\s*(?:이름|명)|app\s*name)\s*[:：]\s*([^\n|,]{1,30})/i)
+    || src.match(/(?:^|\n)\s*(?:#{1,6}\s*)?(?:기획서|기획안|제목|프로젝트|서비스|앱)\s*[:：]\s*([^\n|,]{1,30})/);
+  if (nm) name = nm[1].replace(/\s*(?:기획서|기획안)\s*$/, '').trim();
+  if (!name) { /* 첫 제목줄에서 읽되, '## 대상'처럼 칸 제목인 줄은 건너뛰어요. */ for (const h of docs.matchAll(/^\s*#{1,2}\s+([^\n]{1,30})/gm)) { const t = h[1].replace(/기획서|기획안/g, '').trim(); if (t && !Object.values(DEMO_LABELS).some(re => { const m = t.replace(/[*_`]/g, '').match(re); return m && m.index === 0 && t.length - m[0].length < 4; })) { name = t; break; } } }
   name = name.replace(/[<>&"'`]/g, '').slice(0, 24);
   const lum = h => { const c = h.replace('#', ''); const v = [0, 2, 4].map(i => parseInt(c.substr(i, 2), 16) / 255).map(x => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
@@ -525,7 +552,11 @@ function demoLook(){
     if (!bg) bg = by[0];
     if (!accent) accent = hexes.find(h => h !== bg && h !== fg && ratio(h, bg) > 1.6) || '';
   }
-  if (!accent) { for (const [re, c] of WORDS) if (re.test(dsrc)) { if (!accent) accent = c; else if (!accent2 && c !== accent) accent2 = c; } }
+  /* 색 이름으로 '남색 바탕', '배경은 흰색', '강조는 노랑'처럼 적었으면 그 자리에 써요. */
+  const wordColor = t => { for (const [re, c] of WORDS) if (re.test(t || '')) return c; return /흰|하얀/.test(t || '') ? '#ffffff' : /검정|검은|까만/.test(t || '') ? '#0b0d12' : ''; };
+  if (!bg) { const m = dsrc.match(/([^\s,.·]+(?:\s[^\s,.·]+)?)\s*바탕/) || dsrc.match(/배경[은는이:：\s]*([^\s,.·]+)/); if (m) bg = wordColor(m[1]); }
+  if (!accent) { const m = dsrc.match(/(?:강조|버튼|포인트|주색)[은는이가:：\s]*([^\s,.·]+)/); if (m) accent = wordColor(m[1]); if (accent === bg) accent = ''; }
+  if (!accent) { for (const [re, c] of WORDS) if (re.test(dsrc) && c !== bg) { if (!accent) accent = c; else if (!accent2 && c !== accent) accent2 = c; } }
   if (!bg) bg = /흰\s*바탕|하얀\s*바탕|흰색\s*바탕|밝은\s*바탕|배경[^\n]{0,8}(흰|하얀|밝은)|(흰색|하얀색)과|과\s*(흰색|하얀색)/.test(dsrc) ? '#ffffff' : '#0b0d12';
   /* 글자색은 실제 대비가 더 큰 쪽으로 골라요(4.5:1 아래면 흰색·검정 중 더 나은 쪽). */
   const best = list => list.reduce((a, b) => ratio(b, bg) > ratio(a, bg) ? b : a);
@@ -551,7 +582,7 @@ function demo(user, onText, sys){
   const full = (fix && user.includes('구현 점검에서')) || /id="med"/.test(st.html || '');
   const L = demoLook(), appName = L.name || '자기 전 약 체크';
   const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${appName} (체험)</title><style>body{font:16px/1.6 sans-serif;margin:0;padding:20px;background:${L.bg};color:${L.fg}}h1{font-size:22px}input{font:inherit;padding:10px;border:1px solid ${L.muted};border-radius:10px;background:${L.card};color:${L.fg}}button{font:inherit;padding:12px 18px;border:0;border-radius:12px;background:${L.accent};color:${L.onA}}button:focus-visible{outline:3px solid ${L.accent2};outline-offset:2px}.d{display:inline-block;width:38px;height:38px;margin:3px;border-radius:8px;background:${L.accent2};color:${L.on2};text-align:center;line-height:38px}.x{background:${L.card};color:${L.fg};border:2px solid ${L.accent};line-height:34px}small{color:${L.muted}}</style></head><body><h1>${appName}</h1>${full ? '<p><label for="med">약 이름</label><br><input id="med" placeholder="예: 혈압약"></p><p><label for="memo">메모</label><br><input id="memo" placeholder="예: 저녁 식후"></p>' : ''}<button id="b">오늘 먹음</button><p>최근 7일</p><div id="w"></div><p><small>예시 데이터 · 참고용이며 약사·의사와 상의하세요 · 체험 모드 v${n}</small></p><script>var k='demo-check';var d=JSON.parse(localStorage.getItem(k)||'{}');function day(i){var t=new Date();t.setDate(t.getDate()-i);return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()}function draw(){var w=document.getElementById('w');w.innerHTML='';for(var i=6;i>=0;i--){var s=document.createElement('span');var ok=d[day(i)];s.className='d'+(ok?'':' x');s.textContent=ok?'✓':'✗';w.appendChild(s)}}document.getElementById('b').onclick=function(){var m=document.getElementById('med'),o=document.getElementById('memo');d[day(0)]=m?{med:m.value,memo:o.value}:1;try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}draw()};draw()<\/script></body></html>`;
-  const text0 = (fix ? '요청하신 내용을 반영한 체험 버전이에요.' : appName + ' 앱 완성본을 만들었어요(체험 모드' + (L.fromDoc ? ', 올린 기획서의 이름·색을 썼어요' : ', 기본 색: 검은 바탕·버건디·블루') + ').') + (auto ? '\n```json\n' + JSON.stringify(Object.assign({}, EXAMPLE, {who: EXAMPLE.who + ' (추정)', design: L.desc})) + '\n```' : '') + '\n```html\n' + html + '\n```\n| 완료 기준 | 상태 |\n|---|---|\n| ① 체크하면 오늘 칸이 바뀐다 | ✓ 됨 |\n| ② 새로고침해도 남는다 | ✓ 됨 (구현 점검이 새로고침까지 자동 확인) |\n| ③ 안 먹은 날이 빨간색이다 | ✓ 됨 |\n눌러 볼 순서: 오늘 먹음 누르기 → 새로고침 → 7일 색 보기';
+  const text0 = (fix ? '요청하신 내용을 반영한 체험 버전이에요.' : appName + ' 앱 완성본을 만들었어요(체험 모드' + (L.fromDoc ? ', 올린 기획서의 이름·색을 썼어요' : ', 기본 색: 검은 바탕·버건디·블루') + ').') + (auto ? '\n```json\n' + JSON.stringify((() => { const got = demoSpecFromDocs(), o = {}; FIELDS.forEach(([k, , , opt]) => { o[k] = got[k] || (k === 'design' ? L.desc : (opt ? '' : EXAMPLE[k] + ' (추정)')); }); return o; })()) + '\n```' : '') + '\n```html\n' + html + '\n```\n| 완료 기준 | 상태 |\n|---|---|\n| ① 체크하면 오늘 칸이 바뀐다 | ✓ 됨 |\n| ② 새로고침해도 남는다 | ✓ 됨 (구현 점검이 새로고침까지 자동 확인) |\n| ③ 안 먹은 날이 빨간색이다 | ✓ 됨 |\n눌러 볼 순서: 오늘 먹음 누르기 → 새로고침 → 7일 색 보기';
   const qa = user.includes('세 너비 화면으로 한 번만 검토');
   const text = !qa ? text0 : '세 너비로 한 번 검토했어요(체험 모드 예시 보고).\n```html\n' + html + '\n```\n| 확인 | 390px | 768px | 1440px | 결과 |\n|---|---|---|---|---|\n| 가로 넘침 | 없음 | 없음 | 없음 | 통과 |\n| 제목·본문·주요 단추 구별 | 됨 | 됨 | 됨 | 통과 |\n| 고르기 단추 상태 표시 | 오늘 먹음에 상태 표시 없음 | 같음 | 같음 | 고칠 것: aria-pressed 넣기 (체험 모드는 실제로 고치지 않아요) |\n| Tab 초점 보임 | 됨 | 됨 | 됨 | 통과 |\n| 움직임 줄이기 | 움직임 없음 | - | - | 통과 |\n| 화면 읽기 프로그램·실제 휴대폰 터치 | - | - | - | 사람이 확인해야 함 |\n한 바퀴 돌아서 멈췄어요. 더 다듬고 싶으면 한 가지만 새로 적어 주세요.';
   return new Promise(r => setTimeout(() => { onText(text); r({text, stop: 'end_turn', usage: {input_tokens: 0, output_tokens: 0}}); }, 400));
