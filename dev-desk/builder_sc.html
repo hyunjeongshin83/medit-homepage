@@ -657,6 +657,8 @@ function demoLook(){
   const design = String(spec.design || (st.draft && st.draft.design) || '');
   const docs = (st.data || []).map(d => String(d.text || '')).join('\n').slice(0, 20000);
   const src = design + '\n' + docs;
+  /* 디자인 칸이 비면 올린 자료에서 색·디자인을 말하는 줄을 디자인 글로 써요. */
+  const dsrc = design.trim() ? design : docs.split('\n').filter(l => /디자인|색|배경|테마|글자|강조|#[0-9a-f]{3,6}\b/i.test(l) && !/앱\s*이름/.test(l) && !/^\s*#{1,6}\s/.test(l)).join('\n').slice(0, 2000);
   let name = '';
   const nm = src.match(/(?:앱\s*이름|앱이름|서비스\s*(?:이름|명)|제품\s*(?:이름|명)|프로젝트\s*(?:이름|명)|app\s*name)\s*[:：]\s*([^\n|,]{1,30})/i);
   if (nm) name = nm[1].trim();
@@ -669,24 +671,26 @@ function demoLook(){
   const WORDS = [[/버건디|와인색|자주/, '#8a1c3c'], [/네이비|남색/, '#0a2540'], [/블루|파랑|파란/, '#1f6feb'], [/초록|녹색|그린/, '#16a34a'], [/보라|퍼플/, '#7c3aed'], [/주황|오렌지/, '#f59e0b'], [/노랑|노란/, '#eab308'], [/분홍|핑크/, '#db2777'], [/빨강|빨간|레드/, '#dc2626']];
   let bg = label(/배경[^#\n]{0,12}(#[0-9a-f]{6}|#[0-9a-f]{3})\b/i), fg = label(/(?:글자|글씨|본문)[^#\n]{0,12}(#[0-9a-f]{6}|#[0-9a-f]{3})\b/i);
   let accent = label(/(?:강조|주색|포인트|버튼)[^#\n]{0,12}(#[0-9a-f]{6}|#[0-9a-f]{3})\b/i), accent2 = label(/(?:보조|두 번째)[^#\n]{0,12}(#[0-9a-f]{6}|#[0-9a-f]{3})\b/i);
-  const hexes = (design.match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/gi) || []).map(h => full(h.toLowerCase()));
+  const hexes = (dsrc.match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/gi) || []).map(h => full(h.toLowerCase()));
   if (hexes.length && !(bg && accent)) {
     const by = hexes.slice().sort((a, b) => lum(a) - lum(b));
     if (!bg) bg = by[0];
     if (!accent) accent = hexes.find(h => h !== bg && h !== fg && ratio(h, bg) > 1.6) || '';
   }
-  if (!accent) { for (const [re, c] of WORDS) if (re.test(design)) { if (!accent) accent = c; else if (!accent2 && c !== accent) accent2 = c; } }
-  if (!bg) bg = /흰|하얀|밝은 바탕/.test(design) ? '#ffffff' : '#0b0d12';
-  const dark = lum(bg) < 0.2;
-  if (!fg || ratio(fg, bg) < 4.5) fg = dark ? '#eef1f6' : '#111827';
+  if (!accent) { for (const [re, c] of WORDS) if (re.test(dsrc)) { if (!accent) accent = c; else if (!accent2 && c !== accent) accent2 = c; } }
+  if (!bg) bg = /흰\s*바탕|하얀\s*바탕|흰색\s*바탕|밝은\s*바탕|배경[^\n]{0,8}(흰|하얀|밝은)|(흰색|하얀색)과|과\s*(흰색|하얀색)/.test(dsrc) ? '#ffffff' : '#0b0d12';
+  /* 글자색은 실제 대비가 더 큰 쪽으로 골라요(4.5:1 아래면 흰색·검정 중 더 나은 쪽). */
+  const best = list => list.reduce((a, b) => ratio(b, bg) > ratio(a, bg) ? b : a);
+  if (!fg || ratio(fg, bg) < 4.5) { fg = best(['#eef1f6', '#111827']); if (ratio(fg, bg) < 4.5) fg = best(['#ffffff', '#000000']); }
+  const dark = lum(fg) > lum(bg);
   if (!accent) accent = '#8a1c3c';
   if (!accent2) accent2 = accent.toLowerCase() === '#1f6feb' ? '#8a1c3c' : '#1f6feb';
   const onA = ratio('#ffffff', accent) >= 4.5 ? '#ffffff' : '#111827';
   const on2 = ratio('#ffffff', accent2) >= 4.5 ? '#ffffff' : '#111827';
-  const muted = dark ? '#a3acb9' : '#4b5563';
-  const fromDoc = !!(design.trim() || hexes.length || name);
+  const muted = [dark ? '#a3acb9' : '#4b5563', dark ? '#c3cad4' : '#374151'].find(c => ratio(c, bg) >= 4.5) || fg;
+  const fromDoc = !!(dsrc.trim() || name);
   return {name, bg, fg, accent, accent2, onA, on2, muted, card: dark ? '#151922' : '#f3f4f6', fromDoc,
-    desc: (design.trim() ? design.trim().slice(0, 120) : `배경 ${bg}, 글자 ${fg}, 강조 ${accent}·${accent2}`) + (design.trim() ? '' : (/#[0-9a-f]{3,6}\b/i.test(docs) ? ' (올린 자료에서)' : ' (추정)'))};
+    desc: (design.trim() ? design.trim().slice(0, 120) : dsrc.trim() ? dsrc.trim().replace(/\s+/g, ' ').slice(0, 120) : `배경 ${bg}, 글자 ${fg}, 강조 ${accent}·${accent2}`) + (design.trim() ? '' : dsrc.trim() ? ' (올린 자료에서)' : ' (추정)')};
 }
 
 function demo(user, onText, sys){
