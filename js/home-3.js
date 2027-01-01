@@ -330,6 +330,9 @@
     }
   }
   
+  // 접힌 글을 나중에 문서에 다시 넣을 때 영어 화면이면 다시 바꾸도록 밖에서 부를 수 있게 둬요(index.html 접기 스크립트)
+  window.__meditApplyEnglish = applyEnglish;
+
   // 영어 → 한국어 복원
   function applyKorean(){
     document.querySelectorAll('[data-orig-html]').forEach(function(el){
