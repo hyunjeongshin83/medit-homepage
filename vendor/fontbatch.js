@@ -210,10 +210,33 @@
       done = true;
       clearTimeout(timer);
       var order = waitingParts();
-      objs.forEach(function (o) { if (topObjs.indexOf(o.ff) < 0) document.fonts.add(o.ff); });
+      /* 받은 조각만 지금 넣어요. 글꼴 조각을 넣을 때마다 브라우저가 쪽 전체를 다시 배치하는데, 넣은 조각이 많을수록
+         그 배치가 느려져요(홈페이지 4배 느린 휴대폰 기준 약 0.24초 → 0.12초). 아직 안 받은 조각(접힌 글·나중에 나올 글에만
+         쓰이는 글자)은 화면이 한가해진 뒤 한 번에 넣어요. 그 전에 그런 글자가 나오면 잠깐 기본 글꼴로 보였다가 바뀌어요. */
+      var rest = [];
+      objs.forEach(function (o) {
+        if (topObjs.indexOf(o.ff) >= 0) return;
+        if (o.ff.status === 'loaded') document.fonts.add(o.ff); else rest.push(o.ff);
+      });
       releaseParts(order);
+      addLater(rest);
     });
     }
+  }
+
+  /* 남은 조각은 쪽이 다 뜨고 조금 지난 뒤, 브라우저가 한가할 때 한 번에 넣어요. 다른 탭으로 가면 바로 넣어요. */
+  function addLater(list) {
+    if (!list.length) return;
+    var added = false;
+    function addAll() {
+      if (added) return;
+      added = true;
+      list.forEach(function (ff) { document.fonts.add(ff); });
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) addAll(); });
+    setTimeout(function () {
+      if (window.requestIdleCallback) requestIdleCallback(addAll, { timeout: 4000 }); else addAll();
+    }, 6000);
   }
 
   /* 홈페이지(<html class="fbw">)는 첫 화면 밖 구역이 같은 글꼴의 다른 이름(… FBW)을 써요. 웹 글꼴로 바꾸면 글자가 많은 쪽에서
