@@ -18,8 +18,8 @@ body{font:16px/1.55 "Pretendard Variable","Pretendard","Apple SD Gothic Neo","Ma
 a{color:#fff;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
 svg.i{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 header{display:flex;align-items:center;gap:8px;padding:10px 16px;color:#fff;flex-wrap:wrap}
-header b{margin-right:auto;font-size:17px;display:inline-flex;align-items:center;gap:8px}
-header b img.logo{width:28px;height:28px;border-radius:6px}
+header h1{margin:0 auto 0 0;font-weight:700;line-height:inherit;letter-spacing:0;font-size:17px;display:inline-flex;align-items:center;gap:8px}
+header h1 img.logo{width:28px;height:28px;border-radius:6px}
 header a,header button{font:inherit;font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 12px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 header a:hover,header button:hover{border-color:var(--bur2);background:rgba(138,28,60,.22)}
 header a svg.i,header button svg.i{color:var(--blue)}
@@ -87,7 +87,7 @@ input[type=file]{font-size:14px;width:100%;color:var(--sub)}
 pre.code{background:#08080b;color:#d6e4ff;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:240px;overflow:auto;font-size:12px;white-space:pre-wrap}
 .dots::after{content:"…";animation:d 1s steps(3) infinite}
 @keyframes d{0%{content:"."}50%{content:".."}100%{content:"..."}}
-@media (max-width:860px){body{display:block}.wrap{grid-template-columns:minmax(0,1fr);height:auto}.panel{height:82vh}.panel.pv{height:auto}.panel.pv .stage{height:62vh}body.nohtml .panel.pv .stage{height:auto;min-height:0;padding:4px 12px}body.nohtml .panel.pv .empty{margin:8px 0}body.nohtml .panel.pv>.tok:first-of-type{display:none}header{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header::-webkit-scrollbar{display:none}header b{flex-shrink:0;font-size:16px}header a,header button{flex-shrink:0;white-space:nowrap}}
+@media (max-width:860px){body{display:block}.wrap{grid-template-columns:minmax(0,1fr);height:auto}.panel{height:82vh}.panel.pv{height:auto}.panel.pv .stage{height:62vh}body.nohtml .panel.pv .stage{height:auto;min-height:0;padding:4px 12px}body.nohtml .panel.pv .empty{margin:8px 0}body.nohtml .panel.pv>.tok:first-of-type{display:none}header{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header::-webkit-scrollbar{display:none}header h1{flex-shrink:0;font-size:16px}header a,header button{flex-shrink:0;white-space:nowrap}}
 .mdt{border-collapse:collapse;margin:6px 0;font-size:14px;background:var(--field);white-space:normal}.mdt td,.mdt th{border:1px solid var(--line2);padding:4px 8px;text-align:left;vertical-align:top}.mdt th{background:#262633;color:#fff}
 .mdt b,.report b{color:#fff}
 header #jump{display:none;background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
@@ -97,6 +97,10 @@ header #jump{display:none;background:var(--blue);color:#fff;border-color:var(--b
 /* Claude QA 2026-12-20: 휴대폰에서 입력칸 16px(아이폰 확대 막기) · 위 단추 눌림 높이 44px */
 @media (max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([readonly]),select,textarea:not([readonly]){font-size:16px}
 select{min-height:44px}summary{padding:11px 0;min-height:48px;box-sizing:border-box;cursor:pointer}label:has(>input[type=checkbox]){min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 16px;margin-left:-16px}label>input[type=checkbox]{width:22px!important;height:22px;flex:none}#keyEye{min-height:44px;min-width:44px}header a,header button{min-height:44px}}
+/* 2027-01-01 접기(details)를 최신 웹 표준 ::details-content 로 부드럽게 열고 닫음(홈페이지와 같은 방식). 모르는 브라우저는 그대로 열리고 닫혀요. */
+@supports selector(::details-content){details::details-content{opacity:0;block-size:0;overflow:clip;overflow-clip-margin:12px;transition:opacity .2s ease,block-size .25s ease,content-visibility .25s allow-discrete}details[open]::details-content{opacity:1;block-size:auto}}
+@supports (interpolate-size:allow-keywords){details{interpolate-size:allow-keywords}}
+@media (prefers-reduced-motion:reduce){details::details-content{transition:none}}
 </style>
 </head>
 <body>
@@ -116,7 +120,7 @@ select{min-height:44px}summary{padding:11px 0;min-height:48px;box-sizing:border-
 <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
 </svg>
 <header>
-  <b><img class="logo" src="pour_icon.png" width="28" height="28" alt="">앱 만들기 챗봇</b>
+  <h1><img class="logo" src="pour_icon.png" width="28" height="28" alt="">앱 만들기 챗봇</h1>
   <button type="button" id="jump">대화 ↓</button>
   <button type="button" id="keyBtn"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg>AI·키 바꾸기</button>
   <button type="button" id="dbBtn"><svg class="i" aria-hidden="true"><use href="#i-db"/></svg>DB 붙이기</button>
@@ -129,7 +133,7 @@ select{min-height:44px}summary{padding:11px 0;min-height:48px;box-sizing:border-
   <button type="button" id="resetBtn"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg>새로 시작</button>
   <a href="index.html"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>개발 창구</a>
 </header>
-<div class="wrap">
+<main class="wrap">
   <section class="panel pv" aria-label="미리보기">
     <div class="pvbar">
       <b>결과 화면</b>
@@ -151,7 +155,7 @@ select{min-height:44px}summary{padding:11px 0;min-height:48px;box-sizing:border-
       <button class="b p" type="button" id="send">보내기</button>
     </div>
   </section>
-</div>
+</main>
 <script src="builder.js?v=20261230d"></script>
 </body>
 </html>
