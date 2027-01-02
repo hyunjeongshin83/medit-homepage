@@ -37,7 +37,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-@media(max-width:600px){.hero .mock{display:none}}@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero .mock{display:none}#first{scroll-margin-top:130px}}@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 16px}
 h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 12px}
 h3{font-size:19px;margin:0 0 6px}
@@ -132,7 +132,7 @@ footer.band a{display:inline-flex;align-items:center;min-height:24px;padding:2px
 <div>
 <h1>개발하다 막히면, 숙명 바이브 Rx 개발 창구에 물어보세요</h1>
 <p class="lead">숙명여대 약학대학 바이브코딩 동아리 학생을 위한 개발 지원이에요. 내 저장소에 질문을 올리면 Claude가 하루 몇 차례 확인해 먼저 답하고, 필요하면 MedIT가 이어서 도와요.</p>
-<div class="cta"><a class="btn ask" href="#first">처음 왔다면 여기부터</a><a class="btn ghost" href="#how">질문 올리러 가기</a></div>
+<div class="cta"><a class="btn first" href="#first">처음 왔다면 여기부터</a><a class="btn ghost ask" href="#how">질문 올리러 가기</a></div>
 <p class="note" id="repoNote">질문은 내 저장소 Issues에서 올려요. 먼저 GitHub 세팅 카드로 저장소를 등록해 주세요.</p>
 <p class="note"><a href="issues.html#trial"><b>시범 기간 게시판: 등록 없이 질문·버그·수정 리포트 올리기 →</b></a></p>
 </div>
