@@ -8,7 +8,7 @@ import fs from 'fs';
 import crypto from 'crypto';
 
 export const PAGES = [
-  'index.html', 'medit-en.html', 'medit-tech.html',
+  'index.html', 'medit-en.html', 'medit-tech.html', 'index2.html', 'medit-booking.html', 'medit-install.html',
   'dev-desk/index.html', 'dev-desk/issues.html', 'dev-desk/setup.html', 'dev-desk/survey.html',
   'dev-desk/c04.html', 'dev-desk/test.html', 'dev-desk/c04-lecture.html', 'dev-desk/books.html', 'dev-desk/devknow.html',
   'dev-desk/en.html', 'dev-desk/winfix.html'
