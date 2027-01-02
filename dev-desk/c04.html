@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https: 'sha256-/gcbNdIIOgQXZU/ccrxrJ9oGj0K2d9lY0f+b5jl8cw0=' 'sha256-f+ZAdkN8M5elchBwN0MuLgym6zZqiv6sn81Q0ayWHhI='; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https:; frame-src 'self' https: blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https: 'sha256-BaZzjnt0XmzemObDfI5aKxp5KuXCQDkj/4BiiZDT9nM=' 'sha256-f+ZAdkN8M5elchBwN0MuLgym6zZqiv6sn81Q0ayWHhI='; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https:; frame-src 'self' https: blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>바이브코딩 기초 실습 키트 · 숙명 바이브 Rx 개발 창구</title>
 <link rel="icon" type="image/png" href="pour_icon.png">
 <meta name="claude:search" content="바이브코딩 기초 실습 키트예요. 기획서를 쓰고 AI 요청문을 만들고, 받은 코드를 미리보기하며 수정 기록과 자가 진단, 루브릭을 채워요.">
@@ -298,7 +298,7 @@ pause</pre></div>
 <option value="t2">T2 온톨로지: 약–성분–효능 관계 보기</option>
 <option value="t3">T3 방문약료: 다제약물 점검표</option>
 <option value="t4">T4 독극물관리센터: 중독 의심 체크리스트와 연락처 안내</option>
-<option value="t5">T5 예방접종·금연: 금연 일수 카운터</option>
+<option value="t5" disabled data-paused="T5">T5 예방접종·금연: 금연 일수 카운터 (준비 중)</option>
 </select>
 <div class="row"><button class="btn ghost" type="button" id="fillEx">예시로 채우기</button></div>
 <label for="f_name">앱 이름</label><input type="text" id="f_name">
@@ -414,7 +414,7 @@ t4:['중독 의심 체크리스트','집에서 아이가 약을 삼킨 것 같�
 t5:['금연 일수 카운터','금연을 시작한 사람','금연한 날수를 보며 응원받는다','제목 → 시작일 입력 → 지난 날수 크게 표시 → 응원 문구','입력: 시작일 / 출력: 지난 날수, 응원 문구','시작일을 넣으면 날수가 나온다\n새로고침해도 시작일이 남는다\n의학적 효과를 단정하지 않는다']};
 const F=['f_name','f_user','f_problem','f_screen','f_io','f_dont','f_done','f_rules'];
 F.forEach(id=>{if(st[id]!==undefined)$(id).value=st[id]});
-if(st.track)$('track').value=st.track;
+if(st.track&&[...$('track').options].some(o=>o.value===st.track&&!o.disabled))$('track').value=st.track;
 function buildPrompt(){
  const v=id=>$(id).value.trim();
  const done=v('f_done').split('\n').filter(Boolean).map((x,i)=>`  ${i+1}. ${x}`).join('\n');
