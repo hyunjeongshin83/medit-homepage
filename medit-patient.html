@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#00b8a0">
 <link rel="icon" type="image/png" sizes="64x64" href="media/favicon.png?v=2">
@@ -181,7 +182,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--i
 </g>
 </svg>
 </div>
-    <div class="login-title"><span style="color:var(--mint)">Med</span>&nbsp;IT</div>
+    <h1 class="login-title"><span style="color:var(--mint)">Med</span>&nbsp;IT</h1>
     <div class="login-sub">나의 복약을 관리합니다</div>
     <div class="field"><label>전화번호</label><input type="tel" id="l-phone" aria-label="전화번호" placeholder="000-0000-0001" value="000-0000-0001"></div>
     <div class="field"><label>비밀번호</label><input type="password" id="l-pass" aria-label="비밀번호" placeholder="0000" value="0000"></div>
@@ -197,7 +198,7 @@ html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--i
     <div class="sub" id="hdr-date"></div>
   </div>
 
-  <div class="content" id="content">
+  <div class="content" id="content" role="main">
     <!-- HOME -->
     <div class="page show" id="v-home">
       <div class="stat-row">
