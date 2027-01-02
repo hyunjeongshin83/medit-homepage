@@ -25,7 +25,7 @@
     '#medit-bug.on{display:block}#medit-bug h2{font-size:17px;margin:0 0 8px}#medit-bug label{display:block;margin:10px 0 4px;font-weight:700;font-size:14px}' +
     '#medit-bug textarea,#medit-bug input{width:100%;box-sizing:border-box;font:16px/1.4 system-ui,sans-serif;padding:8px;border-radius:8px;border:1px solid #3a3a44;background:#0e0e12;color:#f2f2f4}' +
     '#medit-bug textarea{min-height:64px}#medit-bug .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#medit-bug button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #3a3a44;background:#22222a;color:#f2f2f4;font:700 15px system-ui,sans-serif;cursor:pointer}' +
-    '#medit-bug button.go{background:#3370e8;border-color:#3370e8;color:#fff}#medit-bug .msg{font-size:13px;color:#c9c9d2;margin-top:8px}#medit-bug .bad{color:#ff9db0}#medit-bug :focus-visible{outline:2px solid #6aa0ff;outline-offset:2px}';
+    '#medit-bug button.go{background:#3370e8;border-color:#3370e8;color:#fff}#medit-bug .msg{font-size:13px;color:#c9c9d2;margin-top:8px}#medit-bug .bad{color:#ffd9a8}#medit-bug :focus-visible{outline:2px solid #6aa0ff;outline-offset:2px}';
   function build() {
     var st = el('style'); st.textContent = css; document.head.appendChild(st);
     var btn = el('button', {type: 'button', id: 'medit-bug-btn', 'aria-expanded': 'false', 'aria-controls': 'medit-bug'}, '🐞 버그 리포트');
