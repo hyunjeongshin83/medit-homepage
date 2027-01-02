@@ -308,7 +308,7 @@ body{cursor:none}.xh-cursor{position:fixed;width:34px;height:52px;pointer-events
 <div class="xh-ring2" id="xhr2"><svg viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg">
 <circle cx="19" cy="19" r="17" fill="none" stroke="rgba(0,210,180,.4)" stroke-width=".8" stroke-dasharray="2 8"/>
 </svg></div>
-<canvas id="fieldCvs"></canvas><canvas id="waveCvs"></canvas><canvas id="pillCvs"></canvas>
+<canvas id="fieldCvs" aria-hidden="true"></canvas><canvas id="waveCvs" aria-hidden="true"></canvas><canvas id="pillCvs" aria-hidden="true"></canvas>
 <button class="stog" id="tog" onclick="togSound()" title="사운드 ON/OFF"><span style="height:5px"></span><span style="height:12px"></span><span style="height:8px"></span><span style="height:14px"></span></button>
 <img class="bg-deco deco-1" src="media/deco-bottle-mint.webp" srcset="media/deco-bottle-mint-180.webp 180w, media/deco-bottle-mint.webp 300w" sizes="(max-width: 768px) 84px, 120px" alt="" aria-hidden="true" width="300" height="377" decoding="async">
 <img class="bg-deco deco-2" src="media/deco-tablets.webp" srcset="media/deco-tablets-150.webp 150w, media/deco-tablets.webp 260w" sizes="(max-width: 768px) 70px, 100px" alt="" aria-hidden="true" width="260" height="345" decoding="async">
@@ -1622,7 +1622,7 @@ details.fold[open]::details-content{opacity:1;block-size:auto}
         <h3 style="font-family:var(--font-head);font-size:1.05rem;font-weight:700;color:var(--text);margin:0">환자 문의 5사례 → 입법 매핑</h3>
       </div>
       <p style="font-size:.78rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem">각 문의 패턴이 드러내는 법률 공백을 1:1로 입법 조항에 매핑했습니다. 아래 조항은 입법 의견이며 현행법이 아닙니다.</p>
-      <div style="overflow-x:auto">
+      <div style="overflow-x:auto" tabindex="0" role="region" aria-label="환자 문의 5사례 입법 매핑 표 (옆으로 밀어 보기)">
         <table style="width:100%;border-collapse:collapse;font-size:.75rem;min-width:700px">
           <thead>
             <tr style="background:var(--bg3);border-bottom:2px solid var(--mint-border)">
